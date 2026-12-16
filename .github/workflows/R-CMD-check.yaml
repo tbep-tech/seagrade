@@ -29,6 +29,9 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # Quarto cannot find the package being checked on Windows without this
+      # https://github.com/quarto-dev/quarto-r/issues/217
+      QUARTO_KNITR_RSCRIPT_ARGS: '--no-site-file,--no-init-file'
 
     steps:
       - uses: actions/checkout@v4
