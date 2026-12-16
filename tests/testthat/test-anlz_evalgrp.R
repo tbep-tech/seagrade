@@ -1,0 +1,41 @@
+getrow <- function(site, spp) toyevl[toyevl$Site == site & toyevl$Species == spp, ]
+
+test_that("reported and true values are combined", {
+  result <- getrow('1', 'Halodule')
+  expect_equal(as.character(result$`Abundance aveval`), '26-50%')
+  expect_equal(as.character(result$`Abundance truval`), '6-25%')
+  expect_equal(result$`Blade Length aveval`, '14.0')
+  expect_equal(result$`Blade Length truval`, '12.0')
+})
+
+test_that("a missed species has no reported value", {
+  result <- getrow('1', 'Thalassia')
+  expect_true(is.na(result$`Abundance aveval`))
+  expect_equal(as.character(result$`Abundance truval`), '26-50%')
+})
+
+test_that("a false positive has no true value", {
+  result <- getrow('2', 'DR: Gracilaria')
+  expect_equal(as.character(result$`Abundance aveval`), '51-75%')
+  expect_true(is.na(result$`Abundance truval`))
+  expect_true(is.na(result$`Abundance sdgrp`))
+})
+
+test_that("spread is across all groups", {
+  result <- getrow('1', 'Halodule')
+  # categories are in positions 5, 5, and 6
+  expect_equal(result$`Abundance sdgrp`, sd(c(5, 5, 6)))
+  expect_equal(result$`Blade Length sdgrp`, sd(c(10, 12, 14)))
+  expect_equal(result$`Short Shoot Density sdgrp`, sd(c(100, 200, 300)))
+
+  # same for other groups
+  oth <- anlz_evalgrp(toydat, 2020, '2020: AAA (x)', toytru)
+  expect_equal(oth$`Abundance sdgrp`[oth$Site == '1' & oth$Species == 'Halodule'], sd(c(5, 5, 6)))
+})
+
+test_that("categories use the correct labels", {
+  expect_equal(
+    levels(toyevl$`Abundance aveval`),
+    c('no cover', 'solitary', 'few shoots', '1-5%', '6-25%', '26-50%', '51-75%', '76-100%')
+  )
+})

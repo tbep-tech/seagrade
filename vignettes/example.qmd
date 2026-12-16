@@ -1,0 +1,482 @@
+---
+title: "Worked example for one group"
+vignette: >
+  %\VignetteIndexEntry{Worked example for one group}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    html-table-processing: none
+    toc: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(seagrade)
+library(dplyr)
+library(ggplot2)
+
+# year and group used for the examples
+ex_yr <- 2025
+ex_grp_label <- 'C'
+ex_grp <- unique(trndat$grpact[trndat$yr == ex_yr & trndat$grp == ex_grp_label])
+
+metrics_ord <- c('Abundance', 'Blade Length', 'Short Shoot Density')
+
+# type of difference for each metric, same as the defaults
+scr_metric <- c(Abundance = 'abs', `Blade Length` = 'abs', `Short Shoot Density` = 'pct')
+
+truvar <- anlz_truvar(trndat, ex_yr)
+cal <- anlz_calibrate(trndat)
+evalgrp <- anlz_evalgrp(trndat, ex_yr, ex_grp, truvar)
+
+# raw scores, numeric scores, and grades for all groups
+raw_all <- anlz_allgrpscr(trndat, ex_yr, truvar, raw_diff = TRUE)
+num_all <- anlz_allgrpscr(trndat, ex_yr, truvar, cal = cal, raw = TRUE)
+ex_rawd <- dplyr::filter(raw_all, grpact == ex_grp)
+ex_grpscr_raw <- dplyr::filter(num_all, grpact == ex_grp)
+ex_grpscr <- anlz_allgrpscr(trndat, ex_yr, truvar, cal = cal) |>
+  dplyr::filter(grpact == ex_grp)
+
+# differences by species for the group
+sppdiffall <- anlz_allgrpscr(trndat, ex_yr, truvar, spp_diff = TRUE) |>
+  dplyr::filter(grpact == ex_grp)
+
+# spread for the year compared to the baseline and the score floor
+floors <- tibble::tibble(
+  metric = metrics_ord,
+  ratio = sapply(metrics_ord, function(x) sd(raw_all[[x]], na.rm = TRUE) / cal$mean_sd[[x]]),
+  floor_adj = as.integer(pmax(50, 50 + (1 - ratio) * 50))
+)
+
+# style for table headers
+gt_hdr <- function(x){
+  x |>
+    gt::tab_style(
+      style = list(gt::cell_fill(color = '#2166ac'), gt::cell_text(color = 'white', weight = 'bold')),
+      locations = gt::cells_column_labels()
+    ) |>
+    gt::tab_options(
+      table.border.top.color = '#2166ac',
+      table.border.bottom.color = '#2166ac',
+      column_labels.border.bottom.color = '#2166ac'
+    )
+}
+```
+
+This vignette applies the workflow from the [scoring vignette](scoring.html) to group `r ex_grp_label` in `r ex_yr`, starting from the raw per-transect data.
+
+## Raw differences
+
+The table below shows the raw data used for scoring.  Each row is one transect (site) and species (macroalgae or seagrass), with the group's reported value, the cross-group true value, and the weighted difference between them for each metric (a percent difference for short shoot density, a cm difference for blade length, a category-position difference for abundance). The weighted difference column is already discounted by the transect-level weight $w_{s,t}$ and not simply the difference between reported and true (unless the weight is 1). Likewise, the "Average" row below each species is a true weighted average of the transect-level values above it (the sum of the weighted differences divided by the weights).  An example for one species using the weights follows this table.
+
+```{r}
+#| label: tbl-example-evalgrp
+#| tbl-cap: !expr paste0("Raw data and initial calculations for group ", ex_grp_label, " in ", ex_yr, ".  Macroalgae are shown first (no blade lengths or short shoot density) followed by seagrass.  The differences between reported and true are weighted. Similarly, the Average row per species is a true weighted average of the difference values (not a plain average).")
+
+base_dat <- evalgrp |>
+  dplyr::mutate(Transect = as.numeric(Site))
+
+mkcols <- function(vr){
+  rep_v <- as.numeric(base_dat[[paste(vr, 'aveval')]])
+  tru_v <- as.numeric(base_dat[[paste(vr, 'truval')]])
+  sdg_v <- as.numeric(base_dat[[paste(vr, 'sdgrp')]])
+  if(scr_metric[[vr]] == 'pct'){
+    diff_v <- ifelse(is.na(rep_v) | is.na(tru_v) | tru_v == 0, NA, (rep_v - tru_v) / ((rep_v + tru_v) / 2))
+    sprd_v <- ifelse(is.na(sdg_v) | is.na(tru_v) | tru_v == 0, NA, sdg_v / tru_v)
+  } else {
+    diff_v <- ifelse(is.na(rep_v) | is.na(tru_v), NA, rep_v - tru_v)
+    sprd_v <- sdg_v
+  }
+  wt_v     <- 1 / (1 + ifelse(is.na(sprd_v), 0, sprd_v))
+  wdiff_v  <- diff_v * wt_v
+  diff_fmt <- if(scr_metric[[vr]] == 'pct'){
+    ifelse(is.na(wdiff_v), '-', paste0(sprintf('%.0f', wdiff_v * 100), '%'))
+  } else {
+    ifelse(is.na(wdiff_v), '-', as.character(round(wdiff_v, 2)))
+  }
+  tibble::tibble(
+    rep = ifelse(is.na(rep_v), '-', as.character(rep_v)),
+    tru = ifelse(is.na(tru_v), '-', as.character(tru_v)),
+    dif = diff_fmt
+  )
+}
+
+metcols <- purrr::map(metrics_ord, mkcols) |> purrr::set_names(metrics_ord)
+
+pertrn <- tibble::tibble(Species = base_dat$Species, Transect = as.character(base_dat$Transect), sort_key = base_dat$Transect)
+for(vr in metrics_ord){
+  pertrn[[paste(vr, 'reported')]] <- metcols[[vr]]$rep
+  pertrn[[paste(vr, 'true')]]     <- metcols[[vr]]$tru
+  pertrn[[paste(vr, 'diff')]]     <- metcols[[vr]]$dif
+}
+
+# average for each species, same as the values used for the score
+avgrows <- purrr::map(sort(unique(base_dat$Species)), function(sp){
+  row <- list(Species = sp, Transect = 'Average', sort_key = Inf)
+  for(vr in metrics_ord){
+    sd <- sppdiffall |> dplyr::filter(var == vr, Species == sp)
+    devval <- if(nrow(sd) == 0) NA else sd$devval[1]
+    row[[paste(vr, 'reported')]] <- '-'
+    row[[paste(vr, 'true')]]     <- '-'
+    row[[paste(vr, 'diff')]] <- if(is.na(devval)){
+      '-'
+    } else if(scr_metric[[vr]] == 'pct'){
+      paste0(sprintf('%.0f', devval * 100), '%')
+    } else {
+      as.character(devval)
+    }
+  }
+  tibble::as_tibble(row)
+}) |>
+  dplyr::bind_rows()
+
+dplyr::bind_rows(pertrn, avgrows) |>
+  dplyr::arrange(Species, sort_key) |>
+  dplyr::select(-sort_key) |>
+  gt::gt(groupname_col = 'Species') |>
+  gt::tab_spanner(label = 'Abundance', columns = dplyr::starts_with('Abundance')) |>
+  gt::tab_spanner(label = 'Blade Length', columns = dplyr::starts_with('Blade Length')) |>
+  gt::tab_spanner(label = 'Short Shoot Density', columns = dplyr::starts_with('Short Shoot Density')) |>
+  gt::cols_label(
+    `Abundance reported` = 'Reported', `Abundance true` = 'True', `Abundance diff` = 'Weighted Diff',
+    `Blade Length reported` = 'Reported', `Blade Length true` = 'True', `Blade Length diff` = 'Weighted Diff',
+    `Short Shoot Density reported` = 'Reported', `Short Shoot Density true` = 'True', `Short Shoot Density diff` = 'Weighted Diff'
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = '#004F7E'), gt::cell_text(color = 'white', weight = 'bold')),
+    locations = gt::cells_row_groups()
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = '#f0f0f0'), gt::cell_text(weight = 'bold')),
+    locations = gt::cells_body(rows = Transect == 'Average')
+  ) |>
+  gt::text_transform(
+    locations = gt::cells_body(columns = Transect, rows = Transect == 'Average'),
+    fn = function(x) vapply(x, function(v) paste0(v, ' (d<sub>s</sub>)'), character(1), USE.NAMES = FALSE)
+  ) |>
+  gt::cols_align('left') |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = '#2166ac'), gt::cell_text(color = 'white', weight = 'bold')),
+    locations = gt::cells_column_spanners()
+  ) |>
+  gt_hdr()
+```
+
+```{r}
+#| include: false
+
+# use the species where the average of the percent differences is least similar to
+# the percent difference of the averages
+pct_metrics <- names(scr_metric)[scr_metric == 'pct' & names(scr_metric) != 'Abundance']
+illus_dat <- purrr::map(pct_metrics, function(vr){
+  evalgrp |>
+    dplyr::filter(Species %in% util_savspecies()) |>
+    dplyr::transmute(
+      metric = vr,
+      Site,
+      Species,
+      aveval = as.numeric(.data[[paste(vr, 'aveval')]]),
+      truval = as.numeric(.data[[paste(vr, 'truval')]]),
+      sdgrp  = as.numeric(.data[[paste(vr, 'sdgrp')]])
+    )
+}) |>
+  dplyr::bind_rows() |>
+  dplyr::filter(!is.na(aveval), !is.na(truval)) |>
+  dplyr::mutate(
+    perdiff = aveval - truval,
+    perpct  = (aveval - truval) / ((aveval + truval) / 2),
+    cvgrp   = ifelse(is.na(sdgrp) | truval == 0, NA, sdgrp / truval),
+    wt      = 1 / (1 + ifelse(is.na(cvgrp), 0, cvgrp)),
+    wpct    = perpct * wt
+  )
+
+illus_summ <- illus_dat |>
+  dplyr::summarize(
+    n = dplyr::n(),
+    pct_of_avg   = ifelse(mean(truval) == 0, NA, (mean(aveval) - mean(truval)) / ((mean(aveval) + mean(truval)) / 2)),
+    avg_of_pct   = mean(perpct, na.rm = TRUE),
+    # true weighted average (sum(w*x)/sum(w)), matching how anlz_sppdiff
+    # computes aveperc/avediff, not a plain mean of the already-weighted
+    # per-transect values
+    num_wt       = sum(perpct * wt, na.rm = TRUE),
+    sum_wt       = sum(wt[!is.na(perpct)], na.rm = TRUE),
+    wavg_of_pct  = num_wt / sum_wt,
+    .by = c(metric, Species)
+  ) |>
+  dplyr::filter(n >= 2) |>
+  dplyr::mutate(gap = abs(avg_of_pct - pct_of_avg)) |>
+  dplyr::arrange(dplyr::desc(gap))
+
+illus_metric <- illus_summ$metric[1]
+illus_spp    <- illus_summ$Species[1]
+
+illus_rows <- illus_dat |>
+  dplyr::filter(metric == illus_metric, Species == illus_spp) |>
+  dplyr::arrange(Site)
+```
+
+To demonstrate how the weights are factored into the weighted differences and the species averages, the table below shows the full example for group `r ex_grp_label`'s `r tolower(illus_metric)` for *`r illus_spp`*:
+
+```{r}
+#| label: tbl-example-pairing
+#| tbl-cap: !expr paste0("Per-transect reported vs. true ", tolower(illus_metric), " for *", illus_spp, "*, group ", ex_grp_label, ", ", ex_yr, ". The percent difference is computed separately at each transect, then discounted by that transect's cross-group weight, before averaging.")
+
+illus_rows |>
+  dplyr::transmute(
+    Transect = as.numeric(Site),
+    Reported = round(aveval, 1),
+    True     = round(truval, 1),
+    `Percent difference` = paste0(sprintf('%.0f', perpct * 100), '%'),
+    cvst   = ifelse(is.na(cvgrp), '-', sprintf('%.2f', cvgrp)),
+    wtst   = sprintf('%.2f', wt),
+    `Weighted % difference` = paste0(sprintf('%.0f', wpct * 100), '%')
+  ) |>
+  gt::gt() |>
+  gt::cols_label(
+    cvst = gt::html('Cross-group CV (σ<sub>s,t</sub>)'),
+    wtst = gt::html('Weight (w<sub>s,t</sub>)')
+  ) |>
+  gt::cols_align('left') |>
+  gt_hdr()
+```
+
+Averaging the raw "Percent difference" column above gives `r sprintf('%.0f', illus_summ$avg_of_pct[1] * 100)`%, which is not what is used for the species average metric difference ($\bar{d}_s$). The average difference is based on the weighted differences and the weights, estimated as a true weighted average.  This is done by summing the weighted differences (`r round(illus_summ$num_wt[1], 2)`) and then dividing by the weights (`r round(illus_summ$sum_wt[1], 2)`), yielding `r sprintf('%.0f', illus_summ$wavg_of_pct[1] * 100)`%, matching the Average row for *`r illus_spp`*'s `r tolower(illus_metric)` in @tbl-example-evalgrp above.
+
+## Scores
+
+For each metric, the mean absolute difference per species ($|\bar{d}_s|$) is listed in a single comma-separated cell. The "Raw score" row below it shows the plain average of those values, the calibrated score floor, the rescaled numeric score, and the letter grade.  The raw score is a plain average since the differences per species are already weighted.
+
+```{r}
+#| label: tbl-example-scores
+#| tbl-cap: !expr paste0("Score derivation for group ", ex_grp_label, " in ", ex_yr, ". The 'Species |d̅s|' row lists each species' mean absolute difference from Steps 3-7 in one comma-separated cell. The 'Raw score' row shows the average of those values and its conversion to a calibrated numeric score and letter grade via the score floor. |d̅s| is a percent difference (fraction) for short shoot density, a cm difference for blade length, and a category-position difference for abundance.")
+
+# differences for all species in one cell for each metric
+spp_combined <- purrr::map(metrics_ord, function(vr){
+  lbl <- sppdiffall |>
+    dplyr::filter(var == vr) |>
+    dplyr::mutate(abs_dev = round(abs(devval), 2)) |>
+    dplyr::mutate(lbl = paste0('*', Species, '*', ' (', abs_dev, ')')) |>
+    dplyr::pull(lbl) |>
+    paste(collapse = ', ')
+
+  tibble::tibble(
+    metric        = vr,
+    row_type      = 'species',
+    Species       = lbl,
+    raw_score     = NA_real_, floor_adj = NA_integer_,
+    numeric_score = NA_real_, grade = NA_character_
+  )
+}) |>
+  dplyr::bind_rows()
+
+# Summary rows: average raw score -> floor -> numeric score -> grade
+sum_rows <- purrr::map(metrics_ord, function(vr){
+  tibble::tibble(
+    metric        = vr,
+    row_type      = 'summary',
+    Species       = 'Raw score (average)',
+    raw_score     = round(ex_rawd[[vr]], 3),
+    floor_adj     = as.integer(floors$floor_adj[floors$metric == vr]),
+    numeric_score = round(as.numeric(ex_grpscr_raw[[vr]]), 1),
+    grade         = ex_grpscr[[vr]]
+  )
+}) |>
+  dplyr::bind_rows()
+
+# Total row
+total_row <- tibble::tibble(
+  metric        = 'Total',
+  row_type      = 'total',
+  Species       = 'Average of three metric scores',
+  raw_score     = NA_real_,
+  floor_adj     = NA_integer_,
+  numeric_score = round(as.numeric(ex_grpscr_raw$Total), 1),
+  grade         = ex_grpscr$Total
+)
+
+score_tbl <- dplyr::bind_rows(spp_combined, sum_rows, total_row) |>
+  dplyr::mutate(
+    metric   = factor(metric, levels = c(metrics_ord, 'Total')),
+    sort_key = dplyr::case_when(
+      row_type == 'species' ~ 1L,
+      row_type == 'summary' ~ 2L,
+      TRUE                  ~ 3L
+    )
+  ) |>
+  dplyr::arrange(metric, sort_key) |>
+  dplyr::select(-sort_key, -row_type)
+
+score_tbl |>
+  gt::gt(groupname_col = 'metric') |>
+  gt::cols_label(
+    Species       = gt::html('Species |d̅<sub>s</sub>|'),
+    raw_score     = gt::html('Raw score<br><em>(average)</em>'),
+    floor_adj     = 'Score floor',
+    numeric_score = 'Numeric score',
+    grade         = 'Letter grade'
+  ) |>
+  gt::sub_missing(missing_text = '-') |>
+  gt::fmt_markdown(columns = Species) |>
+  gt::fmt_number(columns = raw_score, decimals = 3) |>
+  gt::fmt_number(columns = numeric_score, decimals = 1) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = '#f0f0f0'), gt::cell_text(weight = 'bold')),
+    locations = gt::cells_body(rows = Species == 'Raw score (average)')
+  ) |>
+  gt::tab_style(
+    style = gt::cell_text(weight = 'bold'),
+    locations = gt::cells_body(rows = Species == 'Average of three metric scores')
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = '#004F7E'), gt::cell_text(color = 'white', weight = 'bold')),
+    locations = gt::cells_row_groups()
+  ) |>
+  gt::cols_align('center', columns = c(raw_score, floor_adj, numeric_score, grade)) |>
+  gt::tab_source_note(
+    source_note = gt::html('The Raw score row is the plain average of |d̅<sub>s</sub>| across species. |d̅<sub>s</sub>| is a percent difference for short shoot density, a cm difference for blade length, and a category-position difference for abundance, already discounted at the transect level for cross-group disagreement (Steps 3-7).')
+  ) |>
+  gt_hdr()
+```
+
+The figure below shows how raw scores map to numeric scores across all groups for each metric. The gray line is the linear rescaling anchored at 100 for the best group and at the score floor for the worst. Group `r ex_grp_label` is highlighted in blue.
+
+```{r}
+#| label: fig-rescale
+#| fig-cap: !expr paste0("Raw score to numeric score rescaling for all groups in ", ex_yr, " by metric. Each dot is one group and group ", ex_grp_label, " (blue) is highlighted with drop lines to both axes. The gray line is the linear mapping from the best group (lowest raw difference, numeric score 100) to the worst (highest raw difference, score floor). The red dashed line shows the calibrated score floor.")
+#| fig-height: 4
+#| fig-width: 9.5
+
+all_rawd_long <- raw_all |>
+  tidyr::pivot_longer(-grpact, names_to = 'metric', values_to = 'raw_score')
+
+all_num_long <- num_all |>
+  dplyr::select(-Total) |>
+  tidyr::pivot_longer(-grpact, names_to = 'metric', values_to = 'numeric_score')
+
+plot_dat <- dplyr::left_join(all_rawd_long, all_num_long, by = c('grpact', 'metric')) |>
+  dplyr::left_join(floors, by = 'metric') |>
+  dplyr::mutate(
+    is_example = grpact == ex_grp,
+    metric = factor(metric, levels = c('Abundance', 'Blade Length', 'Short Shoot Density'))
+  )
+
+line_dat <- plot_dat |>
+  dplyr::group_by(metric) |>
+  dplyr::summarize(
+    x_lo = min(raw_score),
+    x_hi = max(raw_score),
+    floor_adj = dplyr::first(floor_adj),
+    .groups = 'drop'
+  )
+
+ex_dat <- plot_dat |> dplyr::filter(is_example)
+
+ggplot(plot_dat, aes(x = raw_score, y = numeric_score)) +
+  geom_hline(
+    data = line_dat,
+    aes(yintercept = floor_adj),
+    color = '#d73027', linetype = 'dashed', linewidth = 0.5
+  ) +
+  geom_segment(
+    data = line_dat,
+    aes(x = x_lo, xend = x_hi, y = 100, yend = floor_adj),
+    color = 'gray50', linewidth = 0.8
+  ) +
+  geom_segment(
+    data = ex_dat,
+    aes(x = raw_score, xend = raw_score, y = numeric_score, yend = -Inf),
+    color = '#2166ac', linetype = 'dotted', linewidth = 0.6
+  ) +
+  geom_segment(
+    data = ex_dat,
+    aes(x = -Inf, xend = raw_score, y = numeric_score, yend = numeric_score),
+    color = '#2166ac', linetype = 'dotted', linewidth = 0.6
+  ) +
+  geom_point(data = plot_dat |> dplyr::filter(!is_example), color = 'gray60', size = 3) +
+  geom_point(data = ex_dat, color = '#2166ac', size = 4) +
+  geom_label(
+    data = ex_dat,
+    aes(label = paste0('raw = ', round(raw_score, 3), '\nscore = ', round(numeric_score, 1))),
+    hjust = -0.1, size = 2.8, color = '#2166ac', fill = 'white',
+    label.size = 0.3, label.padding = unit(0.2, 'lines')
+  ) +
+  geom_text(
+    data = line_dat,
+    aes(x = x_hi, y = floor_adj, label = paste0('floor = ', floor_adj)),
+    hjust = 1, vjust = -0.5, size = 2.5, color = '#d73027'
+  ) +
+  scale_y_continuous(breaks = seq(50, 100, 10), expand = expansion(mult = c(0.1, 0.05))) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.35))) +
+  facet_wrap(~ metric, scales = 'free_x', nrow = 1) +
+  labs(x = 'Raw score as the average absolute difference across species\n(ordinal position for abundance, cm for blade length, % difference for short shoot density)', y = 'Numeric score') +
+  theme_bw(base_size = 10) +
+  theme(
+    strip.background = element_rect(fill = '#004F7E'),
+    strip.text = element_text(color = 'white', face = 'bold')
+  )
+```
+
+Finally, the table below shows the group's scores with and without score calibration.  Because groups performed more similarly for all metrics (short shoot density in particular) compared to the baseline period, the floor raises all scores.
+
+```{r}
+#| label: tbl-example-cal
+#| tbl-cap: !expr paste0("Effect of calibration on scores for group ", ex_grp_label, " in ", ex_yr, ". The floor is the lowest possible score any group could receive in this year for each metric.  Ratios less than one raise the floor above 50. The Average row is the mean of the two score columns across the three metrics.")
+
+ex_grpscr_nocal_raw <- anlz_allgrpscr(trndat, ex_yr, truvar, raw = TRUE) |>
+  dplyr::filter(grpact == ex_grp) |>
+  tidyr::pivot_longer(-grpact, names_to = 'metric', values_to = 'score_before') |>
+  dplyr::select(-grpact)
+
+ex_grpscr_cal_raw <- ex_grpscr_raw |>
+  tidyr::pivot_longer(-grpact, names_to = 'metric', values_to = 'score_after') |>
+  dplyr::select(-grpact)
+
+cal_tbl_dat <- dplyr::left_join(ex_grpscr_nocal_raw, ex_grpscr_cal_raw, by = 'metric') |>
+  dplyr::left_join(floors, by = 'metric') |>
+  dplyr::filter(metric != 'Total') |>
+  dplyr::mutate(
+    dplyr::across(c(score_before, score_after), ~ round(as.numeric(.), 1)),
+    ratio = round(ratio, 2),
+    floor_adj = as.numeric(floor_adj),
+    metric = as.character(metric)
+  )
+
+avg_row <- tibble::tibble(
+  metric       = 'Average',
+  score_before = round(mean(cal_tbl_dat$score_before, na.rm = TRUE), 1),
+  score_after  = round(mean(cal_tbl_dat$score_after, na.rm = TRUE), 1),
+  ratio        = NA_real_,
+  floor_adj    = NA_real_
+)
+
+dplyr::bind_rows(cal_tbl_dat, avg_row) |>
+  dplyr::rename(
+    Metric = metric,
+    `Score without calibration` = score_before,
+    `Score with calibration` = score_after,
+    `Ratio (within-year spread / baseline mean)` = ratio,
+    `Score floor` = floor_adj
+  ) |>
+  dplyr::mutate(
+    Metric = factor(Metric, levels = c('Abundance', 'Blade Length', 'Short Shoot Density', 'Average'))
+  ) |>
+  dplyr::arrange(Metric) |>
+  gt::gt() |>
+  gt::fmt_number(columns = `Score floor`, decimals = 0) |>
+  gt::sub_missing(
+    columns = c(`Ratio (within-year spread / baseline mean)`, `Score floor`),
+    missing_text = '-'
+  ) |>
+  gt::cols_align('center', columns = -Metric) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = '#f0f0f0'), gt::cell_text(weight = 'bold')),
+    locations = gt::cells_body(rows = Metric == 'Average')
+  ) |>
+  gt_hdr()
+```

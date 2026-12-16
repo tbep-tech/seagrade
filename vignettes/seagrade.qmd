@@ -1,0 +1,131 @@
+---
+title: "Get started with seagrade"
+vignette: >
+  %\VignetteIndexEntry{Get started with seagrade}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    toc: true
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+---
+
+## Background
+
+Seagrass transects in Tampa Bay are monitored each year by several agencies. The Tampa Bay Estuary Program coordinates a training event before each field season so that all groups collect data in the same way. Each group independently assesses the same locations and the results are compared using report cards.
+
+The seagrade package scores the training data and creates the report cards. Each group is graded on how closely its values match the average across all groups for species abundance, blade length, and short shoot density.
+
+Other vignettes describe the details:
+
+* [Report cards](reportcard.html): how the report cards are created and what each section shows
+* [Scoring method](scoring.html): how scores are calculated
+* [Worked example](example.html): all calculations for one group
+
+## Installation
+
+Install the package from [r-universe](https://tbep-tech.r-universe.dev/seagrade):
+
+```{r}
+#| eval: false
+install.packages('seagrade', repos = c('https://tbep-tech.r-universe.dev', 'https://cloud.r-project.org'))
+```
+
+Then load the package:
+
+```{r}
+library(seagrade)
+```
+
+## Functions
+
+Functions are named with a prefix for what they do:
+
+* `anlz`: calculate scores from the training data
+* `show`: create one section of a report card
+* `render`: create complete report cards as html files
+* `util`: utility functions used by the others
+
+## Training data
+
+The `trndat` dataset has results for all years. There is one row for each group, transect, species, and metric.
+
+```{r}
+head(trndat)
+```
+
+Groups are assigned a letter each year in the `grp` column. The full name in the `grpact` column is used to identify a group in most functions.
+
+```{r}
+unique(trndat[trndat$yr == 2025, c('grp', 'grpact')])
+```
+
+## Grades for one year
+
+Scores are calculated in three steps. First, get the "true" values for the year as the average across groups.
+
+```{r}
+truvar <- anlz_truvar(trndat, 2025)
+truvar
+```
+
+Second, get the calibration values. These describe the typical spread between groups during a baseline period and require data from all years.
+
+```{r}
+cal <- anlz_calibrate(trndat)
+cal$cal_yrs
+```
+
+Third, get the grades for all groups.
+
+```{r}
+allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+allgrpscr
+```
+
+Use `raw = TRUE` to get numeric scores from 0 to 100.
+
+```{r}
+anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
+```
+
+## Results for one group
+
+Use `anlz_evalgrp()` to compare values from one group to the "true" values.
+
+```{r}
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+```
+
+Then use `anlz_sppdiff()` to get the average difference for each species. The `avediff` column shows that differences are typically less than one category for species that the group correctly identified.
+
+```{r}
+anlz_sppdiff(evalgrp, 'Abundance')[, c('Species', 'avediff', 'any_fp', 'any_missed')]
+```
+
+## Create a report card
+
+Use `render_report()` to create a report card for one group or for all groups in a year. This requires [Quarto](https://quarto.org/), which is included with recent versions of RStudio.
+
+```{r}
+#| eval: false
+# one group, creates C_2025.html
+render_report(trndat, 2025, outdir = 'docs', grp = 'C')
+
+# all groups
+render_report(trndat, 2025, outdir = 'docs')
+```
+
+See the [report card](reportcard.html) vignette for a description of each section.
+
+## Scores over time
+
+The `allyrscrs` dataset has scores for all years for each agency. It is created with `anlz_allyrscr()`.
+
+```{r}
+head(allyrscrs)
+```

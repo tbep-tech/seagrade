@@ -1,0 +1,34 @@
+mkdir <- function(fls = NULL){
+  out <- tempfile('index')
+  dir.create(out)
+  if(!is.null(fls))
+    file.create(file.path(out, fls))
+  out
+}
+
+test_that("index has links to all report cards", {
+  outdir <- mkdir(c('A_2024.html', 'C_2025.html', 'A_2025.html', 'scoring.html'))
+  result <- render_index(trndat, outdir)
+  expect_equal(basename(result), 'index.html')
+
+  html <- paste(readLines(result, encoding = 'UTF-8'), collapse = '\n')
+  expect_match(html, 'href="A_2024.html"', fixed = TRUE)
+  expect_match(html, gsub('^2025: ', '', exgrp), fixed = TRUE)
+  # other files are not report cards
+  expect_no_match(html, 'href="scoring.html"', fixed = TRUE)
+  # placeholders are replaced
+  expect_no_match(html, '__LOGO_SRC__|REPORT_CONTENT')
+
+  # recent years first, then in order by group
+  pos <- sapply(c('A_2025', 'C_2025', 'A_2024'), function(x) regexpr(x, html))
+  expect_false(is.unsorted(pos))
+
+  # can be repeated
+  expect_equal(render_index(trndat, outdir), result)
+})
+
+test_that("input is checked", {
+  expect_error(render_index(trndat, 'notafolder'), 'does not exist')
+  expect_error(render_index(trndat, mkdir()), 'No report cards')
+  expect_error(render_index(trndat, mkdir('Z_2025.html')), 'not found in trndat: Z_2025.html')
+})

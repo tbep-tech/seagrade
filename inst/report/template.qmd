@@ -1,0 +1,100 @@
+--- 
+title: '`r paste(params$yr, "transect training report:", params$grpnoyr)`'
+format: 
+  dashboard:
+    embed-resources: true
+    logo: images/tarponlogo.png
+    nav-buttons:
+      - icon: github
+        href: https://github.com/tbep-tech/seagrasstransect-training-reports
+        aria-label: GitHub
+    css: styles.css
+  
+params:
+  yr: yr
+  grp: grp
+  grpnoyr: grpnoyr
+  
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(seagrade)
+
+# saved by render_report
+dat <- readRDS('report.rds')
+allgrpscr <- dat$allgrpscr
+
+grp <- params$grp
+evalgrp <- anlz_evalgrp(dat$trndat, params$yr, grp, dat$truvar)
+
+cards <- lapply(
+  c('Abundance', 'Blade Length', 'Short Shoot Density'), 
+  function(x) show_card(evalgrp, grp, allgrpscr, x)
+  )
+```
+
+# Scores
+
+## Row {height=50%}
+
+### Column {.tabset}
+
+```{r}
+#| title: "Overall summary"
+gt::html(show_scrsum(allgrpscr, grp))
+```
+  
+```{r}
+#| title: "Transect summary"
+show_evaltrntab(evalgrp)
+```
+
+## Row {height=50%}
+
+```{r}
+bslib::layout_column_wrap(width = '250px', fill = F, cards[[1]], cards[[2]], cards[[3]])
+```
+
+# How to improve
+
+## Row {height=50%}
+
+```{r}
+#| title: "Abundance"
+show_scrimp(allgrpscr, grp, 'Abundance')
+```
+
+```{r}
+#| title: "Blade Length"
+show_scrimp(allgrpscr, grp, 'Blade Length')
+```
+
+```{r}
+#| title: "Short Shoot Density"
+show_scrimp(allgrpscr, grp, 'Short Shoot Density')
+```
+
+## Row {height=50%}
+
+```{r}
+#| title: "Seagrass identification"
+show_sppimp(evalgrp, 'seagrass')
+```
+
+```{r}
+#| title: "Non-SAV identification"
+show_sppimp(evalgrp, 'non-sav')
+```
+
+::: {.card title="Additional resources"}
+* [Seagrass Transect Training: Protocols](https://youtu.be/jfnVlIjJ-o4?si=xSyZtFT_8h96j7gu){target="_blank"}
+* [Seagrass Transect Training: Web Portal](https://youtu.be/cF9VluXSq0E?si=f4nz5_Ju4_yPnJI0){target="_blank"}
+* [Species Identification Guide](https://drive.google.com/file/d/1naZpND_Ur90abqND-ZhZ_fJtBBiuetjt/view){target="_blank"}
+* [Web Portal](https://dev.seagrass.wateratlas.usf.edu/){target="_blank"}
+* [Water Atlas Seagrass Page](https://tampabay.wateratlas.usf.edu/seagrass-monitoring/){target="_blank"}
+* [Seagrass Transect Dashboard](https://shiny.tbep.org/seagrasstransect-dash){target="_blank"}
+:::

@@ -1,0 +1,59 @@
+url: https://tbep-tech.github.io/seagrade/
+template:
+  bootstrap: 5
+  math-rendering: mathjax
+
+navbar:
+  structure:
+    left:  [intro, reference, articles, news]
+    right: [search, github]
+
+articles:
+- title: Get Started
+  navbar: ~
+  contents:
+  - seagrade
+- title: Articles
+  navbar: ~
+  contents:
+  - reportcard
+  - scoring
+  - example
+
+reference:
+- title: Calculate scores
+  desc: |
+    Functions for scoring the training data, in the order they are used.
+  contents:
+  - anlz_truespp
+  - anlz_truvar
+  - anlz_evalgrp
+  - anlz_sppdiff
+  - anlz_calibrate
+  - anlz_allgrpscr
+  - anlz_allyrscr
+- title: Show results
+  desc: |
+    Functions for creating each section of a report card and the plot for the multi-year dashboard.
+  contents:
+  - show_scrsum
+  - show_evaltrntab
+  - show_card
+  - show_scrimp
+  - show_sppimp
+  - show_allyrscr
+- title: Create report cards
+  desc: |
+    Functions for creating complete report cards.
+  contents: starts_with('render')
+- title: Datasets
+  desc: |
+    Training data and supporting datasets.
+  contents:
+  - trndat
+  - trnagency
+  - allyrscrs
+- title: Utility functions
+  desc: |
+    Functions used by other functions.
+  contents: starts_with('util')

@@ -1,0 +1,51 @@
+Package: seagrade
+Title: Grade Seagrass Transect Training for Tampa Bay
+Version: 0.0.0.9000
+Authors@R: 
+    person(given = "Marcus",
+      family = "Beck",
+      role = c("aut", "cre"),
+      email = "mbeck@tbep.org",
+      comment = c(ORCID = "0000-0002-4996-0059")
+    )
+Description: Functions to score and report results from the annual seagrass
+  transect training coordinated by the Tampa Bay Estuary Program. Field crews
+  independently assess species abundance, blade length, and short shoot density
+  at the same locations. Each group is graded on how closely its values match
+  the average across all groups. Report cards are created for each group to
+  show areas of good performance and areas for improvement.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: 
+  R (>= 4.1.0)
+Imports:
+  base64enc,
+  bslib,
+  dplyr (>= 1.1.0),
+  english,
+  gt,
+  gtExtras,
+  plotly,
+  purrr,
+  quarto,
+  scales,
+  svglite,
+  tibble,
+  tidyr
+Suggests: 
+  covr,
+  ggplot2,
+  htmltools,
+  knitr,
+  rmarkdown,
+  testthat (>= 3.0.0)
+SystemRequirements: Quarto command line tool (<https://quarto.org/>)
+LazyData: true
+LazyDataCompression: xz
+VignetteBuilder: quarto
+URL: https://github.com/tbep-tech/seagrade,
+  https://tbep-tech.github.io/seagrade/
+BugReports: https://github.com/tbep-tech/seagrade/issues
+Config/testthat/edition: 3

@@ -1,0 +1,176 @@
+---
+title: "How report cards are created"
+vignette: >
+  %\VignetteIndexEntry{How report cards are created}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    toc: true
+    html-table-processing: none
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+    warning: false
+---
+
+## Overview
+
+A report card is a web page with the results for one group in one year. Each `show` function creates one section of the report card. The `render_report()` function combines the sections using a template in the package.
+
+This vignette shows how to create each section for one group and what the results mean. The functions can be used with any group and year. You do not need to run them individually to create a complete report card. See [Create complete report cards](#create-complete-report-cards) to do this in one step.
+
+The table shows where each function is used.
+
+| Function | Report card page | Section |
+|:---------|:-----------------|:--------|
+| `show_scrsum()` | Scores | Overall summary |
+| `show_evaltrntab()` | Scores | Transect summary |
+| `show_card()` | Scores | Abundance, blade length, and short shoot density cards |
+| `show_scrimp()` | How to improve | Abundance, blade length, and short shoot density |
+| `show_sppimp()` | How to improve | Seagrass and non-SAV identification |
+
+The `show_allyrscr()` function is not used in the report cards. It creates the plot for the [multi-year dashboard](#multi-year-dashboard).
+
+## Prepare the data
+
+All of the `show` functions for the report card use results from the `anlz` functions. The example is for group C in 2025.
+
+```{r}
+library(seagrade)
+
+yr <- 2025
+grp <- unique(trndat$grpact[trndat$yr == yr & trndat$grp == 'C'])
+grp
+```
+
+Two inputs are needed. The first is the grades for all groups. The functions that compare a group to the others use this input.
+
+```{r}
+truvar <- anlz_truvar(trndat, yr)
+cal <- anlz_calibrate(trndat)
+allgrpscr <- anlz_allgrpscr(trndat, yr, truvar, cal = cal)
+allgrpscr
+```
+
+The second is the comparison of values from the group to the "true" values.
+
+```{r}
+evalgrp <- anlz_evalgrp(trndat, yr, grp, truvar)
+evalgrp
+```
+
+## Scores page
+
+### Overall summary
+
+`show_scrsum()` shows the total score and the number of groups with a higher, lower, or the same grade. A trophy is included if the grade is an A or A-. The function returns html text, so `gt::html()` is used to show the results. The text has different fonts and spacing in the report card because the template has its own style.
+
+```{r}
+gt::html(show_scrsum(allgrpscr, grp))
+```
+
+### Transect summary
+
+`show_evaltrntab()` shows the reported values in blue and the "true" values in gray for each species and transect. The bar in each graph is the "true" value and the vertical line is the reported value.
+
+```{r}
+show_evaltrntab(evalgrp)
+```
+
+A single dash is a species that the group missed. A double dash in parentheses is a species that no other group reported. Macroalgae are shaded in gray and are scored only on abundance.
+
+### Metric cards
+
+`show_card()` shows the grade for one metric and the average difference from the "true" values for each species. It is used once for each metric.
+
+The abundance card shows differences as Braun-Blanquet categories. Bars above zero are species where the group reported more cover than the "true" value. Missed species are orange. A species that no other group reported is described in the text but not shown in the plot.
+
+```{r}
+show_card(evalgrp, grp, allgrpscr, 'Abundance')
+```
+
+The blade length card shows differences in cm. Only seagrasses are included.
+
+```{r}
+show_card(evalgrp, grp, allgrpscr, 'Blade Length')
+```
+
+The short shoot density card shows percent differences.
+
+```{r}
+show_card(evalgrp, grp, allgrpscr, 'Short Shoot Density')
+```
+
+The grades are relative to the other groups. A group can receive an A even if the differences are not zero, because its values were closer to the "true" values than those from other groups.
+
+## How to improve page
+
+### Metrics
+
+`show_scrimp()` shows the grade for one metric and a link to the part of the training video for that metric. The link is not included if the grade is an A or A-.
+
+```{r}
+show_scrimp(allgrpscr, grp, 'Abundance')
+```
+
+```{r}
+show_scrimp(allgrpscr, grp, 'Blade Length')
+```
+
+```{r}
+show_scrimp(allgrpscr, grp, 'Short Shoot Density')
+```
+
+### Species identification
+
+`show_sppimp()` lists species that were missed or that no other group reported. It is used once for seagrass and once for macroalgae (non-SAV).
+
+```{r}
+show_sppimp(evalgrp, 'seagrass')
+```
+
+```{r}
+show_sppimp(evalgrp, 'non-sav')
+```
+
+## Create complete report cards
+
+`render_report()` runs all of the steps above and saves a report card for each group as one html file. Files are named with the letter of the group and the year. Use all years of data for the first argument because the scores depend on the baseline years.
+
+```{r}
+#| eval: false
+# one group, creates docs/C_2025.html
+render_report(trndat, 2025, outdir = 'docs', grp = 'C')
+
+# all groups in one year
+render_report(trndat, 2025, outdir = 'docs')
+
+# all groups and years
+for(yr in unique(trndat$yr))
+  render_report(trndat, yr, outdir = 'docs')
+```
+
+`render_index()` then creates a web page with links to all report cards in the folder.
+
+```{r}
+#| eval: false
+render_index(trndat, outdir = 'docs')
+```
+
+The template is included with the package and can be viewed as follows.
+
+```{r}
+#| eval: false
+file.edit(system.file('report/template.qmd', package = 'seagrade'))
+```
+
+## Multi-year dashboard
+
+`show_allyrscr()` shows scores across years for one agency. It is used in the [dashboard](https://tbep-tech.github.io/seagrasstransect-training-reports/app) and not in the report cards. The background colors show the range of scores for each grade and the line is the trend over time.
+
+```{r}
+#| fig-height: 9
+show_allyrscr(allyrscrs, 'TBEP')
+```
