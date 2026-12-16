@@ -1,0 +1,12 @@
+# Changelog
+
+## seagrade 0.0.0.9000
+
+- First version of the package. Functions were moved from the
+  [seagrasstransect-training-reports](https://github.com/tbep-tech/seagrasstransect-training-reports)
+  repository and renamed. Scores are unchanged.
+- Labels for the Braun-Blanquet categories are now no cover, solitary,
+  few shoots, 1-5%, 6-25%, 26-50%, 51-75%, and 76-100%.
+- Multi-year scores from
+  [`anlz_allyrscr()`](https://tbep-tech.github.io/seagrade/reference/anlz_allyrscr.md)
+  now include the TBW and SWK agencies by default.

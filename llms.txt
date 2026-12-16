@@ -1,0 +1,180 @@
+# seagrade
+
+R package for grading the annual seagrass transect training conducted by
+the [Tampa Bay Estuary Program](https://tbep.org).
+
+Field crews from several agencies assess the same locations at each
+training event. The package scores each group on how closely its values
+match the average across all groups for species abundance, blade length,
+and short shoot density. Report cards are created for each group to show
+areas of good performance and areas for improvement. The published
+report cards are available
+[here](https://tbep-tech.github.io/seagrasstransect-training-reports/).
+
+## Installation
+
+Install the package from
+[r-universe](https://tbep-tech.r-universe.dev/seagrade):
+
+``` r
+
+install.packages('seagrade', repos = c('https://tbep-tech.r-universe.dev', 'https://cloud.r-project.org'))
+```
+
+The development version can be installed from
+[GitHub](https://github.com/tbep-tech/seagrade):
+
+``` r
+
+# install.packages('remotes')
+remotes::install_github('tbep-tech/seagrade')
+```
+
+[Quarto](https://quarto.org/) is also required to create report cards.
+It is included with recent versions of RStudio.
+
+## Usage
+
+The training data for all years are included with the package. Get the
+grades for all groups in one year as follows:
+
+``` r
+
+library(seagrade)
+
+# "true" values for the year and calibration values from the baseline period
+truvar <- anlz_truvar(trndat, 2025)
+cal <- anlz_calibrate(trndat)
+
+# grades for all groups
+anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+```
+
+Create the report cards and a web page with links to each:
+
+``` r
+
+render_report(trndat, 2025, outdir = 'docs')
+render_index(trndat, outdir = 'docs')
+```
+
+## Vignettes
+
+- [Get
+  started](https://tbep-tech.github.io/seagrade/articles/seagrade.html):
+  overview of the package
+- [Report
+  cards](https://tbep-tech.github.io/seagrade/articles/reportcard.html):
+  how the report cards are created and what each section shows
+- [Scoring
+  method](https://tbep-tech.github.io/seagrade/articles/scoring.html):
+  how scores are calculated
+- [Worked
+  example](https://tbep-tech.github.io/seagrade/articles/example.html):
+  all calculations for one group
+
+The [reference
+page](https://tbep-tech.github.io/seagrade/reference/index.html) has a
+list of all functions and datasets.
+
+## Issues and suggestions
+
+Please report any issues and suggestions on the [issues
+link](https://github.com/tbep-tech/seagrade/issues) for the repository.
+
+## Contributing
+
+Please view our
+[contributing](https://github.com/tbep-tech/seagrade/blob/main/.github/CONTRIBUTING.md)
+guidelines for any changes or pull requests.
+
+## Code of Conduct
+
+Please note that the seagrade project is released with a [Contributor
+Code of
+Conduct](https://tbep-tech.github.io/seagrade/CODE_OF_CONDUCT.html). By
+contributing to this project, you agree to abide by its terms.
+
+# Package index
+
+## Calculate scores
+
+Functions for scoring the training data, in the order they are used.
+
+- [`anlz_truespp()`](https://tbep-tech.github.io/seagrade/reference/anlz_truespp.md)
+  : Get the consensus species list
+- [`anlz_truvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_truvar.md)
+  : Get the "true" values
+- [`anlz_evalgrp()`](https://tbep-tech.github.io/seagrade/reference/anlz_evalgrp.md)
+  : Compare values from one group to the "true" values
+- [`anlz_sppdiff()`](https://tbep-tech.github.io/seagrade/reference/anlz_sppdiff.md)
+  : Summarize differences from the "true" values by species
+- [`anlz_calibrate()`](https://tbep-tech.github.io/seagrade/reference/anlz_calibrate.md)
+  : Get calibration values from a baseline period
+- [`anlz_allgrpscr()`](https://tbep-tech.github.io/seagrade/reference/anlz_allgrpscr.md)
+  : Get scores for all groups in a year
+- [`anlz_allyrscr()`](https://tbep-tech.github.io/seagrade/reference/anlz_allyrscr.md)
+  : Get scores for all groups and years
+
+## Show results
+
+Functions for creating each section of a report card and the plot for
+the multi-year dashboard.
+
+- [`show_scrsum()`](https://tbep-tech.github.io/seagrade/reference/show_scrsum.md)
+  : Show the overall score for a group
+- [`show_evaltrntab()`](https://tbep-tech.github.io/seagrade/reference/show_evaltrntab.md)
+  : Show a table of reported and "true" values by transect
+- [`show_card()`](https://tbep-tech.github.io/seagrade/reference/show_card.md)
+  : Show a summary card for one metric
+- [`show_scrimp()`](https://tbep-tech.github.io/seagrade/reference/show_scrimp.md)
+  : Show how to improve the score for a metric
+- [`show_sppimp()`](https://tbep-tech.github.io/seagrade/reference/show_sppimp.md)
+  : Show how to improve species identification
+- [`show_allyrscr()`](https://tbep-tech.github.io/seagrade/reference/show_allyrscr.md)
+  : Show scores over time for an agency
+
+## Create report cards
+
+Functions for creating complete report cards.
+
+- [`render_index()`](https://tbep-tech.github.io/seagrade/reference/render_index.md)
+  : Create an index page for the report cards
+- [`render_report()`](https://tbep-tech.github.io/seagrade/reference/render_report.md)
+  : Create report cards for a training year
+
+## Datasets
+
+Training data and supporting datasets.
+
+- [`trndat`](https://tbep-tech.github.io/seagrade/reference/trndat.md) :
+  Seagrass transect training data
+- [`trnagency`](https://tbep-tech.github.io/seagrade/reference/trnagency.md)
+  : Seagrass monitoring agencies
+- [`allyrscrs`](https://tbep-tech.github.io/seagrade/reference/allyrscrs.md)
+  : Training scores for all years
+
+## Utility functions
+
+Functions used by other functions.
+
+- [`util_savspecies()`](https://tbep-tech.github.io/seagrade/reference/util_savspecies.md)
+  : Seagrass species used for scoring
+- [`util_troph()`](https://tbep-tech.github.io/seagrade/reference/util_troph.md)
+  : Trophy icon for high grades
+
+# Articles
+
+### Get Started
+
+- [Get started with
+  seagrade](https://tbep-tech.github.io/seagrade/articles/seagrade.md):
+
+### Articles
+
+- [How report cards are
+  created](https://tbep-tech.github.io/seagrade/articles/reportcard.md):
+- [How report card scores are
+  calculated](https://tbep-tech.github.io/seagrade/articles/scoring.md):
+- [Worked example for one
+  group](https://tbep-tech.github.io/seagrade/articles/example.md):
