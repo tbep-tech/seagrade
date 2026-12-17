@@ -19,5 +19,12 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Marcus Beck <mbeck@tbep.org>
+**Maintainer**: Marcus W Beck <mbeck@tbep.org>
 ([ORCID](https://orcid.org/0000-0002-4996-0059))
+
+Authors:
+
+- Sheila Scolaro-Moffatt
+  ([ORCID](https://orcid.org/0000-0003-3220-3737))
+
+- Kerry Flaherty-Walia ([ORCID](https://orcid.org/0000-0002-6032-0570))
