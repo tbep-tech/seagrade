@@ -20,7 +20,13 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Marcus Beck \email{mbeck@tbep.org} (\href{https://orcid.org/0000-0002-4996-0059}{ORCID})
+\strong{Maintainer}: Marcus W Beck \email{mbeck@tbep.org} (\href{https://orcid.org/0000-0002-4996-0059}{ORCID})
+
+Authors:
+\itemize{
+  \item Sheila Scolaro-Moffatt (\href{https://orcid.org/0000-0003-3220-3737}{ORCID})
+  \item Kerry Flaherty-Walia (\href{https://orcid.org/0000-0002-6032-0570}{ORCID})
+}
 
 }
 \keyword{internal}

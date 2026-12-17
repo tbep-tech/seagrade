@@ -1,13 +1,24 @@
 Package: seagrade
 Title: Grade Seagrass Transect Training for Tampa Bay
 Version: 0.0.0.9000
-Authors@R: 
-    person(given = "Marcus",
+Authors@R: c(
+    person(given = "Marcus W",
       family = "Beck",
       role = c("aut", "cre"),
       email = "mbeck@tbep.org",
       comment = c(ORCID = "0000-0002-4996-0059")
+    ),
+    person(given = "Sheila",
+      family = "Scolaro-Moffatt",
+      role = "aut",
+      comment = c(ORCID = "0000-0003-3220-3737")
+    ),
+    person(given = "Kerry",
+      family = "Flaherty-Walia",
+      role = "aut",
+      comment = c(ORCID = "0000-0002-6032-0570")
     )
+  )
 Description: Functions to score and report results from the annual seagrass
   transect training coordinated by the Tampa Bay Estuary Program. Field crews
   independently assess species abundance, blade length, and short shoot density
