@@ -10,3 +10,7 @@
 - Multi-year scores from
   [`anlz_allyrscr()`](https://tbep-tech.github.io/seagrade/reference/anlz_allyrscr.md)
   now include the TBW and SWK agencies by default.
+- Report cards no longer describe the direction as varying by species
+  only because a species matched the “true” value or had no measurements
+  for blade length or short shoot density. Missed species for abundance
+  now count as lower so that the text agrees with the plot.
