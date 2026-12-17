@@ -1,6 +1,6 @@
 # Changelog
 
-## seagrade 0.0.0.9000
+## seagrade 1.0.0
 
 - First version of the package. Functions were moved from the
   [seagrasstransect-training-reports](https://github.com/tbep-tech/seagrasstransect-training-reports)
