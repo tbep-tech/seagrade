@@ -18,8 +18,8 @@ test_that("identification errors are described for abundance", {
   # false positives are not in the plot, missed species are
   expect_no_match(html, 'DR: Gracilaria: ')
   expect_match(html, '(missed species)', fixed = TRUE)
-  # direction does not use identification errors
-  expect_match(html, 'typically much higher')
+  # Halodule is higher, the missed species is lower, the false positive is not used
+  expect_match(html, 'direction varies by species')
 })
 
 test_that("units are correct", {
@@ -29,6 +29,55 @@ test_that("units are correct", {
 
   html <- cardhtml(show_card(toyevl, '2020: CCC (z)', toyscr, 'Short Shoot Density'))
   expect_match(html, '+16% difference on average', fixed = TRUE)
+})
+
+test_that("species that were not recorded do not affect the direction", {
+  # Halodule is higher and Thalassia was not recorded
+  html <- cardhtml(show_card(toyevl, '2020: CCC (z)', toyscr, 'Blade Length'))
+  expect_match(html, '<b>Thalassia</b></i> not recorded', fixed = TRUE)
+  expect_no_match(html, 'direction varies by species')
+  expect_match(html, 'typically (slightly|much) higher')
+
+  # Halodule and Thalassia were lower and Syringodium was not recorded
+  grp <- unique(trndat$grpact[trndat$yr == 2026 & trndat$grp == 'A'])
+  truvar <- anlz_truvar(trndat, 2026)
+  evl <- anlz_evalgrp(trndat, 2026, grp, truvar)
+  scr <- anlz_allgrpscr(trndat, 2026, truvar, cal = anlz_calibrate(trndat))
+  html <- cardhtml(show_card(evl, grp, scr, 'Short Shoot Density'))
+  expect_match(html, 'typically slightly lower')
+})
+
+test_that("species that match do not affect the direction", {
+  # change the abundance reported for each species, all true values are 1-5%
+  lev <- levels(toyevl$`Abundance truval`)
+  dirtxt <- function(rep, scr = 'B', tru = rep('1-5%', length(rep))){
+    evl <- toyevl[rep(which(toyevl$Species == 'Halodule')[1], length(rep)), ]
+    evl$Species <- c('Halodule', 'Syringodium', 'Thalassia')[seq_along(rep)]
+    evl$`Abundance aveval` <- factor(rep, levels = lev, ordered = is.ordered(toyevl$`Abundance aveval`))
+    evl$`Abundance truval` <- factor(tru, levels = lev, ordered = is.ordered(toyevl$`Abundance truval`))
+    allscr <- toyscr
+    allscr$Abundance <- scr
+    html <- cardhtml(show_card(evl, '2020: CCC (z)', allscr, 'Abundance'))
+    gsub('^.*than other groups|^.*as other groups|</h4>.*$', '', gsub('\n', ' ', html))
+  }
+
+  # one match, others in the same direction
+  expect_equal(dirtxt(c('1-5%', 'solitary', 'few shoots')), ', typically slightly lower')
+  expect_equal(dirtxt(c('1-5%', '6-25%', '6-25%')), ', typically slightly higher')
+  expect_equal(dirtxt(c('1-5%', '1-5%', 'few shoots'), 'C'), ', typically much lower')
+  # one match, one higher, one lower
+  expect_equal(dirtxt(c('1-5%', '6-25%', 'few shoots')), ', direction varies by species')
+  # all match
+  expect_equal(dirtxt(c('1-5%', '1-5%', '1-5%')), '')
+  expect_equal(dirtxt(c('1-5%', '1-5%', '1-5%'), 'A'), ', good job!')
+  # one match, others missed
+  expect_equal(dirtxt(c('1-5%', NA, NA)), ', typically slightly lower')
+  # all missed
+  expect_equal(dirtxt(c(NA, NA, NA), 'D'), ', typically much lower')
+  # one missed, others higher
+  expect_equal(dirtxt(c(NA, '6-25%', '6-25%')), ', direction varies by species')
+  # false positives are not used
+  expect_equal(dirtxt(c('few shoots', '6-25%'), tru = c('1-5%', NA)), ', typically slightly lower')
 })
 
 test_that("text depends on the grade", {

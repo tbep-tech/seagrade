@@ -18,7 +18,7 @@ utils::globalVariables(c(
   'Short Shoot Density reported (average)', 'Short Shoot Density truval',
   'Site', 'Species', 'Total', 'Transect', 'abuaveval', 'abuavenum',
   'abutrunum', 'abutruval', 'any_fp', 'any_missed', 'aveval', 'avediff',
-  'aveperc', 'blavenum', 'bltrunum', 'cvgrp', 'dif', 'dispval', 'evalgrp',
+  'aveperc', 'blavenum', 'bltrunum', 'cvgrp', 'dif', 'dirspp', 'dispval', 'evalgrp',
   'grp', 'grpact', 'is_fp', 'is_missed', 'is_sav', 'n_grps', 'pct', 'plotval',
   'scr', 'sdgrp', 'sppdat', 'ssavenum', 'sstrunum', 'truval', 'val',
   'valtype', 'var', 'wt_abs', 'wt_pct', 'yr'

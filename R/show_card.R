@@ -26,11 +26,21 @@
 #'   for each species. Grades are relative to the other groups in the same year, so
 #'   an A does not mean that all differences were zero.
 #'
-#'   Species identification errors are shown only for abundance. Missed species
-#'   are orange in the plot. False positives are described in the text and not
-#'   included in the plot because the difference is always one category. Neither is
-#'   used to describe if a group was typically higher or lower than the "true"
-#'   values, unless there are no other species.
+#'   The text also describes if the group was typically higher or lower than the
+#'   "true" values or if this varied by species. This is based on the bars in the
+#'   plot:
+#'
+#'   * Species that match the "true" values are not used. For example, a group is
+#'     typically lower if one species matches and all others are lower.
+#'   * Missed species for abundance count as lower because they are scored as no
+#'     cover. These are orange in the plot.
+#'   * Species with no measurements from the group for blade length or short shoot
+#'     density are not used because there is no difference to score. These are
+#'     described as not recorded.
+#'   * False positives for abundance are not used because the difference is always
+#'     one category. These are described in the text and not included in the plot.
+#'
+#'   The direction is not described for a grade of A or if all species match.
 #'
 #' @return A \code{\link[bslib]{value_box}} with a plotly graph
 #'
@@ -74,16 +84,16 @@ show_card <- function(evalgrp, grp, allgrpscr, vr = c('Abundance', 'Blade Length
   sppdiff <- anlz_sppdiff(evalgrp, vr) |>
     dplyr::arrange(dplyr::desc(Species %in% util_savspecies()), Species)
 
-  # species used to describe the overall direction. Those with identification
-  # errors for abundance have a direction that is set by the scoring method, so
-  # these are not used unless there are no others.
-  sppdir <- sppdiff
-  if(isabu){
-    noerr <- sppdiff |>
-      dplyr::filter(!any_fp, !any_missed, !is.na(avediff))
-    if(nrow(noerr) > 0)
-      sppdir <- noerr
-  }
+  # species used to describe the overall direction, same as the bars in the plot.
+  # Those that match the true value, using the same precision as the card, have no
+  # direction. Missed species for abundance are lower because they are scored as no
+  # cover. Blade length and short shoot density are missing if there were no
+  # measurements. False positives are not in the plot and are not used.
+  sppdir <- sppdiff |>
+    dplyr::mutate(dirspp = sign(round(.data[[devcol]], if(ispct) 2 else 1))) |>
+    dplyr::filter(!is.na(dirspp), dirspp != 0)
+  if(isabu)
+    sppdir <- dplyr::filter(sppdir, !any_fp)
 
   scr <- allgrpscr |>
     dplyr::filter(grpact == !!grp) |>
@@ -92,8 +102,8 @@ show_card <- function(evalgrp, grp, allgrpscr, vr = c('Abundance', 'Blade Length
 
   # card heading
   hiscr <- scr %in% c('A-', 'B+', 'B')
-  dirave <- sign(round(mean(sppdir[[devcol]], na.rm = TRUE), 1))
-  dirspp <- unique(sign(sppdir[[devcol]]))
+  ishi <- any(sppdir$dirspp == 1)
+  islo <- any(sppdir$dirspp == -1)
 
   txtdev <- dplyr::case_when(
     scr == 'A' ~ 'reported values are more consistent than other groups',
@@ -103,11 +113,11 @@ show_card <- function(evalgrp, grp, allgrpscr, vr = c('Abundance', 'Blade Length
 
   txtdir <- dplyr::case_when(
     scr == 'A' ~ ', good job!',
-    length(dirspp) > 1 ~ ', direction varies by species',
-    dirave == 1 & hiscr ~ ', typically slightly higher',
-    dirave == -1 & hiscr ~ ', typically slightly lower',
-    dirave == 1 & !hiscr ~ ', typically much higher',
-    dirave == -1 & !hiscr ~ ', typically much lower',
+    ishi & islo ~ ', direction varies by species',
+    ishi & hiscr ~ ', typically slightly higher',
+    islo & hiscr ~ ', typically slightly lower',
+    ishi & !hiscr ~ ', typically much higher',
+    islo & !hiscr ~ ', typically much lower',
     TRUE ~ ''
   )
 

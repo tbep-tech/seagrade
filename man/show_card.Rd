@@ -48,11 +48,22 @@ The text has the grade, a comparison to the other groups, and the difference
 for each species. Grades are relative to the other groups in the same year, so
 an A does not mean that all differences were zero.
 
-Species identification errors are shown only for abundance. Missed species
-are orange in the plot. False positives are described in the text and not
-included in the plot because the difference is always one category. Neither is
-used to describe if a group was typically higher or lower than the "true"
-values, unless there are no other species.
+The text also describes if the group was typically higher or lower than the
+"true" values or if this varied by species. This is based on the bars in the
+plot:
+\itemize{
+\item Species that match the "true" values are not used. For example, a group is
+typically lower if one species matches and all others are lower.
+\item Missed species for abundance count as lower because they are scored as no
+cover. These are orange in the plot.
+\item Species with no measurements from the group for blade length or short shoot
+density are not used because there is no difference to score. These are
+described as not recorded.
+\item False positives for abundance are not used because the difference is always
+one category. These are described in the text and not included in the plot.
+}
+
+The direction is not described for a grade of A or if all species match.
 }
 \examples{
 truvar <- anlz_truvar(trndat, 2025)
