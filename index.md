@@ -11,6 +11,17 @@ areas of good performance and areas for improvement. The published
 report cards are available
 [here](https://tbep-tech.github.io/seagrasstransect-training-reports/).
 
+Each report card has two pages. The first page shows the group’s overall
+score and its scores for each metric, with the differences from the
+average for each species.
+
+![](reference/figures/reportcard_scores.png)
+
+The second page shows where the group can improve, with links to
+resources for each metric and for species identification.
+
+![](reference/figures/reportcard_improve.png)
+
 ## Installation
 
 Install the package from

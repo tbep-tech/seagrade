@@ -14,7 +14,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/tbep-tech/seagrade/blob/v1.0.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/tbep-tech/seagrade/blob/main/DESCRIPTION)
 
 Beck M, Scolaro-Moffatt S, Flaherty-Walia K (2026). *seagrade: Grade
 Seagrass Transect Training for Tampa Bay*. R package version 1.0.0,
