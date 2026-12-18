@@ -11,6 +11,14 @@ R package for grading the annual seagrass transect training conducted by the [Ta
 
 Field crews from several agencies assess the same locations at each training event. The package scores each group on how closely its values match the average across all groups for species abundance, blade length, and short shoot density. Report cards are created for each group to show areas of good performance and areas for improvement. The published report cards are available [here](https://tbep-tech.github.io/seagrasstransect-training-reports/).
 
+Each report card has two pages. The first page shows the group's overall score and its scores for each metric, with the differences from the average for each species.
+
+![](man/figures/reportcard_scores.png)
+
+The second page shows where the group can improve, with links to resources for each metric and for species identification.
+
+![](man/figures/reportcard_improve.png)
+
 ## Installation
 
 Install the package from [r-universe](https://tbep-tech.r-universe.dev/seagrade):
