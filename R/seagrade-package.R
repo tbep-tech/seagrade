@@ -12,14 +12,14 @@ NULL
 # column names used in dplyr, tidyr, and gt functions
 utils::globalVariables(c(
   'Abundance', 'Abundance aveval', 'Abundance reported (most common)',
-  'Abundance truval', 'Blade Length', 'Blade Length aveval',
-  'Blade Length reported (average)', 'Blade Length truval',
+  'Abundance consval', 'Blade Length', 'Blade Length aveval',
+  'Blade Length reported (average)', 'Blade Length consval',
   'Short Shoot Density', 'Short Shoot Density aveval',
-  'Short Shoot Density reported (average)', 'Short Shoot Density truval',
+  'Short Shoot Density reported (average)', 'Short Shoot Density consval',
   'Site', 'Species', 'Total', 'Transect', 'abuaveval', 'abuavenum',
-  'abutrunum', 'abutruval', 'any_fp', 'any_missed', 'aveval', 'avediff',
-  'aveperc', 'blavenum', 'bltrunum', 'cvgrp', 'dif', 'dirspp', 'dispval', 'evalgrp',
+  'abuconsnum', 'abuconsval', 'any_fp', 'any_missed', 'aveval', 'avediff',
+  'aveperc', 'blavenum', 'blconsnum', 'cvgrp', 'dif', 'dirspp', 'dispval', 'evalgrp',
   'grp', 'grpact', 'is_fp', 'is_missed', 'is_sav', 'n_grps', 'pct', 'plotval',
-  'scr', 'sdgrp', 'sppdat', 'ssavenum', 'sstrunum', 'truval', 'val',
+  'scr', 'sdgrp', 'sppdat', 'ssavenum', 'ssconsnum', 'consval', 'val',
   'valtype', 'var', 'wt_abs', 'wt_pct', 'yr'
 ))

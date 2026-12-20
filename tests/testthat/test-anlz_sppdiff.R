@@ -23,7 +23,7 @@ test_that("a false positive is one category for any reported value", {
   for(i in c(0.1, 1, 5)){
     dat <- toydat
     dat$aveval[dat$Species == 'DR: Gracilaria' & dat$var == 'Abundance'] <- i
-    evl <- anlz_evalgrp(dat, 2020, '2020: CCC (z)', toytru)
+    evl <- anlz_evalgrp(dat, 2020, '2020: CCC (z)', toycons)
     result <- anlz_sppdiff(evl, 'Abundance')
     gra <- result[result$Species == 'DR: Gracilaria', ]
     expect_equal(gra$avediff, 1)
@@ -42,7 +42,7 @@ test_that("blade length uses the difference in cm", {
 test_that("percent difference is symmetric and weighted by the coefficient of variation", {
   result <- anlz_sppdiff(toyevl, 'Short Shoot Density')
   hal <- result[result$Species == 'Halodule', ]
-  # 300 reported and 200 true is 100 / 250 with a weight of 1 / (1 + 100 / 200)
+  # 300 reported and 200 consensus is 100 / 250 with a weight of 1 / (1 + 100 / 200)
   wts <- c(1 / 1.5, 1)
   expect_equal(hal$aveperc, round(sum(wts * c(0.4, 0)) / sum(wts), 3))
   expect_equal(hal$aveperc, 0.16)

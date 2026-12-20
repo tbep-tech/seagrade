@@ -26,9 +26,9 @@
 #'   \code{\link{render_report}}
 #'
 #' @examples
-#' truvar <- anlz_truvar(trndat, 2025)
+#' consvar <- anlz_consvar(trndat, 2025)
 #' grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-#' evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+#' evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 #'
 #' show_sppimp(evalgrp, 'seagrass')
 #' show_sppimp(evalgrp, 'non-sav')
@@ -42,10 +42,10 @@ show_sppimp <- function(evalgrp, spp = c('seagrass', 'non-sav')){
   sppid <- evalgrp[if(spp == 'seagrass') issav else !issav, ]
 
   norpt <- is.na(sppid$`Abundance aveval`)
-  notru <- is.na(sppid$`Abundance truval`)
+  nocons <- is.na(sppid$`Abundance consval`)
 
-  sppmiss <- sort(unique(sppid$Species[norpt & !notru]))
-  sppfp <- sort(unique(sppid$Species[!norpt & notru]))
+  sppmiss <- sort(unique(sppid$Species[norpt & !nocons]))
+  sppfp <- sort(unique(sppid$Species[!norpt & nocons]))
 
   cnttxt <- function(x) ifelse(length(x) == 1, 'one', 'a few')
   ssptxt <- function(x) paste0(' (', paste(x, collapse = ', '), ')! ')

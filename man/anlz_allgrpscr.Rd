@@ -7,7 +7,7 @@
 anlz_allgrpscr(
   trndat,
   yr,
-  truvar,
+  consvar,
   raw = FALSE,
   raw_diff = FALSE,
   spp_diff = FALSE,
@@ -21,8 +21,8 @@ anlz_allgrpscr(
 
 \item{yr}{integer, training year}
 
-\item{truvar}{data frame of "true" values from \code{\link{anlz_truvar}} for
-the same year}
+\item{consvar}{data frame of consensus values from \code{\link{anlz_consvar}}
+for the same year}
 
 \item{raw}{logical, return numeric scores from 0 to 100 instead of letter
 grades}
@@ -53,7 +53,7 @@ A data frame with one row for each group (\code{grpact}) and columns for
 \code{TRUE}.
 
 If \code{spp_diff} is \code{TRUE}, a data frame with one row for each group,
-metric (\code{var}), and \code{Species}. The \code{aveval}, \code{truval},
+metric (\code{var}), and \code{Species}. The \code{aveval}, \code{consval},
 \code{avediff}, and \code{aveperc} columns are from
 \code{\link{anlz_sppdiff}}. The \code{devval} column is the difference used
 for scoring, based on \code{metric}.
@@ -86,20 +86,20 @@ between groups for the year and \code{mean_sd} is the average from
 \code{\link{anlz_calibrate}}.
 }
 \examples{
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
 
 # letter grades
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 
 # numeric scores
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 
 # raw metric scores
-anlz_allgrpscr(trndat, 2025, truvar, raw_diff = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, raw_diff = TRUE)
 
 # differences by species
-anlz_allgrpscr(trndat, 2025, truvar, spp_diff = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, spp_diff = TRUE)
 }
 \seealso{
 \code{\link{anlz_calibrate}}, \code{\link{anlz_allyrscr}},

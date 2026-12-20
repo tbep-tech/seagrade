@@ -13,7 +13,7 @@ test_that("adding years after the baseline has no effect", {
 
 test_that("spread is the standard deviation of raw scores", {
   result <- anlz_calibrate(toydat)$mean_sd
-  raw <- anlz_allgrpscr(toydat, 2020, toytru, raw_diff = TRUE)
+  raw <- anlz_allgrpscr(toydat, 2020, toycons, raw_diff = TRUE)
   expect_named(result, c('Abundance', 'Blade Length', 'Short Shoot Density'))
   expect_equal(result$Abundance, sd(raw$Abundance))
 })
@@ -21,7 +21,7 @@ test_that("spread is the standard deviation of raw scores", {
 test_that("spread is averaged across years", {
   dat <- trndat[trndat$yr %in% 2020:2021, ]
   sds <- sapply(2020:2021, function(x){
-    sd(anlz_allgrpscr(dat, x, anlz_truvar(dat, x), raw_diff = TRUE)$`Blade Length`)
+    sd(anlz_allgrpscr(dat, x, anlz_consvar(dat, x), raw_diff = TRUE)$`Blade Length`)
   })
   expect_equal(anlz_calibrate(dat)$mean_sd$`Blade Length`, mean(sds))
 })

@@ -21,18 +21,18 @@ toydat <- tibble::tribble(
   ) |>
   dplyr::mutate(yr = 2020, grp = substr(grpact, 7, 7))
 
-toytru <- anlz_truvar(toydat, 2020)
-toyevl <- anlz_evalgrp(toydat, 2020, '2020: CCC (z)', toytru)
+toycons <- anlz_consvar(toydat, 2020)
+toyevl <- anlz_evalgrp(toydat, 2020, '2020: CCC (z)', toycons)
 
 # grades for text, CCC is the lowest and BBB is the highest
-toyscr <- anlz_allgrpscr(toydat, 2020, toytru)
+toyscr <- anlz_allgrpscr(toydat, 2020, toycons)
 
 # package data, group C in 2025 is the example used in the vignettes
 exgrp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-extru <- anlz_truvar(trndat, 2025)
+excons <- anlz_consvar(trndat, 2025)
 excal <- anlz_calibrate(trndat)
-exscr <- anlz_allgrpscr(trndat, 2025, extru, cal = excal)
-exevl <- anlz_evalgrp(trndat, 2025, exgrp, extru)
+exscr <- anlz_allgrpscr(trndat, 2025, excons, cal = excal)
+exevl <- anlz_evalgrp(trndat, 2025, exgrp, excons)
 
 # data frame of grades for any set of total scores
 mkscr <- function(grds){

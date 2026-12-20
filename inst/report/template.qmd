@@ -29,7 +29,7 @@ dat <- readRDS('report.rds')
 allgrpscr <- dat$allgrpscr
 
 grp <- params$grp
-evalgrp <- anlz_evalgrp(dat$trndat, params$yr, grp, dat$truvar)
+evalgrp <- anlz_evalgrp(dat$trndat, params$yr, grp, dat$consvar)
 
 cards <- lapply(
   c('Abundance', 'Blade Length', 'Short Shoot Density'), 

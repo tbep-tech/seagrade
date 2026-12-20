@@ -1,6 +1,6 @@
 tabhtml <- function(x) as.character(gt::as_raw_html(x, inline_css = FALSE))
 
-test_that("table has reported and true values", {
+test_that("table has reported and consensus values", {
   result <- show_evaltrntab(exevl)
   expect_s3_class(result, 'gt_tbl')
   expect_match(tabhtml(result), 'non-SAV')
@@ -9,7 +9,7 @@ test_that("table has reported and true values", {
 test_that("labels with two words are separated correctly", {
   evl <- toyevl
   evl$`Abundance aveval`[evl$Site == '1' & evl$Species == 'Halodule'] <- 'few shoots'
-  evl$`Abundance truval`[evl$Site == '1' & evl$Species == 'Halodule'] <- 'few shoots'
+  evl$`Abundance consval`[evl$Site == '1' & evl$Species == 'Halodule'] <- 'few shoots'
   result <- tabhtml(show_evaltrntab(evl))
   expect_match(result, '<b>few shoots</b></span>', fixed = TRUE)
   expect_match(result, '<b>(few shoots)</b></span>', fixed = TRUE)

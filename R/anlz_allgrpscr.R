@@ -3,9 +3,9 @@
 #' Get the score for each metric and the total score for all groups in a training
 #' year.
 #'
-#' @inheritParams anlz_truespp
-#' @param truvar data frame of "true" values from \code{\link{anlz_truvar}} for
-#'   the same year
+#' @inheritParams anlz_consspp
+#' @param consvar data frame of consensus values from \code{\link{anlz_consvar}}
+#'   for the same year
 #' @param raw logical, return numeric scores from 0 to 100 instead of letter
 #'   grades
 #' @param raw_diff logical, return the raw metric scores before they are converted
@@ -50,7 +50,7 @@
 #'   \code{TRUE}.
 #'
 #'   If \code{spp_diff} is \code{TRUE}, a data frame with one row for each group,
-#'   metric (\code{var}), and \code{Species}. The \code{aveval}, \code{truval},
+#'   metric (\code{var}), and \code{Species}. The \code{aveval}, \code{consval},
 #'   \code{avediff}, and \code{aveperc} columns are from
 #'   \code{\link{anlz_sppdiff}}. The \code{devval} column is the difference used
 #'   for scoring, based on \code{metric}.
@@ -63,21 +63,21 @@
 #'   \code{\link{show_scrsum}}
 #'
 #' @examples
-#' truvar <- anlz_truvar(trndat, 2025)
+#' consvar <- anlz_consvar(trndat, 2025)
 #' cal <- anlz_calibrate(trndat)
 #'
 #' # letter grades
-#' anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+#' anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 #'
 #' # numeric scores
-#' anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
+#' anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 #'
 #' # raw metric scores
-#' anlz_allgrpscr(trndat, 2025, truvar, raw_diff = TRUE)
+#' anlz_allgrpscr(trndat, 2025, consvar, raw_diff = TRUE)
 #'
 #' # differences by species
-#' anlz_allgrpscr(trndat, 2025, truvar, spp_diff = TRUE)
-anlz_allgrpscr <- function(trndat, yr, truvar, raw = FALSE, raw_diff = FALSE, spp_diff = FALSE, cal = NULL, k = 50,
+#' anlz_allgrpscr(trndat, 2025, consvar, spp_diff = TRUE)
+anlz_allgrpscr <- function(trndat, yr, consvar, raw = FALSE, raw_diff = FALSE, spp_diff = FALSE, cal = NULL, k = 50,
                            metric = c(Abundance = 'abs', `Blade Length` = 'abs', `Short Shoot Density` = 'pct')){
 
   varnms <- c('Abundance', 'Blade Length', 'Short Shoot Density')
@@ -92,14 +92,14 @@ anlz_allgrpscr <- function(trndat, yr, truvar, raw = FALSE, raw_diff = FALSE, sp
     dplyr::filter(yr == !!yr) |>
     dplyr::distinct(grpact) |>
     dplyr::mutate(
-      evalgrp = purrr::map(grpact, ~ anlz_evalgrp(trndat, yr, .x, truvar))
+      evalgrp = purrr::map(grpact, ~ anlz_evalgrp(trndat, yr, .x, consvar))
     ) |>
     tidyr::crossing(var = varnms) |>
     dplyr::mutate(
       sppdat = purrr::map2(evalgrp, var, function(evalgrp, var){
         anlz_sppdiff(evalgrp, var) |>
           dplyr::mutate(devval = if(metric[[var]] == 'pct') aveperc else avediff) |>
-          dplyr::select('Species', 'aveval', 'truval', 'avediff', 'aveperc', 'devval')
+          dplyr::select('Species', 'aveval', 'consval', 'avediff', 'aveperc', 'devval')
       })
     ) |>
     dplyr::select(-evalgrp)

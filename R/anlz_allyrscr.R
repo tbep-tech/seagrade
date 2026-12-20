@@ -38,9 +38,9 @@ anlz_allyrscr <- function(trndat, na.rm = TRUE, usemon = TRUE, cal = NULL,
 
   out <- purrr::map(unique(trndat$yr), function(yr){
 
-    truvar <- anlz_truvar(trndat, yr)
+    consvar <- anlz_consvar(trndat, yr)
 
-    anlz_allgrpscr(trndat, yr, truvar, raw = TRUE, cal = cal, metric = metric) |>
+    anlz_allgrpscr(trndat, yr, consvar, raw = TRUE, cal = cal, metric = metric) |>
       dplyr::mutate(yr = yr, .before = 1)
 
   }) |>

@@ -1,20 +1,20 @@
-#' Compare values from one group to the "true" values
+#' Compare values from one group to the consensus values
 #'
-#' Combine the values reported by one group with the "true" values for each
+#' Combine the values reported by one group with the consensus values for each
 #' transect and species.
 #'
-#' @inheritParams anlz_truespp
+#' @inheritParams anlz_consspp
 #' @param grp character, full name of the group as in the \code{grpact} column of
 #'   \code{\link{trndat}}
-#' @param truvar data frame of "true" values from \code{\link{anlz_truvar}}
+#' @param consvar data frame of consensus values from \code{\link{anlz_consvar}}
 #'
 #' @details Rows include all species that were reported by the group or that are
 #'   on the consensus list. A species identification error has a value on only one
 #'   side of the comparison:
 #'
-#'   * **Missed species**: the reported abundance is \code{NA} and the "true"
+#'   * **Missed species**: the reported abundance is \code{NA} and the consensus
 #'     abundance is not.
-#'   * **False positive**: the "true" abundance is \code{NA} and the reported
+#'   * **False positive**: the consensus abundance is \code{NA} and the reported
 #'     abundance is not.
 #'
 #'   The \code{sdgrp} columns show how much the groups disagreed with each other
@@ -33,7 +33,7 @@
 #'   \code{Species}. Each metric has three columns:
 #'
 #'   * \code{<metric> aveval}: value reported by the group
-#'   * \code{<metric> truval}: "true" value
+#'   * \code{<metric> consval}: consensus value
 #'   * \code{<metric> sdgrp}: numeric, standard deviation across groups
 #'
 #'   Values for abundance are factors with labels for the Braun-Blanquet
@@ -44,17 +44,17 @@
 #'
 #' @concept anlz
 #'
-#' @seealso \code{\link{anlz_truvar}}, \code{\link{anlz_sppdiff}},
+#' @seealso \code{\link{anlz_consvar}}, \code{\link{anlz_sppdiff}},
 #'   \code{\link{show_evaltrntab}}
 #'
 #' @examples
-#' truvar <- anlz_truvar(trndat, 2025)
+#' consvar <- anlz_consvar(trndat, 2025)
 #'
 #' # full name for group C
 #' grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
 #'
-#' anlz_evalgrp(trndat, 2025, grp, truvar)
-anlz_evalgrp <- function(trndat, yr, grp, truvar){
+#' anlz_evalgrp(trndat, 2025, grp, consvar)
+anlz_evalgrp <- function(trndat, yr, grp, consvar){
 
   bblev <- util_bblev()
   abulev <- as.character(bblev)
@@ -66,10 +66,10 @@ anlz_evalgrp <- function(trndat, yr, grp, truvar){
     dplyr::select(Site, Species, var, aveval)
 
   # standard deviation across all groups at each transect, only for the
-  # combinations of site, species, and metric that are in truvar
+  # combinations of site, species, and metric that are in consvar
   sprdgrp <- trndat |>
     dplyr::filter(yr == !!yr) |>
-    dplyr::semi_join(truvar, by = c('Site', 'Species', 'var')) |>
+    dplyr::semi_join(consvar, by = c('Site', 'Species', 'var')) |>
     dplyr::mutate(
       val = dplyr::if_else(
         var == 'Abundance',
@@ -84,10 +84,10 @@ anlz_evalgrp <- function(trndat, yr, grp, truvar){
     tidyr::pivot_wider(names_from = var, values_from = sdgrp, names_glue = '{var} sdgrp')
 
   out <- datyrgrp |>
-    dplyr::full_join(truvar, by = c('Site', 'Species', 'var')) |>
-    dplyr::filter(!(aveval == 0 & truval == 0)) |>
+    dplyr::full_join(consvar, by = c('Site', 'Species', 'var')) |>
+    dplyr::filter(!(aveval == 0 & consval == 0)) |>
     tidyr::pivot_longer(
-      cols = c(aveval, truval),
+      cols = c(aveval, consval),
       names_to = 'valtype',
       values_to = 'val'
     ) |>
@@ -98,7 +98,7 @@ anlz_evalgrp <- function(trndat, yr, grp, truvar){
     ) |>
     dplyr::mutate(
       `Abundance aveval` = factor(`Abundance aveval`, levels = abulev, labels = abulab),
-      `Abundance truval` = factor(`Abundance truval`, levels = abulev, labels = abulab)
+      `Abundance consval` = factor(`Abundance consval`, levels = abulev, labels = abulab)
     ) |>
     dplyr::mutate_if(is.numeric, ~ sprintf('%0.1f', .)) |>
     dplyr::mutate_if(is.character, ~ ifelse(. == 'NA', NA_character_, .)) |>

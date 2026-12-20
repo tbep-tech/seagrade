@@ -31,20 +31,20 @@ metrics_ord <- c('Abundance', 'Blade Length', 'Short Shoot Density')
 # type of difference for each metric, same as the defaults
 scr_metric <- c(Abundance = 'abs', `Blade Length` = 'abs', `Short Shoot Density` = 'pct')
 
-truvar <- anlz_truvar(trndat, ex_yr)
+consvar <- anlz_consvar(trndat, ex_yr)
 cal <- anlz_calibrate(trndat)
-evalgrp <- anlz_evalgrp(trndat, ex_yr, ex_grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, ex_yr, ex_grp, consvar)
 
 # raw scores, numeric scores, and grades for all groups
-raw_all <- anlz_allgrpscr(trndat, ex_yr, truvar, raw_diff = TRUE)
-num_all <- anlz_allgrpscr(trndat, ex_yr, truvar, cal = cal, raw = TRUE)
+raw_all <- anlz_allgrpscr(trndat, ex_yr, consvar, raw_diff = TRUE)
+num_all <- anlz_allgrpscr(trndat, ex_yr, consvar, cal = cal, raw = TRUE)
 ex_rawd <- dplyr::filter(raw_all, grpact == ex_grp)
 ex_grpscr_raw <- dplyr::filter(num_all, grpact == ex_grp)
-ex_grpscr <- anlz_allgrpscr(trndat, ex_yr, truvar, cal = cal) |>
+ex_grpscr <- anlz_allgrpscr(trndat, ex_yr, consvar, cal = cal) |>
   dplyr::filter(grpact == ex_grp)
 
 # differences by species for the group
-sppdiffall <- anlz_allgrpscr(trndat, ex_yr, truvar, spp_diff = TRUE) |>
+sppdiffall <- anlz_allgrpscr(trndat, ex_yr, consvar, spp_diff = TRUE) |>
   dplyr::filter(grpact == ex_grp)
 
 # spread for the year compared to the baseline and the score floor
@@ -73,24 +73,24 @@ This vignette applies the workflow from the [scoring vignette](scoring.html) to 
 
 ## Raw differences
 
-The table below shows the raw data used for scoring.  Each row is one transect (site) and species (macroalgae or seagrass), with the group's reported value, the cross-group true value, and the weighted difference between them for each metric (a percent difference for short shoot density, a cm difference for blade length, a category-position difference for abundance). The weighted difference column is already discounted by the transect-level weight $w_{s,t}$ and not simply the difference between reported and true (unless the weight is 1). Likewise, the "Average" row below each species is a true weighted average of the transect-level values above it (the sum of the weighted differences divided by the weights).  An example for one species using the weights follows this table.
+The table below shows the raw data used for scoring.  Each row is one transect (site) and species (macroalgae or seagrass), with the group's reported value, the cross-group consensus value, and the weighted difference between them for each metric (a percent difference for short shoot density, a cm difference for blade length, a category-position difference for abundance). The weighted difference column is already discounted by the transect-level weight $w_{s,t}$ and not simply the difference between reported and consensus (unless the weight is 1). Likewise, the "Average" row below each species is a true weighted average of the transect-level values above it (the sum of the weighted differences divided by the weights).  An example for one species using the weights follows this table.
 
 ```{r}
 #| label: tbl-example-evalgrp
-#| tbl-cap: !expr paste0("Raw data and initial calculations for group ", ex_grp_label, " in ", ex_yr, ".  Macroalgae are shown first (no blade lengths or short shoot density) followed by seagrass.  The differences between reported and true are weighted. Similarly, the Average row per species is a true weighted average of the difference values (not a plain average).")
+#| tbl-cap: !expr paste0("Raw data and initial calculations for group ", ex_grp_label, " in ", ex_yr, ".  Macroalgae are shown first (no blade lengths or short shoot density) followed by seagrass.  The differences between reported and consensus are weighted. Similarly, the Average row per species is a true weighted average of the difference values (not a plain average).")
 
 base_dat <- evalgrp |>
   dplyr::mutate(Transect = as.numeric(Site))
 
 mkcols <- function(vr){
   rep_v <- as.numeric(base_dat[[paste(vr, 'aveval')]])
-  tru_v <- as.numeric(base_dat[[paste(vr, 'truval')]])
+  cons_v <- as.numeric(base_dat[[paste(vr, 'consval')]])
   sdg_v <- as.numeric(base_dat[[paste(vr, 'sdgrp')]])
   if(scr_metric[[vr]] == 'pct'){
-    diff_v <- ifelse(is.na(rep_v) | is.na(tru_v) | tru_v == 0, NA, (rep_v - tru_v) / ((rep_v + tru_v) / 2))
-    sprd_v <- ifelse(is.na(sdg_v) | is.na(tru_v) | tru_v == 0, NA, sdg_v / tru_v)
+    diff_v <- ifelse(is.na(rep_v) | is.na(cons_v) | cons_v == 0, NA, (rep_v - cons_v) / ((rep_v + cons_v) / 2))
+    sprd_v <- ifelse(is.na(sdg_v) | is.na(cons_v) | cons_v == 0, NA, sdg_v / cons_v)
   } else {
-    diff_v <- ifelse(is.na(rep_v) | is.na(tru_v), NA, rep_v - tru_v)
+    diff_v <- ifelse(is.na(rep_v) | is.na(cons_v), NA, rep_v - cons_v)
     sprd_v <- sdg_v
   }
   wt_v     <- 1 / (1 + ifelse(is.na(sprd_v), 0, sprd_v))
@@ -102,7 +102,7 @@ mkcols <- function(vr){
   }
   tibble::tibble(
     rep = ifelse(is.na(rep_v), '-', as.character(rep_v)),
-    tru = ifelse(is.na(tru_v), '-', as.character(tru_v)),
+    cons = ifelse(is.na(cons_v), '-', as.character(cons_v)),
     dif = diff_fmt
   )
 }
@@ -112,7 +112,7 @@ metcols <- purrr::map(metrics_ord, mkcols) |> purrr::set_names(metrics_ord)
 pertrn <- tibble::tibble(Species = base_dat$Species, Transect = as.character(base_dat$Transect), sort_key = base_dat$Transect)
 for(vr in metrics_ord){
   pertrn[[paste(vr, 'reported')]] <- metcols[[vr]]$rep
-  pertrn[[paste(vr, 'true')]]     <- metcols[[vr]]$tru
+  pertrn[[paste(vr, 'consensus')]]     <- metcols[[vr]]$cons
   pertrn[[paste(vr, 'diff')]]     <- metcols[[vr]]$dif
 }
 
@@ -123,7 +123,7 @@ avgrows <- purrr::map(sort(unique(base_dat$Species)), function(sp){
     sd <- sppdiffall |> dplyr::filter(var == vr, Species == sp)
     devval <- if(nrow(sd) == 0) NA else sd$devval[1]
     row[[paste(vr, 'reported')]] <- '-'
-    row[[paste(vr, 'true')]]     <- '-'
+    row[[paste(vr, 'consensus')]]     <- '-'
     row[[paste(vr, 'diff')]] <- if(is.na(devval)){
       '-'
     } else if(scr_metric[[vr]] == 'pct'){
@@ -144,9 +144,9 @@ dplyr::bind_rows(pertrn, avgrows) |>
   gt::tab_spanner(label = 'Blade Length', columns = dplyr::starts_with('Blade Length')) |>
   gt::tab_spanner(label = 'Short Shoot Density', columns = dplyr::starts_with('Short Shoot Density')) |>
   gt::cols_label(
-    `Abundance reported` = 'Reported', `Abundance true` = 'True', `Abundance diff` = 'Weighted Diff',
-    `Blade Length reported` = 'Reported', `Blade Length true` = 'True', `Blade Length diff` = 'Weighted Diff',
-    `Short Shoot Density reported` = 'Reported', `Short Shoot Density true` = 'True', `Short Shoot Density diff` = 'Weighted Diff'
+    `Abundance reported` = 'Reported', `Abundance consensus` = 'Consensus', `Abundance diff` = 'Weighted Diff',
+    `Blade Length reported` = 'Reported', `Blade Length consensus` = 'Consensus', `Blade Length diff` = 'Weighted Diff',
+    `Short Shoot Density reported` = 'Reported', `Short Shoot Density consensus` = 'Consensus', `Short Shoot Density diff` = 'Weighted Diff'
   ) |>
   gt::tab_style(
     style = list(gt::cell_fill(color = '#004F7E'), gt::cell_text(color = 'white', weight = 'bold')),
@@ -182,16 +182,16 @@ illus_dat <- purrr::map(pct_metrics, function(vr){
       Site,
       Species,
       aveval = as.numeric(.data[[paste(vr, 'aveval')]]),
-      truval = as.numeric(.data[[paste(vr, 'truval')]]),
+      consval = as.numeric(.data[[paste(vr, 'consval')]]),
       sdgrp  = as.numeric(.data[[paste(vr, 'sdgrp')]])
     )
 }) |>
   dplyr::bind_rows() |>
-  dplyr::filter(!is.na(aveval), !is.na(truval)) |>
+  dplyr::filter(!is.na(aveval), !is.na(consval)) |>
   dplyr::mutate(
-    perdiff = aveval - truval,
-    perpct  = (aveval - truval) / ((aveval + truval) / 2),
-    cvgrp   = ifelse(is.na(sdgrp) | truval == 0, NA, sdgrp / truval),
+    perdiff = aveval - consval,
+    perpct  = (aveval - consval) / ((aveval + consval) / 2),
+    cvgrp   = ifelse(is.na(sdgrp) | consval == 0, NA, sdgrp / consval),
     wt      = 1 / (1 + ifelse(is.na(cvgrp), 0, cvgrp)),
     wpct    = perpct * wt
   )
@@ -199,7 +199,7 @@ illus_dat <- purrr::map(pct_metrics, function(vr){
 illus_summ <- illus_dat |>
   dplyr::summarize(
     n = dplyr::n(),
-    pct_of_avg   = ifelse(mean(truval) == 0, NA, (mean(aveval) - mean(truval)) / ((mean(aveval) + mean(truval)) / 2)),
+    pct_of_avg   = ifelse(mean(consval) == 0, NA, (mean(aveval) - mean(consval)) / ((mean(aveval) + mean(consval)) / 2)),
     avg_of_pct   = mean(perpct, na.rm = TRUE),
     # true weighted average (sum(w*x)/sum(w)), matching how anlz_sppdiff
     # computes aveperc/avediff, not a plain mean of the already-weighted
@@ -225,13 +225,13 @@ To demonstrate how the weights are factored into the weighted differences and th
 
 ```{r}
 #| label: tbl-example-pairing
-#| tbl-cap: !expr paste0("Per-transect reported vs. true ", tolower(illus_metric), " for *", illus_spp, "*, group ", ex_grp_label, ", ", ex_yr, ". The percent difference is computed separately at each transect, then discounted by that transect's cross-group weight, before averaging.")
+#| tbl-cap: !expr paste0("Per-transect reported vs. consensus ", tolower(illus_metric), " for *", illus_spp, "*, group ", ex_grp_label, ", ", ex_yr, ". The percent difference is computed separately at each transect, then discounted by that transect's cross-group weight, before averaging.")
 
 illus_rows |>
   dplyr::transmute(
     Transect = as.numeric(Site),
     Reported = round(aveval, 1),
-    True     = round(truval, 1),
+    Consensus = round(consval, 1),
     `Percent difference` = paste0(sprintf('%.0f', perpct * 100), '%'),
     cvst   = ifelse(is.na(cvgrp), '-', sprintf('%.2f', cvgrp)),
     wtst   = sprintf('%.2f', wt),
@@ -428,7 +428,7 @@ Finally, the table below shows the group's scores with and without score calibra
 #| label: tbl-example-cal
 #| tbl-cap: !expr paste0("Effect of calibration on scores for group ", ex_grp_label, " in ", ex_yr, ". The floor is the lowest possible score any group could receive in this year for each metric.  Ratios less than one raise the floor above 50. The Average row is the mean of the two score columns across the three metrics.")
 
-ex_grpscr_nocal_raw <- anlz_allgrpscr(trndat, ex_yr, truvar, raw = TRUE) |>
+ex_grpscr_nocal_raw <- anlz_allgrpscr(trndat, ex_yr, consvar, raw = TRUE) |>
   dplyr::filter(grpact == ex_grp) |>
   tidyr::pivot_longer(-grpact, names_to = 'metric', values_to = 'score_before') |>
   dplyr::select(-grpact)

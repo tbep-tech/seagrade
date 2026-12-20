@@ -31,9 +31,9 @@ group received a D. The right side explains how scores are calculated, with a
 link to the scoring vignette.
 }
 \examples{
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
-allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
 
 gt::html(show_scrsum(allgrpscr, grp))

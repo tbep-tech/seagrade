@@ -57,8 +57,8 @@ anlz_calibrate <- function(trndat, metric = c(Abundance = 'abs', `Blade Length` 
   cal_yrs <- cal_yrs[seq_len(min(n_cal_yrs, length(cal_yrs)))]
 
   yr_spreads <- purrr::map(cal_yrs, function(yr){
-    truvar <- anlz_truvar(trndat, yr)
-    anlz_allgrpscr(trndat, yr, truvar, raw_diff = TRUE, metric = metric) |>
+    consvar <- anlz_consvar(trndat, yr)
+    anlz_allgrpscr(trndat, yr, consvar, raw_diff = TRUE, metric = metric) |>
       dplyr::summarise(
         dplyr::across(Abundance:`Short Shoot Density`, ~ stats::sd(.x, na.rm = TRUE))
       )

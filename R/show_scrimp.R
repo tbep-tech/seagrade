@@ -22,9 +22,9 @@
 #' @seealso \code{\link{show_sppimp}}, \code{\link{render_report}}
 #'
 #' @examples
-#' truvar <- anlz_truvar(trndat, 2025)
+#' consvar <- anlz_consvar(trndat, 2025)
 #' cal <- anlz_calibrate(trndat)
-#' allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+#' allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 #' grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
 #'
 #' show_scrimp(allgrpscr, grp, 'Blade Length')

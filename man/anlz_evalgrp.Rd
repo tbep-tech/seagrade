@@ -2,9 +2,9 @@
 % Please edit documentation in R/anlz_evalgrp.R
 \name{anlz_evalgrp}
 \alias{anlz_evalgrp}
-\title{Compare values from one group to the "true" values}
+\title{Compare values from one group to the consensus values}
 \usage{
-anlz_evalgrp(trndat, yr, grp, truvar)
+anlz_evalgrp(trndat, yr, grp, consvar)
 }
 \arguments{
 \item{trndat}{data frame of training data, see \code{\link{trndat}}}
@@ -14,14 +14,14 @@ anlz_evalgrp(trndat, yr, grp, truvar)
 \item{grp}{character, full name of the group as in the \code{grpact} column of
 \code{\link{trndat}}}
 
-\item{truvar}{data frame of "true" values from \code{\link{anlz_truvar}}}
+\item{consvar}{data frame of consensus values from \code{\link{anlz_consvar}}}
 }
 \value{
 A data frame with one row for each transect (\code{Site}) and
 \code{Species}. Each metric has three columns:
 \itemize{
 \item \code{<metric> aveval}: value reported by the group
-\item \code{<metric> truval}: "true" value
+\item \code{<metric> consval}: consensus value
 \item \code{<metric> sdgrp}: numeric, standard deviation across groups
 }
 
@@ -30,7 +30,7 @@ categories. Values for blade length and short shoot density are character
 strings rounded to one decimal.
 }
 \description{
-Combine the values reported by one group with the "true" values for each
+Combine the values reported by one group with the consensus values for each
 transect and species.
 }
 \details{
@@ -38,9 +38,9 @@ Rows include all species that were reported by the group or that are
 on the consensus list. A species identification error has a value on only one
 side of the comparison:
 \itemize{
-\item \strong{Missed species}: the reported abundance is \code{NA} and the "true"
+\item \strong{Missed species}: the reported abundance is \code{NA} and the consensus
 abundance is not.
-\item \strong{False positive}: the "true" abundance is \code{NA} and the reported
+\item \strong{False positive}: the consensus abundance is \code{NA} and the reported
 abundance is not.
 }
 
@@ -57,15 +57,15 @@ This function includes step 3 of the scoring workflow and the comparison
 used for step 4.
 }
 \examples{
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 
 # full name for group C
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
 
-anlz_evalgrp(trndat, 2025, grp, truvar)
+anlz_evalgrp(trndat, 2025, grp, consvar)
 }
 \seealso{
-\code{\link{anlz_truvar}}, \code{\link{anlz_sppdiff}},
+\code{\link{anlz_consvar}}, \code{\link{anlz_sppdiff}},
 \code{\link{show_evaltrntab}}
 }
 \concept{anlz}

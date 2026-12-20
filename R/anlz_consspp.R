@@ -20,11 +20,11 @@
 #'
 #' @concept anlz
 #'
-#' @seealso \code{\link{anlz_truvar}}
+#' @seealso \code{\link{anlz_consvar}}
 #'
 #' @examples
-#' anlz_truespp(trndat, 2025)
-anlz_truespp <- function(trndat, yr){
+#' anlz_consspp(trndat, 2025)
+anlz_consspp <- function(trndat, yr){
 
   out <- trndat |>
     dplyr::filter(yr == !!yr, var == 'Abundance') |>

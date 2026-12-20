@@ -8,7 +8,7 @@ test_that("columns and grades are correct", {
 })
 
 test_that("agencies with more than one group are averaged", {
-  scr <- anlz_allgrpscr(trndat, 2024, anlz_truvar(trndat, 2024), cal = excal, raw = TRUE)
+  scr <- anlz_allgrpscr(trndat, 2024, anlz_consvar(trndat, 2024), cal = excal, raw = TRUE)
   scr <- mean(scr$Total[grepl('PCDEM', scr$grpact)])
   expect_equal(result$scr[result$yr == 2024 & result$grp == 'PCDEM' & result$var == 'Total'], scr)
 })

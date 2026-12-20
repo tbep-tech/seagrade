@@ -65,11 +65,11 @@ unique(trndat[trndat$yr == 2025, c('grp', 'grpact')])
 
 ## Grades for one year
 
-Scores are calculated in three steps. First, get the "true" values for the year as the average across groups.
+Scores are calculated in three steps. First, get the consensus values for the year as the average across groups.
 
 ```{r}
-truvar <- anlz_truvar(trndat, 2025)
-truvar
+consvar <- anlz_consvar(trndat, 2025)
+consvar
 ```
 
 Second, get the calibration values. These describe the typical spread between groups during a baseline period and require data from all years.
@@ -82,23 +82,23 @@ cal$cal_yrs
 Third, get the grades for all groups.
 
 ```{r}
-allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 allgrpscr
 ```
 
 Use `raw = TRUE` to get numeric scores from 0 to 100.
 
 ```{r}
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 ```
 
 ## Results for one group
 
-Use `anlz_evalgrp()` to compare values from one group to the "true" values.
+Use `anlz_evalgrp()` to compare values from one group to the consensus values.
 
 ```{r}
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 ```
 
 Then use `anlz_sppdiff()` to get the average difference for each species. The `avediff` column shows that differences are typically less than one category for species that the group correctly identified.

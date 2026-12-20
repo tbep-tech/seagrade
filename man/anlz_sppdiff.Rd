@@ -2,7 +2,7 @@
 % Please edit documentation in R/anlz_sppdiff.R
 \name{anlz_sppdiff}
 \alias{anlz_sppdiff}
-\title{Summarize differences from the "true" values by species}
+\title{Summarize differences from the consensus values by species}
 \usage{
 anlz_sppdiff(
   evalgrp,
@@ -19,12 +19,12 @@ anlz_sppdiff(
 A data frame with one row for each species and these columns:
 \itemize{
 \item \code{Species}: species name
-\item \code{aveval}, \code{truval}: average reported and "true" values across
+\item \code{aveval}, \code{consval}: average reported and consensus values across
 transects. Abundance is rounded to the nearest category position. These
 are for display and are not used to calculate the differences.
 \item \code{avediff}: weighted average difference in the units of the metric
 \item \code{aveperc}: weighted average percent difference as a proportion
-\item \code{sdtruv}, \code{cvtruv}: average across transects of the standard
+\item \code{sdconsv}, \code{cvconsv}: average across transects of the standard
 deviation and coefficient of variation between groups, for reference
 \item \code{any_fp}, \code{any_missed}: logical, if the species was a false
 positive or was missed at any transect. These are included only for
@@ -32,7 +32,7 @@ abundance and are for display.
 }
 }
 \description{
-Summarize how much a group differed from the "true" values for each species, as
+Summarize how much a group differed from the consensus values for each species, as
 a weighted average across transects.
 }
 \details{
@@ -41,9 +41,9 @@ combined into one value for each species. This function includes steps 4 to 6
 of the scoring workflow.
 
 \strong{Differences.} Two types of differences are calculated at each transect.
-The first is the reported minus the "true" value in the units of the metric.
+The first is the reported minus the consensus value in the units of the metric.
 The second is the symmetric percent difference, which is the same difference
-divided by the average of the reported and "true" values. Abundance is
+divided by the average of the reported and consensus values. Abundance is
 evaluated as the position of each Braun-Blanquet category from 1 (no cover)
 to 8 (76-100\% cover), so a difference of 1 is one category.
 
@@ -51,10 +51,10 @@ to 8 (76-100\% cover), so a difference of 1 is one category.
 disagreed with each other. The weight for the difference in units is
 \code{1 / (1 + sdgrp)}, where \code{sdgrp} is the standard deviation across
 groups from \code{\link{anlz_evalgrp}}. The weight for the percent difference
-is \code{1 / (1 + sdgrp / truval)}, which is based on the coefficient of
+is \code{1 / (1 + sdgrp / consval)}, which is based on the coefficient of
 variation and does not depend on the units. The weight is 1 if fewer than two
-groups reported a value. The weights do not consider how the "true" values
-vary between transects.
+groups reported a value. The weights do not consider how the consensus
+values vary between transects.
 
 \strong{Weighted average.} Differences are combined as the sum of the weights
 times the differences, divided by the sum of the weights. The influence of
@@ -68,17 +68,17 @@ whether the species was present.
 
 \strong{Blade length and short shoot density.} These include only the seagrass
 species in \code{\link{util_savspecies}} because they are not measured for
-macroalgae. A transect is not used if either the reported or "true" value is
-missing.
+macroalgae. A transect is not used if either the reported or consensus value
+is missing.
 
 The results do not include a measure of how consistent the differences were
 across transects. Most species are found at only two to four transects, which
 is too few for a reliable estimate.
 }
 \examples{
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 anlz_sppdiff(evalgrp, 'Abundance')
 anlz_sppdiff(evalgrp, 'Short Shoot Density')

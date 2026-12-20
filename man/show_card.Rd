@@ -40,19 +40,20 @@ This creates one of the three metric cards at the bottom of the Scores
 page of the report card. The function is used once for each metric.
 
 The plot has one bar for each species to show the average difference from the
-"true" values from \code{\link{anlz_sppdiff}}. Bars above zero are higher than
-the "true" values and bars below zero are lower. Differences are categories
-for abundance, cm for blade length, and percent for short shoot density.
+consensus values from \code{\link{anlz_sppdiff}}. Bars above zero are higher
+than the consensus values and bars below zero are lower. Differences are
+categories for abundance, cm for blade length, and percent for short shoot
+density.
 
 The text has the grade, a comparison to the other groups, and the difference
 for each species. Grades are relative to the other groups in the same year, so
 an A does not mean that all differences were zero.
 
 The text also describes if the group was typically higher or lower than the
-"true" values or if this varied by species. This is based on the bars in the
-plot:
+consensus values or if this varied by species. This is based on the bars in
+the plot:
 \itemize{
-\item Species that match the "true" values are not used. For example, a group is
+\item Species that match the consensus values are not used. For example, a group is
 typically lower if one species matches and all others are lower.
 \item Missed species for abundance count as lower because they are scored as no
 cover. These are orange in the plot.
@@ -66,11 +67,11 @@ one category. These are described in the text and not included in the plot.
 The direction is not described for a grade of A or if all species match.
 }
 \examples{
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
-allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 crd <- show_card(evalgrp, grp, allgrpscr, 'Abundance')
 

@@ -3,4 +3,5 @@
 * First version of the package. Functions were moved from the [seagrasstransect-training-reports](https://github.com/tbep-tech/seagrasstransect-training-reports) repository and renamed. Scores are unchanged.
 * Labels for the Braun-Blanquet categories are now no cover, solitary, few shoots, 1-5%, 6-25%, 26-50%, 51-75%, and 76-100%.
 * Multi-year scores from `anlz_allyrscr()` now include the TBW and SWK agencies by default.
-* Report cards no longer describe the direction as varying by species only because a species matched the "true" value or had no measurements for blade length or short shoot density. Missed species for abundance now count as lower so that the text agrees with the plot.
+* Report cards no longer describe the direction as varying by species only because a species matched the consensus value or had no measurements for blade length or short shoot density. Missed species for abundance now count as lower so that the text agrees with the plot.
+* `anlz_truvar()` and `anlz_truespp()` are now `anlz_consvar()` and `anlz_consspp()`, the `truvar` argument and `truval` column are now `consvar`/`consval`, and related internal names (`sdtruv`/`cvtruv`, `trucol`, etc.) follow the same "cons" convention, to avoid implying the cross-group average is an absolute ground truth.

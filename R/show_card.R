@@ -18,19 +18,20 @@
 #'   page of the report card. The function is used once for each metric.
 #'
 #'   The plot has one bar for each species to show the average difference from the
-#'   "true" values from \code{\link{anlz_sppdiff}}. Bars above zero are higher than
-#'   the "true" values and bars below zero are lower. Differences are categories
-#'   for abundance, cm for blade length, and percent for short shoot density.
+#'   consensus values from \code{\link{anlz_sppdiff}}. Bars above zero are higher
+#'   than the consensus values and bars below zero are lower. Differences are
+#'   categories for abundance, cm for blade length, and percent for short shoot
+#'   density.
 #'
 #'   The text has the grade, a comparison to the other groups, and the difference
 #'   for each species. Grades are relative to the other groups in the same year, so
 #'   an A does not mean that all differences were zero.
 #'
 #'   The text also describes if the group was typically higher or lower than the
-#'   "true" values or if this varied by species. This is based on the bars in the
-#'   plot:
+#'   consensus values or if this varied by species. This is based on the bars in
+#'   the plot:
 #'
-#'   * Species that match the "true" values are not used. For example, a group is
+#'   * Species that match the consensus values are not used. For example, a group is
 #'     typically lower if one species matches and all others are lower.
 #'   * Missed species for abundance count as lower because they are scored as no
 #'     cover. These are orange in the plot.
@@ -52,11 +53,11 @@
 #'   \code{\link{render_report}}
 #'
 #' @examples
-#' truvar <- anlz_truvar(trndat, 2025)
+#' consvar <- anlz_consvar(trndat, 2025)
 #' cal <- anlz_calibrate(trndat)
-#' allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+#' allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 #' grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-#' evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+#' evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 #'
 #' crd <- show_card(evalgrp, grp, allgrpscr, 'Abundance')
 #'
@@ -85,8 +86,8 @@ show_card <- function(evalgrp, grp, allgrpscr, vr = c('Abundance', 'Blade Length
     dplyr::arrange(dplyr::desc(Species %in% util_savspecies()), Species)
 
   # species used to describe the overall direction, same as the bars in the plot.
-  # Those that match the true value, using the same precision as the card, have no
-  # direction. Missed species for abundance are lower because they are scored as no
+  # Those that match the consensus value, using the same precision as the card,
+  # have no direction. Missed species for abundance are lower because they are scored as no
   # cover. Blade length and short shoot density are missing if there were no
   # measurements. False positives are not in the plot and are not used.
   sppdir <- sppdiff |>
@@ -143,7 +144,7 @@ show_card <- function(evalgrp, grp, allgrpscr, vr = c('Abundance', 'Blade Length
       dplyr::mutate(
         dispval = dplyr::case_when(
           any_fp ~ 'recorded but not confirmed by any other group',
-          any_missed ~ paste0('missed, true cover was ', names(util_bblev())[truval]),
+          any_missed ~ paste0('missed, consensus cover was ', names(util_bblev())[consval]),
           TRUE ~ dispval
         )
       )
@@ -173,13 +174,13 @@ show_card <- function(evalgrp, grp, allgrpscr, vr = c('Abundance', 'Blade Length
   # hover text and axis title
   pls <- ifelse(toplo$plotval > 0, '+', '')
   if(isabu){
-    ttl <- 'Avg. diff. from true<br>(+/- categories)'
+    ttl <- 'Avg. diff. from consensus<br>(+/- categories)'
     hovtxt <- paste0(toplo$Species, ': ', pls, toplo$plotval, ' categories', ifelse(toplo$any_missed, ' (missed species)', ''))
   } else if(ispct){
-    ttl <- 'Avg. diff. from true (%)'
+    ttl <- 'Avg. diff. from consensus (%)'
     hovtxt <- paste0(toplo$Species, ': ', pls, round(toplo$plotval, 0), '%')
   } else {
-    ttl <- paste0('Avg. diff. from true<br>(', unit_lab, ')')
+    ttl <- paste0('Avg. diff. from consensus<br>(', unit_lab, ')')
     hovtxt <- paste0(toplo$Species, ': ', pls, round(toplo$plotval, 1), ' ', unit_lab)
   }
 

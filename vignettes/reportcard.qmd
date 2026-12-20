@@ -48,16 +48,16 @@ grp
 Two inputs are needed. The first is the grades for all groups. The functions that compare a group to the others use this input.
 
 ```{r}
-truvar <- anlz_truvar(trndat, yr)
+consvar <- anlz_consvar(trndat, yr)
 cal <- anlz_calibrate(trndat)
-allgrpscr <- anlz_allgrpscr(trndat, yr, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, yr, consvar, cal = cal)
 allgrpscr
 ```
 
-The second is the comparison of values from the group to the "true" values.
+The second is the comparison of values from the group to the consensus values.
 
 ```{r}
-evalgrp <- anlz_evalgrp(trndat, yr, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, yr, grp, consvar)
 evalgrp
 ```
 
@@ -73,7 +73,7 @@ gt::html(show_scrsum(allgrpscr, grp))
 
 ### Transect summary
 
-`show_evaltrntab()` shows the reported values in blue and the "true" values in gray for each species and transect. The bar in each graph is the "true" value and the vertical line is the reported value.
+`show_evaltrntab()` shows the reported values in blue and the consensus values in gray for each species and transect. The bar in each graph is the consensus value and the vertical line is the reported value.
 
 ```{r}
 show_evaltrntab(evalgrp)
@@ -83,9 +83,9 @@ A single dash is a species that the group missed. A double dash in parentheses i
 
 ### Metric cards
 
-`show_card()` shows the grade for one metric and the average difference from the "true" values for each species. It is used once for each metric.
+`show_card()` shows the grade for one metric and the average difference from the consensus values for each species. It is used once for each metric.
 
-The abundance card shows differences as Braun-Blanquet categories. Bars above zero are species where the group reported more cover than the "true" value. Missed species are orange. A species that no other group reported is described in the text but not shown in the plot.
+The abundance card shows differences as Braun-Blanquet categories. Bars above zero are species where the group reported more cover than the consensus value. Missed species are orange. A species that no other group reported is described in the text but not shown in the plot.
 
 ```{r}
 show_card(evalgrp, grp, allgrpscr, 'Abundance')
@@ -103,7 +103,7 @@ The short shoot density card shows percent differences.
 show_card(evalgrp, grp, allgrpscr, 'Short Shoot Density')
 ```
 
-The grades are relative to the other groups. A group can receive an A even if the differences are not zero, because its values were closer to the "true" values than those from other groups.
+The grades are relative to the other groups. A group can receive an A even if the differences are not zero, because its values were closer to the consensus values than those from other groups.
 
 ## How to improve page
 

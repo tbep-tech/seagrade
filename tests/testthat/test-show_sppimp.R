@@ -14,7 +14,7 @@ test_that("false positives are described", {
 test_that("more than one species is described", {
   evl <- toyevl
   evl$`Abundance aveval` <- NA
-  evl$`Abundance truval`[] <- '1-5%'
+  evl$`Abundance consval`[] <- '1-5%'
   result <- show_sppimp(evl, 'seagrass')
   # one entry for a species missed at two transects
   expect_match(result, 'Missed a few (Halodule, Thalassia)!', fixed = TRUE)

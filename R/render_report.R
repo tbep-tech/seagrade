@@ -89,10 +89,10 @@ render_report <- function(trndat, yr, outdir, grp = NULL, quiet = FALSE){
   Sys.setenv(QUARTO_R = R.home('bin'), R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep))
 
   # data used by the template for all groups
-  truvar <- anlz_truvar(trndat, yr)
-  allgrpscr <- anlz_allgrpscr(trndat, yr, truvar, cal = anlz_calibrate(trndat))
+  consvar <- anlz_consvar(trndat, yr)
+  allgrpscr <- anlz_allgrpscr(trndat, yr, consvar, cal = anlz_calibrate(trndat))
   saveRDS(
-    list(trndat = trndat, truvar = truvar, allgrpscr = allgrpscr),
+    list(trndat = trndat, consvar = consvar, allgrpscr = allgrpscr),
     file.path(tmpdir, 'report.rds')
   )
 
