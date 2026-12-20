@@ -8,22 +8,22 @@ group C in 2025, starting from the raw per-transect data.
 
 The table below shows the raw data used for scoring. Each row is one
 transect (site) and species (macroalgae or seagrass), with the group’s
-reported value, the cross-group true value, and the weighted difference
-between them for each metric (a percent difference for short shoot
-density, a cm difference for blade length, a category-position
+reported value, the cross-group consensus value, and the weighted
+difference between them for each metric (a percent difference for short
+shoot density, a cm difference for blade length, a category-position
 difference for abundance). The weighted difference column is already
 discounted by the transect-level weight \\w\_{s,t}\\ and not simply the
-difference between reported and true (unless the weight is 1). Likewise,
-the “Average” row below each species is a true weighted average of the
-transect-level values above it (the sum of the weighted differences
-divided by the weights). An example for one species using the weights
-follows this table.
+difference between reported and consensus (unless the weight is 1).
+Likewise, the “Average” row below each species is a true weighted
+average of the transect-level values above it (the sum of the weighted
+differences divided by the weights). An example for one species using
+the weights follows this table.
 
 [TABLE]
 
 Table 1: Raw data and initial calculations for group C in 2025.
 Macroalgae are shown first (no blade lengths or short shoot density)
-followed by seagrass. The differences between reported and true are
+followed by seagrass. The differences between reported and consensus are
 weighted. Similarly, the Average row per species is a true weighted
 average of the difference values (not a plain average).
 
@@ -31,14 +31,14 @@ To demonstrate how the weights are factored into the weighted
 differences and the species averages, the table below shows the full
 example for group C’s short shoot density for *Thalassia*:
 
-| Transect | Reported | True | Percent difference | Cross-group CV (σ_(s,t)) | Weight (w_(s,t)) | Weighted % difference |
+| Transect | Reported | Consensus | Percent difference | Cross-group CV (σ_(s,t)) | Weight (w_(s,t)) | Weighted % difference |
 |----|----|----|----|----|----|----|
 | 3 | 0.7 | 1.0 | -35% | 0.45 | 0.69 | -24% |
 | 6 | 0.0 | 0.2 | -200% | 2.78 | 0.26 | -53% |
 | 8 | 1.3 | 1.9 | -37% | 0.43 | 0.70 | -26% |
 | 9 | 3.3 | 3.3 | 0% | 0.10 | 0.91 | 0% |
 
-Table 2: Per-transect reported vs. true short shoot density for
+Table 2: Per-transect reported vs. consensus short shoot density for
 *Thalassia*, group C, 2025. The percent difference is computed
 separately at each transect, then discounted by that transect’s
 cross-group weight, before averaging.

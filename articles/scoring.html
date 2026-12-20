@@ -96,10 +96,10 @@
 </h3>
 <p>The full scoring workflow, from raw field data to a final letter grade, is:</p>
 <ol type="1">
-<li>Identify the “true” (consensus) species at each transect.</li>
-<li>Calculate the “true” value for each metric and species at each transect, as the cross-group average.</li>
+<li>Identify the consensus species at each transect.</li>
+<li>Calculate the consensus value for each metric and species at each transect, as the cross-group average.</li>
 <li>Calculate the cross-group variation in reported values for each species/transect/metric, for the transect-level weight.</li>
-<li>Calculate each group’s difference (reported minus true) for each species/transect/metric.</li>
+<li>Calculate each group’s difference (reported minus consensus) for each species/transect/metric.</li>
 <li>Apply the transect-level weight from step 3 to each transect’s difference from step 4, discounting differences at transects where groups disagreed a lot.</li>
 <li>Combine the weighted per-transect differences from step 5 across transects into one difference value per species/metric, using a true weighted average (weighted by the same transect-level weight from step 3, not a plain average), so a transect with a larger weight counts for more.</li>
 <li>Roll up species into a raw metric score as the plain average of those per-species differences.</li>
@@ -121,28 +121,28 @@ Figure 1: The scoring workflow’s steps and their dependencies. Step 3’s wei
 </h2>
 <p>Not every species recorded across all groups counts toward scoring. A species at a given transect (site/quadrat) is considered present if at least two distinct groups reported it with non-zero abundance. This removes likely misidentifications while still being inclusive, i.e., a species does not need to be unanimous, just corroborated. False positives (found by the current group but not found by any other groups) or false negatives (found by at least two other groups but not the current group) are considered in the abundance metric calculations. Species identifications include seagrass and macroalgae. Both are scored on abundance, but only seagrass is used to assess blade length and short shoot density.</p>
 <div class="cell">
-<div id="tbl-truespp" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-truespp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="tbl-consspp" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-consspp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 1: Consensus species at each transect in 2025 as species reported by at least two groups.
-</figcaption><div aria-describedby="tbl-truespp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="tbl-consspp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="povliyonze" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#povliyonze table {
+<div id="hriwgbtsqw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hriwgbtsqw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#povliyonze thead, #povliyonze tbody, #povliyonze tfoot, #povliyonze tr, #povliyonze td, #povliyonze th {
+#hriwgbtsqw thead, #hriwgbtsqw tbody, #hriwgbtsqw tfoot, #hriwgbtsqw tr, #hriwgbtsqw td, #hriwgbtsqw th {
   border-style: none;
 }
 
-#povliyonze p {
+#hriwgbtsqw p {
   margin: 0;
   padding: 0;
 }
 
-#povliyonze .gt_table {
+#hriwgbtsqw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -168,12 +168,12 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-left-color: #D3D3D3;
 }
 
-#povliyonze .gt_caption {
+#hriwgbtsqw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#povliyonze .gt_title {
+#hriwgbtsqw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -185,7 +185,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-bottom-width: 0;
 }
 
-#povliyonze .gt_subtitle {
+#hriwgbtsqw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -197,7 +197,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-top-width: 0;
 }
 
-#povliyonze .gt_heading {
+#hriwgbtsqw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -209,13 +209,13 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-right-color: #D3D3D3;
 }
 
-#povliyonze .gt_bottom_border {
+#hriwgbtsqw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#povliyonze .gt_col_headings {
+#hriwgbtsqw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -230,7 +230,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-right-color: #D3D3D3;
 }
 
-#povliyonze .gt_col_heading {
+#hriwgbtsqw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -250,7 +250,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   overflow-x: hidden;
 }
 
-#povliyonze .gt_column_spanner_outer {
+#hriwgbtsqw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -262,15 +262,15 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   padding-right: 4px;
 }
 
-#povliyonze .gt_column_spanner_outer:first-child {
+#hriwgbtsqw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#povliyonze .gt_column_spanner_outer:last-child {
+#hriwgbtsqw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#povliyonze .gt_column_spanner {
+#hriwgbtsqw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -282,11 +282,11 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   width: 100%;
 }
 
-#povliyonze .gt_spanner_row {
+#hriwgbtsqw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#povliyonze .gt_group_heading {
+#hriwgbtsqw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -312,7 +312,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   text-align: left;
 }
 
-#povliyonze .gt_empty_group_heading {
+#hriwgbtsqw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -327,15 +327,15 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   vertical-align: middle;
 }
 
-#povliyonze .gt_from_md > :first-child {
+#hriwgbtsqw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#povliyonze .gt_from_md > :last-child {
+#hriwgbtsqw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#povliyonze .gt_row {
+#hriwgbtsqw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -354,7 +354,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   overflow-x: hidden;
 }
 
-#povliyonze .gt_stub {
+#hriwgbtsqw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -367,7 +367,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   padding-right: 5px;
 }
 
-#povliyonze .gt_stub_row_group {
+#hriwgbtsqw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -381,15 +381,15 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   vertical-align: top;
 }
 
-#povliyonze .gt_row_group_first td {
+#hriwgbtsqw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#povliyonze .gt_row_group_first th {
+#hriwgbtsqw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#povliyonze .gt_summary_row {
+#hriwgbtsqw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -399,16 +399,16 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   padding-right: 5px;
 }
 
-#povliyonze .gt_first_summary_row {
+#hriwgbtsqw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#povliyonze .gt_first_summary_row.thick {
+#hriwgbtsqw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#povliyonze .gt_last_summary_row {
+#hriwgbtsqw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -418,7 +418,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-bottom-color: #D3D3D3;
 }
 
-#povliyonze .gt_grand_summary_row {
+#hriwgbtsqw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -428,7 +428,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   padding-right: 5px;
 }
 
-#povliyonze .gt_first_grand_summary_row {
+#hriwgbtsqw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -438,7 +438,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-top-color: #D3D3D3;
 }
 
-#povliyonze .gt_last_grand_summary_row_top {
+#hriwgbtsqw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -448,11 +448,11 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-bottom-color: #D3D3D3;
 }
 
-#povliyonze .gt_striped {
+#hriwgbtsqw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#povliyonze .gt_table_body {
+#hriwgbtsqw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -461,7 +461,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-bottom-color: #D3D3D3;
 }
 
-#povliyonze .gt_footnotes {
+#hriwgbtsqw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -475,7 +475,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-right-color: #D3D3D3;
 }
 
-#povliyonze .gt_footnote {
+#hriwgbtsqw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -484,7 +484,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   padding-right: 5px;
 }
 
-#povliyonze .gt_sourcenotes {
+#hriwgbtsqw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -498,7 +498,7 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   border-right-color: #D3D3D3;
 }
 
-#povliyonze .gt_sourcenote {
+#hriwgbtsqw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -506,72 +506,72 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
   padding-right: 5px;
 }
 
-#povliyonze .gt_left {
+#hriwgbtsqw .gt_left {
   text-align: left;
 }
 
-#povliyonze .gt_center {
+#hriwgbtsqw .gt_center {
   text-align: center;
 }
 
-#povliyonze .gt_right {
+#hriwgbtsqw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#povliyonze .gt_font_normal {
+#hriwgbtsqw .gt_font_normal {
   font-weight: normal;
 }
 
-#povliyonze .gt_font_bold {
+#hriwgbtsqw .gt_font_bold {
   font-weight: bold;
 }
 
-#povliyonze .gt_font_italic {
+#hriwgbtsqw .gt_font_italic {
   font-style: italic;
 }
 
-#povliyonze .gt_super {
+#hriwgbtsqw .gt_super {
   font-size: 65%;
 }
 
-#povliyonze .gt_footnote_marks {
+#hriwgbtsqw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#povliyonze .gt_asterisk {
+#hriwgbtsqw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#povliyonze .gt_indent_1 {
+#hriwgbtsqw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#povliyonze .gt_indent_2 {
+#hriwgbtsqw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#povliyonze .gt_indent_3 {
+#hriwgbtsqw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#povliyonze .gt_indent_4 {
+#hriwgbtsqw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#povliyonze .gt_indent_5 {
+#hriwgbtsqw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#povliyonze .katex-display {
+#hriwgbtsqw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#povliyonze div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hriwgbtsqw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -621,39 +621,39 @@ Table 1: Consensus species at each transect in 2025 as species reported by at l
 </div>
 </div>
 <p>The consensus list is evaluated per transect, so a species may be on the list at one transect but not another.</p>
-</section><section class="level2"><h2 id="step-2-true-values">Step 2: True Values<a class="anchor" aria-label="anchor" href="#step-2-true-values"></a>
+</section><section class="level2"><h2 id="step-2-consensus-values">Step 2: Consensus Values<a class="anchor" aria-label="anchor" href="#step-2-consensus-values"></a>
 </h2>
-<p>For each consensus species at each transect, true values are calculated as the cross-group average:</p>
+<p>For each consensus species at each transect, consensus values are calculated as the cross-group average:</p>
 <ul>
 <li>
 <strong>Abundance</strong>: group Braun-Blanquet values (0, 0.1, 0.5, 1, 2, 3, 4, 5) are averaged directly across groups, then snapped to the nearest valid BB value (no cover, solitary, few shoots, 1-5%, 6-25%, 26-50%, 51-75%, 76-100%).</li>
 <li>
 <strong>Blade Length</strong> and <strong>Short Shoot Density</strong>: simple means across groups.</li>
 </ul>
-<p>Only consensus species enter this calculation. This prevents a misidentified species (recorded by only one group) from distorting the true values for everyone else.</p>
+<p>Only consensus species enter this calculation. This prevents a misidentified species (recorded by only one group) from distorting the consensus values for everyone else.</p>
 <div class="cell">
-<div id="tbl-truvar" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-truvar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 2: Example “true” values at one transect in 2025 determined by cross-group averages for consensus species.
-</figcaption><div aria-describedby="tbl-truvar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="tbl-consvar" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-consvar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Example consensus values at one transect in 2025 determined by cross-group averages for consensus species.
+</figcaption><div aria-describedby="tbl-consvar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="siosdcklwp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#siosdcklwp table {
+<div id="fsbmllqbhs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fsbmllqbhs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#siosdcklwp thead, #siosdcklwp tbody, #siosdcklwp tfoot, #siosdcklwp tr, #siosdcklwp td, #siosdcklwp th {
+#fsbmllqbhs thead, #fsbmllqbhs tbody, #fsbmllqbhs tfoot, #fsbmllqbhs tr, #fsbmllqbhs td, #fsbmllqbhs th {
   border-style: none;
 }
 
-#siosdcklwp p {
+#fsbmllqbhs p {
   margin: 0;
   padding: 0;
 }
 
-#siosdcklwp .gt_table {
+#fsbmllqbhs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -679,12 +679,12 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-left-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_caption {
+#fsbmllqbhs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#siosdcklwp .gt_title {
+#fsbmllqbhs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -696,7 +696,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-bottom-width: 0;
 }
 
-#siosdcklwp .gt_subtitle {
+#fsbmllqbhs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -708,7 +708,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-top-width: 0;
 }
 
-#siosdcklwp .gt_heading {
+#fsbmllqbhs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -720,13 +720,13 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-right-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_bottom_border {
+#fsbmllqbhs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_col_headings {
+#fsbmllqbhs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -741,7 +741,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-right-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_col_heading {
+#fsbmllqbhs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -761,7 +761,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   overflow-x: hidden;
 }
 
-#siosdcklwp .gt_column_spanner_outer {
+#fsbmllqbhs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -773,15 +773,15 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   padding-right: 4px;
 }
 
-#siosdcklwp .gt_column_spanner_outer:first-child {
+#fsbmllqbhs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#siosdcklwp .gt_column_spanner_outer:last-child {
+#fsbmllqbhs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#siosdcklwp .gt_column_spanner {
+#fsbmllqbhs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -793,11 +793,11 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   width: 100%;
 }
 
-#siosdcklwp .gt_spanner_row {
+#fsbmllqbhs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#siosdcklwp .gt_group_heading {
+#fsbmllqbhs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -823,7 +823,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   text-align: left;
 }
 
-#siosdcklwp .gt_empty_group_heading {
+#fsbmllqbhs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -838,15 +838,15 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   vertical-align: middle;
 }
 
-#siosdcklwp .gt_from_md > :first-child {
+#fsbmllqbhs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#siosdcklwp .gt_from_md > :last-child {
+#fsbmllqbhs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#siosdcklwp .gt_row {
+#fsbmllqbhs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -865,7 +865,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   overflow-x: hidden;
 }
 
-#siosdcklwp .gt_stub {
+#fsbmllqbhs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -878,7 +878,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   padding-right: 5px;
 }
 
-#siosdcklwp .gt_stub_row_group {
+#fsbmllqbhs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -892,15 +892,15 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   vertical-align: top;
 }
 
-#siosdcklwp .gt_row_group_first td {
+#fsbmllqbhs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#siosdcklwp .gt_row_group_first th {
+#fsbmllqbhs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#siosdcklwp .gt_summary_row {
+#fsbmllqbhs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -910,16 +910,16 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   padding-right: 5px;
 }
 
-#siosdcklwp .gt_first_summary_row {
+#fsbmllqbhs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_first_summary_row.thick {
+#fsbmllqbhs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#siosdcklwp .gt_last_summary_row {
+#fsbmllqbhs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -929,7 +929,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-bottom-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_grand_summary_row {
+#fsbmllqbhs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -939,7 +939,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   padding-right: 5px;
 }
 
-#siosdcklwp .gt_first_grand_summary_row {
+#fsbmllqbhs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -949,7 +949,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-top-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_last_grand_summary_row_top {
+#fsbmllqbhs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -959,11 +959,11 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-bottom-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_striped {
+#fsbmllqbhs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#siosdcklwp .gt_table_body {
+#fsbmllqbhs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -972,7 +972,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-bottom-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_footnotes {
+#fsbmllqbhs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -986,7 +986,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-right-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_footnote {
+#fsbmllqbhs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -995,7 +995,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   padding-right: 5px;
 }
 
-#siosdcklwp .gt_sourcenotes {
+#fsbmllqbhs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1009,7 +1009,7 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   border-right-color: #D3D3D3;
 }
 
-#siosdcklwp .gt_sourcenote {
+#fsbmllqbhs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1017,72 +1017,72 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
   padding-right: 5px;
 }
 
-#siosdcklwp .gt_left {
+#fsbmllqbhs .gt_left {
   text-align: left;
 }
 
-#siosdcklwp .gt_center {
+#fsbmllqbhs .gt_center {
   text-align: center;
 }
 
-#siosdcklwp .gt_right {
+#fsbmllqbhs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#siosdcklwp .gt_font_normal {
+#fsbmllqbhs .gt_font_normal {
   font-weight: normal;
 }
 
-#siosdcklwp .gt_font_bold {
+#fsbmllqbhs .gt_font_bold {
   font-weight: bold;
 }
 
-#siosdcklwp .gt_font_italic {
+#fsbmllqbhs .gt_font_italic {
   font-style: italic;
 }
 
-#siosdcklwp .gt_super {
+#fsbmllqbhs .gt_super {
   font-size: 65%;
 }
 
-#siosdcklwp .gt_footnote_marks {
+#fsbmllqbhs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#siosdcklwp .gt_asterisk {
+#fsbmllqbhs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#siosdcklwp .gt_indent_1 {
+#fsbmllqbhs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#siosdcklwp .gt_indent_2 {
+#fsbmllqbhs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#siosdcklwp .gt_indent_3 {
+#fsbmllqbhs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#siosdcklwp .gt_indent_4 {
+#fsbmllqbhs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#siosdcklwp .gt_indent_5 {
+#fsbmllqbhs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#siosdcklwp .katex-display {
+#fsbmllqbhs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#siosdcklwp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fsbmllqbhs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1126,37 +1126,37 @@ Table 2: Example “true” values at one transect in 2025 determined by cross-
 </div>
 </section><section class="level2"><h2 id="steps-3-7-group-differences-and-metric-scores">Steps 3-7: Group Differences and Metric Scores<a class="anchor" aria-label="anchor" href="#steps-3-7-group-differences-and-metric-scores"></a>
 </h2>
-<p>For each metric (abundance, blade length, short shoot density), a group’s reported values are compared to the true values, species by species and transect by transect, then rolled into a single score per group per metric. Species misidentifications (false positive or false negative) are evaluated first before rollup, since they change what counts as a difference from the true values.</p>
+<p>For each metric (abundance, blade length, short shoot density), a group’s reported values are compared to the consensus values, species by species and transect by transect, then rolled into a single score per group per metric. Species misidentifications (false positive or false negative) are evaluated first before rollup, since they change what counts as a difference from the consensus values.</p>
 <section class="level3"><h3 id="species-identification-penalties">Species Identification Penalties<a class="anchor" aria-label="anchor" href="#species-identification-penalties"></a>
 </h3>
-<p>Comparing a group’s reported values to the true values across all consensus species and transects reveals two types of species identification errors:</p>
-<p><strong>False negatives (missed species)</strong>: a species is present but the group did not record it. The group’s abundance for that species is treated as “no cover” (BB value 0) when computing the difference. The penalty scales with the true abundance of the missed species, such that missing a rare species is a small error, while missing a dominant one is a large error.</p>
-<p><strong>False positives</strong>: the group recorded a species that is not on the consensus list (i.e., no other group confirmed it). The true abundance is treated as “no cover” (BB value 0), but unlike a missed species, the penalty is a fixed one category difference from zero. What category a group happens to report for a species nobody else saw is not evidence about whether the species was really there, so the penalty does not scale with the reported abundance.</p>
+<p>Comparing a group’s reported values to the consensus values across all consensus species and transects reveals two types of species identification errors:</p>
+<p><strong>False negatives (missed species)</strong>: a species is present but the group did not record it. The group’s abundance for that species is treated as “no cover” (BB value 0) when computing the difference. The penalty scales with the consensus abundance of the missed species, such that missing a rare species is a small error, while missing a dominant one is a large error.</p>
+<p><strong>False positives</strong>: the group recorded a species that is not on the consensus list (i.e., no other group confirmed it). The consensus abundance is treated as “no cover” (BB value 0), but unlike a missed species, the penalty is a fixed one category difference from zero. What category a group happens to report for a species nobody else saw is not evidence about whether the species was really there, so the penalty does not scale with the reported abundance.</p>
 <p>These penalties only affect the abundance score. Blade length and short shoot density cannot be meaningfully penalized for species that were not found.</p>
-<p>For abundance, the difference is computed as a gap in ordinal category positions rather than in raw Braun-Blanquet numeric values. The eight BB categories are treated as equally spaced steps (1 = no cover through 8 = 76-100%), so a difference of 1 means the group was one category apart from the true value, regardless of the numeric gap between those categories on the BB scale. This implicitly assumes that there is similar difficulty in distinguishing between lower abundances (e.g., solitary vs few shoots) and higher abundances (e.g., 51-75% vs 76-100%).</p>
+<p>For abundance, the difference is computed as a gap in ordinal category positions rather than in raw Braun-Blanquet numeric values. The eight BB categories are treated as equally spaced steps (1 = no cover through 8 = 76-100%), so a difference of 1 means the group was one category apart from the consensus value, regardless of the numeric gap between those categories on the BB scale. This implicitly assumes that there is similar difficulty in distinguishing between lower abundances (e.g., solitary vs few shoots) and higher abundances (e.g., 51-75% vs 76-100%).</p>
 <div class="cell">
 <div id="tbl-evalgrp" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-evalgrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 3: Reported vs. true values for group “C” at one transect in 2025. Note the missed species in row 1 and the false positive in row 2.
+Table 3: Reported vs. consensus values for group “C” at one transect in 2025. Note the missed species in row 1 and the false positive in row 2.
 </figcaption><div aria-describedby="tbl-evalgrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xuykemmvry" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xuykemmvry table {
+<div id="uwexsccbup" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uwexsccbup table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xuykemmvry thead, #xuykemmvry tbody, #xuykemmvry tfoot, #xuykemmvry tr, #xuykemmvry td, #xuykemmvry th {
+#uwexsccbup thead, #uwexsccbup tbody, #uwexsccbup tfoot, #uwexsccbup tr, #uwexsccbup td, #uwexsccbup th {
   border-style: none;
 }
 
-#xuykemmvry p {
+#uwexsccbup p {
   margin: 0;
   padding: 0;
 }
 
-#xuykemmvry .gt_table {
+#uwexsccbup .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1182,12 +1182,12 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-left-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_caption {
+#uwexsccbup .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xuykemmvry .gt_title {
+#uwexsccbup .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1199,7 +1199,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-bottom-width: 0;
 }
 
-#xuykemmvry .gt_subtitle {
+#uwexsccbup .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1211,7 +1211,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-top-width: 0;
 }
 
-#xuykemmvry .gt_heading {
+#uwexsccbup .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1223,13 +1223,13 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-right-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_bottom_border {
+#uwexsccbup .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_col_headings {
+#uwexsccbup .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1244,7 +1244,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-right-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_col_heading {
+#uwexsccbup .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1264,7 +1264,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   overflow-x: hidden;
 }
 
-#xuykemmvry .gt_column_spanner_outer {
+#uwexsccbup .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1276,15 +1276,15 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   padding-right: 4px;
 }
 
-#xuykemmvry .gt_column_spanner_outer:first-child {
+#uwexsccbup .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xuykemmvry .gt_column_spanner_outer:last-child {
+#uwexsccbup .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xuykemmvry .gt_column_spanner {
+#uwexsccbup .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -1296,11 +1296,11 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   width: 100%;
 }
 
-#xuykemmvry .gt_spanner_row {
+#uwexsccbup .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xuykemmvry .gt_group_heading {
+#uwexsccbup .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1326,7 +1326,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   text-align: left;
 }
 
-#xuykemmvry .gt_empty_group_heading {
+#uwexsccbup .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1341,15 +1341,15 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   vertical-align: middle;
 }
 
-#xuykemmvry .gt_from_md > :first-child {
+#uwexsccbup .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xuykemmvry .gt_from_md > :last-child {
+#uwexsccbup .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xuykemmvry .gt_row {
+#uwexsccbup .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1368,7 +1368,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   overflow-x: hidden;
 }
 
-#xuykemmvry .gt_stub {
+#uwexsccbup .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1381,7 +1381,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   padding-right: 5px;
 }
 
-#xuykemmvry .gt_stub_row_group {
+#uwexsccbup .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1395,15 +1395,15 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   vertical-align: top;
 }
 
-#xuykemmvry .gt_row_group_first td {
+#uwexsccbup .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xuykemmvry .gt_row_group_first th {
+#uwexsccbup .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xuykemmvry .gt_summary_row {
+#uwexsccbup .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1413,16 +1413,16 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   padding-right: 5px;
 }
 
-#xuykemmvry .gt_first_summary_row {
+#uwexsccbup .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_first_summary_row.thick {
+#uwexsccbup .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xuykemmvry .gt_last_summary_row {
+#uwexsccbup .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1432,7 +1432,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-bottom-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_grand_summary_row {
+#uwexsccbup .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1442,7 +1442,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   padding-right: 5px;
 }
 
-#xuykemmvry .gt_first_grand_summary_row {
+#uwexsccbup .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1452,7 +1452,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-top-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_last_grand_summary_row_top {
+#uwexsccbup .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1462,11 +1462,11 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-bottom-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_striped {
+#uwexsccbup .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xuykemmvry .gt_table_body {
+#uwexsccbup .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1475,7 +1475,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-bottom-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_footnotes {
+#uwexsccbup .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1489,7 +1489,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-right-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_footnote {
+#uwexsccbup .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1498,7 +1498,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   padding-right: 5px;
 }
 
-#xuykemmvry .gt_sourcenotes {
+#uwexsccbup .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1512,7 +1512,7 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   border-right-color: #D3D3D3;
 }
 
-#xuykemmvry .gt_sourcenote {
+#uwexsccbup .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1520,72 +1520,72 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
   padding-right: 5px;
 }
 
-#xuykemmvry .gt_left {
+#uwexsccbup .gt_left {
   text-align: left;
 }
 
-#xuykemmvry .gt_center {
+#uwexsccbup .gt_center {
   text-align: center;
 }
 
-#xuykemmvry .gt_right {
+#uwexsccbup .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xuykemmvry .gt_font_normal {
+#uwexsccbup .gt_font_normal {
   font-weight: normal;
 }
 
-#xuykemmvry .gt_font_bold {
+#uwexsccbup .gt_font_bold {
   font-weight: bold;
 }
 
-#xuykemmvry .gt_font_italic {
+#uwexsccbup .gt_font_italic {
   font-style: italic;
 }
 
-#xuykemmvry .gt_super {
+#uwexsccbup .gt_super {
   font-size: 65%;
 }
 
-#xuykemmvry .gt_footnote_marks {
+#uwexsccbup .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xuykemmvry .gt_asterisk {
+#uwexsccbup .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xuykemmvry .gt_indent_1 {
+#uwexsccbup .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xuykemmvry .gt_indent_2 {
+#uwexsccbup .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xuykemmvry .gt_indent_3 {
+#uwexsccbup .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xuykemmvry .gt_indent_4 {
+#uwexsccbup .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xuykemmvry .gt_indent_5 {
+#uwexsccbup .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xuykemmvry .katex-display {
+#uwexsccbup .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xuykemmvry div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uwexsccbup div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1594,52 +1594,52 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Transect">Transect</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Species">Species</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-reported">Abundance reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-true">Abundance true</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-consensus">Abundance consensus</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-reported">Blade Length reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-true">Blade Length true</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-consensus">Blade Length consensus</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-reported">Short Shoot Density reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-true">Short Shoot Density true</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-consensus">Short Shoot Density consensus</th>
     </tr></thead>
 <tbody class="gt_table_body">
 <tr>
 <td headers="Transect" class="gt_row gt_left">8</td>
 <td headers="Species" class="gt_row gt_left" style="font-style: italic;">DR: Acanthophora</td>
 <td headers="Abundance-reported" class="gt_row gt_left">-</td>
-<td headers="Abundance-true" class="gt_row gt_left">1-5%</td>
+<td headers="Abundance-consensus" class="gt_row gt_left">1-5%</td>
 <td headers="Blade-Length-reported" class="gt_row gt_left">NA</td>
-<td headers="Blade-Length-true" class="gt_row gt_left">NA</td>
+<td headers="Blade-Length-consensus" class="gt_row gt_left">NA</td>
 <td headers="Short-Shoot-Density-reported" class="gt_row gt_left">NA</td>
-<td headers="Short-Shoot-Density-true" class="gt_row gt_left">NA</td>
+<td headers="Short-Shoot-Density-consensus" class="gt_row gt_left">NA</td>
 </tr>
 <tr>
 <td headers="Transect" class="gt_row gt_left">8</td>
 <td headers="Species" class="gt_row gt_left" style="font-style: italic;">DR: Laurencia</td>
 <td headers="Abundance-reported" class="gt_row gt_left">few shoots</td>
-<td headers="Abundance-true" class="gt_row gt_left">-</td>
+<td headers="Abundance-consensus" class="gt_row gt_left">-</td>
 <td headers="Blade-Length-reported" class="gt_row gt_left">NA</td>
-<td headers="Blade-Length-true" class="gt_row gt_left">NA</td>
+<td headers="Blade-Length-consensus" class="gt_row gt_left">NA</td>
 <td headers="Short-Shoot-Density-reported" class="gt_row gt_left">NA</td>
-<td headers="Short-Shoot-Density-true" class="gt_row gt_left">NA</td>
+<td headers="Short-Shoot-Density-consensus" class="gt_row gt_left">NA</td>
 </tr>
 <tr>
 <td headers="Transect" class="gt_row gt_left">8</td>
 <td headers="Species" class="gt_row gt_left" style="font-style: italic;">Halodule</td>
 <td headers="Abundance-reported" class="gt_row gt_left">6-25%</td>
-<td headers="Abundance-true" class="gt_row gt_left">26-50%</td>
+<td headers="Abundance-consensus" class="gt_row gt_left">26-50%</td>
 <td headers="Blade-Length-reported" class="gt_row gt_left">15.2</td>
-<td headers="Blade-Length-true" class="gt_row gt_left">21.3</td>
+<td headers="Blade-Length-consensus" class="gt_row gt_left">21.3</td>
 <td headers="Short-Shoot-Density-reported" class="gt_row gt_left">4.7</td>
-<td headers="Short-Shoot-Density-true" class="gt_row gt_left">5.5</td>
+<td headers="Short-Shoot-Density-consensus" class="gt_row gt_left">5.5</td>
 </tr>
 <tr>
 <td headers="Transect" class="gt_row gt_left">8</td>
 <td headers="Species" class="gt_row gt_left" style="font-style: italic;">Thalassia</td>
 <td headers="Abundance-reported" class="gt_row gt_left">6-25%</td>
-<td headers="Abundance-true" class="gt_row gt_left">6-25%</td>
+<td headers="Abundance-consensus" class="gt_row gt_left">6-25%</td>
 <td headers="Blade-Length-reported" class="gt_row gt_left">21.8</td>
-<td headers="Blade-Length-true" class="gt_row gt_left">28.5</td>
+<td headers="Blade-Length-consensus" class="gt_row gt_left">28.5</td>
 <td headers="Short-Shoot-Density-reported" class="gt_row gt_left">1.3</td>
-<td headers="Short-Shoot-Density-true" class="gt_row gt_left">1.9</td>
+<td headers="Short-Shoot-Density-consensus" class="gt_row gt_left">1.9</td>
 </tr>
 </tbody>
 </table>
@@ -1651,14 +1651,14 @@ Table 3: Reported vs. true values for group “C” at one transect in 2025. N
 </div>
 </section><section class="level3"><h3 id="per-transect-difference-and-weight">Per-transect difference and weight<a class="anchor" aria-label="anchor" href="#per-transect-difference-and-weight"></a>
 </h3>
-<p>Group scores are based entirely on how similar their estimates compare to the across-group average (the “true” estimate). The within group difference is also weighted based on how variable the estimates were between groups. At each transect, a difference is discounted when the different groups had highly variable estimates. That disagreement reflects how hard the species/metric was to measure at that specific site.</p>
+<p>Group scores are based entirely on how similar their estimates compare to the across-group average (the consensus estimate). The within group difference is also weighted based on how variable the estimates were between groups. At each transect, a difference is discounted when the different groups had highly variable estimates. That disagreement reflects how hard the species/metric was to measure at that specific site.</p>
 <p>At transect <span class="math inline">\(t\)</span>, the difference for species <span class="math inline">\(s\)</span> is</p>
 <p><span class="math display">\[
-d_{s,t} = \text{reported} - \text{true}
+d_{s,t} = \text{reported} - \text{consensus}
 \]</span></p>
 <p>for abundance (an ordinal category-position difference, see <em>Species Identification Penalties</em> above) and blade length (a raw difference in cm), or the symmetric percent difference</p>
 <p><span class="math display">\[
-d_{s,t} = \frac{\text{reported} - \text{true}}{(\text{reported}+\text{true})/2}
+d_{s,t} = \frac{\text{reported} - \text{consensus}}{(\text{reported}+\text{consensus})/2}
 \]</span></p>
 <p>for short shoot density (see <em>Absolute vs. percent difference</em> below). The one exception is a false positive transect for abundance (see <em>Species Identification Penalties</em> above), where <span class="math inline">\(d_{s,t}\)</span> is fixed at 1 rather than computed from the reported category, since what category was reported is not evidence about whether the species was really there.</p>
 <p>A species weight at a given transect is</p>
@@ -1669,7 +1669,7 @@ w_{s,t} = \frac{1}{1+\sigma_{s,t}}
 <p><span class="math display">\[
 \sigma_{s,t} = \text{SD}\!\left(x_{s,t}\right)
 \]</span></p>
-<p>with <span class="math inline">\(x_{s,t}\)</span> denoting all reported values across the groups for species <span class="math inline">\(s\)</span> at transect <span class="math inline">\(t\)</span>, and the standard deviation taken across all reporting groups, not just the group being scored. It measures how much trouble groups had agreeing with each other right there. A transect where fewer than two groups reported a value has an undefined <span class="math inline">\(\sigma_{s,t}\)</span> and gets full weight (<span class="math inline">\(w_{s,t}=1\)</span>). This is independent of how much the true value itself might vary from one transect to another. That spatial variability plays no role anywhere in scoring.</p>
+<p>with <span class="math inline">\(x_{s,t}\)</span> denoting all reported values across the groups for species <span class="math inline">\(s\)</span> at transect <span class="math inline">\(t\)</span>, and the standard deviation taken across all reporting groups, not just the group being scored. It measures how much trouble groups had agreeing with each other right there. A transect where fewer than two groups reported a value has an undefined <span class="math inline">\(\sigma_{s,t}\)</span> and gets full weight (<span class="math inline">\(w_{s,t}=1\)</span>). This is independent of how much the consensus value itself might vary from one transect to another. That spatial variability plays no role anywhere in scoring.</p>
 </section><section class="level3"><h3 id="rolling-up-to-a-species-value">Rolling up to a species value<a class="anchor" aria-label="anchor" href="#rolling-up-to-a-species-value"></a>
 </h3>
 <p>The species-level difference is a true weighted average, across transects, of the per-transect differences:</p>
@@ -1681,30 +1681,30 @@ w_{s,t} = \frac{1}{1+\sigma_{s,t}}
 </h3>
 <p>The weight <span class="math inline">\(w_{s,t}\)</span> makes a difference count for less when groups had a lot of trouble agreeing with each other at that transect. Whether that raises or lowers <span class="math inline">\(\bar{d}_s\)</span> compared to a plain (unweighted) average of the same transects depends on whether the group’s <em>large</em> differences happened to fall on the <em>hard</em> transects (high cross-group disagreement) or the <em>easy</em> ones (low disagreement). The two scenarios below use one hypothetical species reported at two transects to illustrate both cases.</p>
 <p><strong>Scenario 1: a large difference on a hard transect is discounted, lowering the score</strong></p>
-<p>A group is close to the true value at an easy transect (all groups agreed closely there, <span class="math inline">\(\sigma_{s,t}=0\)</span>) but far off at a hard transect (groups disagreed a lot, <span class="math inline">\(\sigma_{s,t}=3\)</span>).</p>
+<p>A group is close to the consensus value at an easy transect (all groups agreed closely there, <span class="math inline">\(\sigma_{s,t}=0\)</span>) but far off at a hard transect (groups disagreed a lot, <span class="math inline">\(\sigma_{s,t}=3\)</span>).</p>
 <div class="cell">
 <div id="tbl-scenario1" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-scenario1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 4: Scenario 1: a large difference falls on the hard transect. The weighted average (blue) is lower than the unweighted average (red), reflecting an appropriately reduced penalty for missing a naturally hard-to-pin-down transect.
 </figcaption><div aria-describedby="tbl-scenario1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="nofpjictrd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nofpjictrd table {
+<div id="bsmgikhmbv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bsmgikhmbv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nofpjictrd thead, #nofpjictrd tbody, #nofpjictrd tfoot, #nofpjictrd tr, #nofpjictrd td, #nofpjictrd th {
+#bsmgikhmbv thead, #bsmgikhmbv tbody, #bsmgikhmbv tfoot, #bsmgikhmbv tr, #bsmgikhmbv td, #bsmgikhmbv th {
   border-style: none;
 }
 
-#nofpjictrd p {
+#bsmgikhmbv p {
   margin: 0;
   padding: 0;
 }
 
-#nofpjictrd .gt_table {
+#bsmgikhmbv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1730,12 +1730,12 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-left-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_caption {
+#bsmgikhmbv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nofpjictrd .gt_title {
+#bsmgikhmbv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1747,7 +1747,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-bottom-width: 0;
 }
 
-#nofpjictrd .gt_subtitle {
+#bsmgikhmbv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1759,7 +1759,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-top-width: 0;
 }
 
-#nofpjictrd .gt_heading {
+#bsmgikhmbv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1771,13 +1771,13 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_bottom_border {
+#bsmgikhmbv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_col_headings {
+#bsmgikhmbv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1792,7 +1792,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_col_heading {
+#bsmgikhmbv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1812,7 +1812,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   overflow-x: hidden;
 }
 
-#nofpjictrd .gt_column_spanner_outer {
+#bsmgikhmbv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1824,15 +1824,15 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   padding-right: 4px;
 }
 
-#nofpjictrd .gt_column_spanner_outer:first-child {
+#bsmgikhmbv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nofpjictrd .gt_column_spanner_outer:last-child {
+#bsmgikhmbv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nofpjictrd .gt_column_spanner {
+#bsmgikhmbv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -1844,11 +1844,11 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   width: 100%;
 }
 
-#nofpjictrd .gt_spanner_row {
+#bsmgikhmbv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nofpjictrd .gt_group_heading {
+#bsmgikhmbv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1874,7 +1874,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   text-align: left;
 }
 
-#nofpjictrd .gt_empty_group_heading {
+#bsmgikhmbv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1889,15 +1889,15 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   vertical-align: middle;
 }
 
-#nofpjictrd .gt_from_md > :first-child {
+#bsmgikhmbv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nofpjictrd .gt_from_md > :last-child {
+#bsmgikhmbv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nofpjictrd .gt_row {
+#bsmgikhmbv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1916,7 +1916,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   overflow-x: hidden;
 }
 
-#nofpjictrd .gt_stub {
+#bsmgikhmbv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1929,7 +1929,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   padding-right: 5px;
 }
 
-#nofpjictrd .gt_stub_row_group {
+#bsmgikhmbv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1943,15 +1943,15 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   vertical-align: top;
 }
 
-#nofpjictrd .gt_row_group_first td {
+#bsmgikhmbv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nofpjictrd .gt_row_group_first th {
+#bsmgikhmbv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nofpjictrd .gt_summary_row {
+#bsmgikhmbv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1961,16 +1961,16 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   padding-right: 5px;
 }
 
-#nofpjictrd .gt_first_summary_row {
+#bsmgikhmbv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_first_summary_row.thick {
+#bsmgikhmbv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nofpjictrd .gt_last_summary_row {
+#bsmgikhmbv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1980,7 +1980,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-bottom-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_grand_summary_row {
+#bsmgikhmbv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1990,7 +1990,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   padding-right: 5px;
 }
 
-#nofpjictrd .gt_first_grand_summary_row {
+#bsmgikhmbv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2000,7 +2000,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-top-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_last_grand_summary_row_top {
+#bsmgikhmbv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2010,11 +2010,11 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-bottom-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_striped {
+#bsmgikhmbv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nofpjictrd .gt_table_body {
+#bsmgikhmbv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2023,7 +2023,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-bottom-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_footnotes {
+#bsmgikhmbv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2037,7 +2037,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_footnote {
+#bsmgikhmbv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2046,7 +2046,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   padding-right: 5px;
 }
 
-#nofpjictrd .gt_sourcenotes {
+#bsmgikhmbv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2060,7 +2060,7 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#nofpjictrd .gt_sourcenote {
+#bsmgikhmbv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2068,72 +2068,72 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
   padding-right: 5px;
 }
 
-#nofpjictrd .gt_left {
+#bsmgikhmbv .gt_left {
   text-align: left;
 }
 
-#nofpjictrd .gt_center {
+#bsmgikhmbv .gt_center {
   text-align: center;
 }
 
-#nofpjictrd .gt_right {
+#bsmgikhmbv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nofpjictrd .gt_font_normal {
+#bsmgikhmbv .gt_font_normal {
   font-weight: normal;
 }
 
-#nofpjictrd .gt_font_bold {
+#bsmgikhmbv .gt_font_bold {
   font-weight: bold;
 }
 
-#nofpjictrd .gt_font_italic {
+#bsmgikhmbv .gt_font_italic {
   font-style: italic;
 }
 
-#nofpjictrd .gt_super {
+#bsmgikhmbv .gt_super {
   font-size: 65%;
 }
 
-#nofpjictrd .gt_footnote_marks {
+#bsmgikhmbv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nofpjictrd .gt_asterisk {
+#bsmgikhmbv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nofpjictrd .gt_indent_1 {
+#bsmgikhmbv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nofpjictrd .gt_indent_2 {
+#bsmgikhmbv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nofpjictrd .gt_indent_3 {
+#bsmgikhmbv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nofpjictrd .gt_indent_4 {
+#bsmgikhmbv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nofpjictrd .gt_indent_5 {
+#bsmgikhmbv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nofpjictrd .katex-display {
+#bsmgikhmbv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nofpjictrd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bsmgikhmbv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2187,23 +2187,23 @@ Table 4: Scenario 1: a large difference falls on the hard transect. The weighte
 Table 5: Scenario 2: a large difference falls on the easy transect. The weighted average (blue) is higher than the unweighted average (red), appropriately penalizing a large miss on a transect where all groups should have agreed.
 </figcaption><div aria-describedby="tbl-scenario2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="oytfkaqina" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oytfkaqina table {
+<div id="fhqkitgrow" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fhqkitgrow table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oytfkaqina thead, #oytfkaqina tbody, #oytfkaqina tfoot, #oytfkaqina tr, #oytfkaqina td, #oytfkaqina th {
+#fhqkitgrow thead, #fhqkitgrow tbody, #fhqkitgrow tfoot, #fhqkitgrow tr, #fhqkitgrow td, #fhqkitgrow th {
   border-style: none;
 }
 
-#oytfkaqina p {
+#fhqkitgrow p {
   margin: 0;
   padding: 0;
 }
 
-#oytfkaqina .gt_table {
+#fhqkitgrow .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2229,12 +2229,12 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-left-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_caption {
+#fhqkitgrow .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oytfkaqina .gt_title {
+#fhqkitgrow .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2246,7 +2246,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-bottom-width: 0;
 }
 
-#oytfkaqina .gt_subtitle {
+#fhqkitgrow .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2258,7 +2258,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-top-width: 0;
 }
 
-#oytfkaqina .gt_heading {
+#fhqkitgrow .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2270,13 +2270,13 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_bottom_border {
+#fhqkitgrow .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_col_headings {
+#fhqkitgrow .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2291,7 +2291,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_col_heading {
+#fhqkitgrow .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2311,7 +2311,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   overflow-x: hidden;
 }
 
-#oytfkaqina .gt_column_spanner_outer {
+#fhqkitgrow .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2323,15 +2323,15 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   padding-right: 4px;
 }
 
-#oytfkaqina .gt_column_spanner_outer:first-child {
+#fhqkitgrow .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oytfkaqina .gt_column_spanner_outer:last-child {
+#fhqkitgrow .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oytfkaqina .gt_column_spanner {
+#fhqkitgrow .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -2343,11 +2343,11 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   width: 100%;
 }
 
-#oytfkaqina .gt_spanner_row {
+#fhqkitgrow .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oytfkaqina .gt_group_heading {
+#fhqkitgrow .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2373,7 +2373,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   text-align: left;
 }
 
-#oytfkaqina .gt_empty_group_heading {
+#fhqkitgrow .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2388,15 +2388,15 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   vertical-align: middle;
 }
 
-#oytfkaqina .gt_from_md > :first-child {
+#fhqkitgrow .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oytfkaqina .gt_from_md > :last-child {
+#fhqkitgrow .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oytfkaqina .gt_row {
+#fhqkitgrow .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2415,7 +2415,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   overflow-x: hidden;
 }
 
-#oytfkaqina .gt_stub {
+#fhqkitgrow .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2428,7 +2428,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   padding-right: 5px;
 }
 
-#oytfkaqina .gt_stub_row_group {
+#fhqkitgrow .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2442,15 +2442,15 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   vertical-align: top;
 }
 
-#oytfkaqina .gt_row_group_first td {
+#fhqkitgrow .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oytfkaqina .gt_row_group_first th {
+#fhqkitgrow .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oytfkaqina .gt_summary_row {
+#fhqkitgrow .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2460,16 +2460,16 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   padding-right: 5px;
 }
 
-#oytfkaqina .gt_first_summary_row {
+#fhqkitgrow .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_first_summary_row.thick {
+#fhqkitgrow .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oytfkaqina .gt_last_summary_row {
+#fhqkitgrow .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2479,7 +2479,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-bottom-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_grand_summary_row {
+#fhqkitgrow .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2489,7 +2489,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   padding-right: 5px;
 }
 
-#oytfkaqina .gt_first_grand_summary_row {
+#fhqkitgrow .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2499,7 +2499,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-top-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_last_grand_summary_row_top {
+#fhqkitgrow .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2509,11 +2509,11 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-bottom-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_striped {
+#fhqkitgrow .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oytfkaqina .gt_table_body {
+#fhqkitgrow .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2522,7 +2522,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-bottom-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_footnotes {
+#fhqkitgrow .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2536,7 +2536,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_footnote {
+#fhqkitgrow .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2545,7 +2545,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   padding-right: 5px;
 }
 
-#oytfkaqina .gt_sourcenotes {
+#fhqkitgrow .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2559,7 +2559,7 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   border-right-color: #D3D3D3;
 }
 
-#oytfkaqina .gt_sourcenote {
+#fhqkitgrow .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2567,72 +2567,72 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
   padding-right: 5px;
 }
 
-#oytfkaqina .gt_left {
+#fhqkitgrow .gt_left {
   text-align: left;
 }
 
-#oytfkaqina .gt_center {
+#fhqkitgrow .gt_center {
   text-align: center;
 }
 
-#oytfkaqina .gt_right {
+#fhqkitgrow .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oytfkaqina .gt_font_normal {
+#fhqkitgrow .gt_font_normal {
   font-weight: normal;
 }
 
-#oytfkaqina .gt_font_bold {
+#fhqkitgrow .gt_font_bold {
   font-weight: bold;
 }
 
-#oytfkaqina .gt_font_italic {
+#fhqkitgrow .gt_font_italic {
   font-style: italic;
 }
 
-#oytfkaqina .gt_super {
+#fhqkitgrow .gt_super {
   font-size: 65%;
 }
 
-#oytfkaqina .gt_footnote_marks {
+#fhqkitgrow .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oytfkaqina .gt_asterisk {
+#fhqkitgrow .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oytfkaqina .gt_indent_1 {
+#fhqkitgrow .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oytfkaqina .gt_indent_2 {
+#fhqkitgrow .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oytfkaqina .gt_indent_3 {
+#fhqkitgrow .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oytfkaqina .gt_indent_4 {
+#fhqkitgrow .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oytfkaqina .gt_indent_5 {
+#fhqkitgrow .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oytfkaqina .katex-display {
+#fhqkitgrow .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oytfkaqina div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fhqkitgrow div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2692,23 +2692,23 @@ Table 5: Scenario 2: a large difference falls on the easy transect. The weighte
 Table 6: Per-species difference summary of the abundance metric across sites for group ‘C’ in 2025.
 </figcaption><div aria-describedby="tbl-sppdiff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="dlgwnygnzy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dlgwnygnzy table {
+<div id="pkvgrrwfym" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pkvgrrwfym table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dlgwnygnzy thead, #dlgwnygnzy tbody, #dlgwnygnzy tfoot, #dlgwnygnzy tr, #dlgwnygnzy td, #dlgwnygnzy th {
+#pkvgrrwfym thead, #pkvgrrwfym tbody, #pkvgrrwfym tfoot, #pkvgrrwfym tr, #pkvgrrwfym td, #pkvgrrwfym th {
   border-style: none;
 }
 
-#dlgwnygnzy p {
+#pkvgrrwfym p {
   margin: 0;
   padding: 0;
 }
 
-#dlgwnygnzy .gt_table {
+#pkvgrrwfym .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2734,12 +2734,12 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-left-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_caption {
+#pkvgrrwfym .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dlgwnygnzy .gt_title {
+#pkvgrrwfym .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2751,7 +2751,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-bottom-width: 0;
 }
 
-#dlgwnygnzy .gt_subtitle {
+#pkvgrrwfym .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2763,7 +2763,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-top-width: 0;
 }
 
-#dlgwnygnzy .gt_heading {
+#pkvgrrwfym .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2775,13 +2775,13 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-right-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_bottom_border {
+#pkvgrrwfym .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_col_headings {
+#pkvgrrwfym .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2796,7 +2796,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-right-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_col_heading {
+#pkvgrrwfym .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2816,7 +2816,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   overflow-x: hidden;
 }
 
-#dlgwnygnzy .gt_column_spanner_outer {
+#pkvgrrwfym .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2828,15 +2828,15 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   padding-right: 4px;
 }
 
-#dlgwnygnzy .gt_column_spanner_outer:first-child {
+#pkvgrrwfym .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dlgwnygnzy .gt_column_spanner_outer:last-child {
+#pkvgrrwfym .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dlgwnygnzy .gt_column_spanner {
+#pkvgrrwfym .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -2848,11 +2848,11 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   width: 100%;
 }
 
-#dlgwnygnzy .gt_spanner_row {
+#pkvgrrwfym .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dlgwnygnzy .gt_group_heading {
+#pkvgrrwfym .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2878,7 +2878,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   text-align: left;
 }
 
-#dlgwnygnzy .gt_empty_group_heading {
+#pkvgrrwfym .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2893,15 +2893,15 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   vertical-align: middle;
 }
 
-#dlgwnygnzy .gt_from_md > :first-child {
+#pkvgrrwfym .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dlgwnygnzy .gt_from_md > :last-child {
+#pkvgrrwfym .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dlgwnygnzy .gt_row {
+#pkvgrrwfym .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2920,7 +2920,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   overflow-x: hidden;
 }
 
-#dlgwnygnzy .gt_stub {
+#pkvgrrwfym .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2933,7 +2933,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   padding-right: 5px;
 }
 
-#dlgwnygnzy .gt_stub_row_group {
+#pkvgrrwfym .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2947,15 +2947,15 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   vertical-align: top;
 }
 
-#dlgwnygnzy .gt_row_group_first td {
+#pkvgrrwfym .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dlgwnygnzy .gt_row_group_first th {
+#pkvgrrwfym .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dlgwnygnzy .gt_summary_row {
+#pkvgrrwfym .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2965,16 +2965,16 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   padding-right: 5px;
 }
 
-#dlgwnygnzy .gt_first_summary_row {
+#pkvgrrwfym .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_first_summary_row.thick {
+#pkvgrrwfym .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dlgwnygnzy .gt_last_summary_row {
+#pkvgrrwfym .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2984,7 +2984,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-bottom-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_grand_summary_row {
+#pkvgrrwfym .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2994,7 +2994,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   padding-right: 5px;
 }
 
-#dlgwnygnzy .gt_first_grand_summary_row {
+#pkvgrrwfym .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3004,7 +3004,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-top-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_last_grand_summary_row_top {
+#pkvgrrwfym .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3014,11 +3014,11 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-bottom-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_striped {
+#pkvgrrwfym .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dlgwnygnzy .gt_table_body {
+#pkvgrrwfym .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3027,7 +3027,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-bottom-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_footnotes {
+#pkvgrrwfym .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3041,7 +3041,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-right-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_footnote {
+#pkvgrrwfym .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3050,7 +3050,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   padding-right: 5px;
 }
 
-#dlgwnygnzy .gt_sourcenotes {
+#pkvgrrwfym .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3064,7 +3064,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   border-right-color: #D3D3D3;
 }
 
-#dlgwnygnzy .gt_sourcenote {
+#pkvgrrwfym .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3072,72 +3072,72 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
   padding-right: 5px;
 }
 
-#dlgwnygnzy .gt_left {
+#pkvgrrwfym .gt_left {
   text-align: left;
 }
 
-#dlgwnygnzy .gt_center {
+#pkvgrrwfym .gt_center {
   text-align: center;
 }
 
-#dlgwnygnzy .gt_right {
+#pkvgrrwfym .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dlgwnygnzy .gt_font_normal {
+#pkvgrrwfym .gt_font_normal {
   font-weight: normal;
 }
 
-#dlgwnygnzy .gt_font_bold {
+#pkvgrrwfym .gt_font_bold {
   font-weight: bold;
 }
 
-#dlgwnygnzy .gt_font_italic {
+#pkvgrrwfym .gt_font_italic {
   font-style: italic;
 }
 
-#dlgwnygnzy .gt_super {
+#pkvgrrwfym .gt_super {
   font-size: 65%;
 }
 
-#dlgwnygnzy .gt_footnote_marks {
+#pkvgrrwfym .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dlgwnygnzy .gt_asterisk {
+#pkvgrrwfym .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dlgwnygnzy .gt_indent_1 {
+#pkvgrrwfym .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dlgwnygnzy .gt_indent_2 {
+#pkvgrrwfym .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dlgwnygnzy .gt_indent_3 {
+#pkvgrrwfym .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dlgwnygnzy .gt_indent_4 {
+#pkvgrrwfym .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dlgwnygnzy .gt_indent_5 {
+#pkvgrrwfym .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dlgwnygnzy .katex-display {
+#pkvgrrwfym .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dlgwnygnzy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pkvgrrwfym div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3218,11 +3218,11 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
 <li>
 <strong>Abundance</strong> and <strong>Blade Length</strong> use <span class="math inline">\(\sigma_{s,t}\)</span> directly, in raw units (category positions, cm).</li>
 <li>
-<strong>Short Shoot Density</strong> instead uses <span class="math inline">\(\sigma_{s,t}\)</span>’s <strong>coefficient of variation</strong>, dividing it by the true value at that transect, for the same reason <span class="math inline">\(d_{s,t}\)</span> does.</li>
+<strong>Short Shoot Density</strong> instead uses <span class="math inline">\(\sigma_{s,t}\)</span>’s <strong>coefficient of variation</strong>, dividing it by the consensus value at that transect, for the same reason <span class="math inline">\(d_{s,t}\)</span> does.</li>
 </ul>
 <p>When <span class="math inline">\(\sigma_{s,t}\)</span> cannot be computed (fewer than two groups reporting at that transect), the weight defaults to its neutral value, full weight (<span class="math inline">\(w_{s,t}=1\)</span>), for every metric.</p>
-<p>For short shoot density, percent normalization is appropriate when the typical size of a measurement disagreement itself scales with the magnitude of the true value. If disagreement is instead roughly constant regardless of magnitude, dividing by the true value doesn’t remove a scale effect, it creates one. This is why abundance and blade length scores are based on absolute differences.</p>
-<p>The figure below demonstrates these differences by showing every species/year combination across the full training record for abundance (left), blade length (middle), and short shoot density (right). The x-axis shows the “true” values for the year/species combination and the y-axis shows the mean absolute disagreement between groups.</p>
+<p>For short shoot density, percent normalization is appropriate when the typical size of a measurement disagreement itself scales with the magnitude of the consensus value. If disagreement is instead roughly constant regardless of magnitude, dividing by the consensus value doesn’t remove a scale effect, it creates one. This is why abundance and blade length scores are based on absolute differences.</p>
+<p>The figure below demonstrates these differences by showing every species/year combination across the full training record for abundance (left), blade length (middle), and short shoot density (right). The x-axis shows the consensus values for the year/species combination and the y-axis shows the mean absolute disagreement between groups.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-magnitude-error" class="quarto-float quarto-figure quarto-figure-center">
@@ -3230,7 +3230,7 @@ Table 6: Per-species difference summary of the abundance metric across sites fo
 <img src="scoring_files/figure-html/fig-magnitude-error-1.png" width="912">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-magnitude-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 2: Mean absolute disagreement between groups vs. true value magnitude, one point per species/year, across the full training record. Short shoot density shows a strong positive relationship where disagreement grows with density. Abundance and blade length show no comparable positive relationship.
+Figure 2: Mean absolute disagreement between groups vs. consensus value magnitude, one point per species/year, across the full training record. Short shoot density shows a strong positive relationship where disagreement grows with density. Abundance and blade length show no comparable positive relationship.
 </figcaption></figure>
 </div>
 </div>
@@ -3244,7 +3244,7 @@ Figure 2: Mean absolute disagreement between groups vs. true value magnitude, 
 <img src="scoring_files/figure-html/fig-magnitude-error-cv-1.png" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-magnitude-error-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 3: Mean absolute percent (CV) difference between groups vs. true value magnitude for short shoot density, one point per species/year, across the full training record. Unlike the raw shoots/m² difference in the previous figure, this shows only a weak relationship with density, confirming the percent basis removes most of the scale effect.
+Figure 3: Mean absolute percent (CV) difference between groups vs. consensus value magnitude for short shoot density, one point per species/year, across the full training record. Unlike the raw shoots/m² difference in the previous figure, this shows only a weak relationship with density, confirming the percent basis removes most of the scale effect.
 </figcaption></figure>
 </div>
 </div>
@@ -3293,23 +3293,23 @@ Figure 5: Within-year spread of group differences for each metric and year. Bar
 Table 7: Calibrated score floor by year and metric. Years with consistently tight agreement receive a higher floor, raising the minimum grade for all groups in that year.
 </figcaption><div aria-describedby="tbl-floors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="npkelqoypy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#npkelqoypy table {
+<div id="tkvwjthysl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tkvwjthysl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#npkelqoypy thead, #npkelqoypy tbody, #npkelqoypy tfoot, #npkelqoypy tr, #npkelqoypy td, #npkelqoypy th {
+#tkvwjthysl thead, #tkvwjthysl tbody, #tkvwjthysl tfoot, #tkvwjthysl tr, #tkvwjthysl td, #tkvwjthysl th {
   border-style: none;
 }
 
-#npkelqoypy p {
+#tkvwjthysl p {
   margin: 0;
   padding: 0;
 }
 
-#npkelqoypy .gt_table {
+#tkvwjthysl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3335,12 +3335,12 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-left-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_caption {
+#tkvwjthysl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#npkelqoypy .gt_title {
+#tkvwjthysl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3352,7 +3352,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-bottom-width: 0;
 }
 
-#npkelqoypy .gt_subtitle {
+#tkvwjthysl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3364,7 +3364,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-top-width: 0;
 }
 
-#npkelqoypy .gt_heading {
+#tkvwjthysl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3376,13 +3376,13 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-right-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_bottom_border {
+#tkvwjthysl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_col_headings {
+#tkvwjthysl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3397,7 +3397,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-right-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_col_heading {
+#tkvwjthysl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3417,7 +3417,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   overflow-x: hidden;
 }
 
-#npkelqoypy .gt_column_spanner_outer {
+#tkvwjthysl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3429,15 +3429,15 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   padding-right: 4px;
 }
 
-#npkelqoypy .gt_column_spanner_outer:first-child {
+#tkvwjthysl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#npkelqoypy .gt_column_spanner_outer:last-child {
+#tkvwjthysl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#npkelqoypy .gt_column_spanner {
+#tkvwjthysl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -3449,11 +3449,11 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   width: 100%;
 }
 
-#npkelqoypy .gt_spanner_row {
+#tkvwjthysl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#npkelqoypy .gt_group_heading {
+#tkvwjthysl .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3479,7 +3479,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   text-align: left;
 }
 
-#npkelqoypy .gt_empty_group_heading {
+#tkvwjthysl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3494,15 +3494,15 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   vertical-align: middle;
 }
 
-#npkelqoypy .gt_from_md > :first-child {
+#tkvwjthysl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#npkelqoypy .gt_from_md > :last-child {
+#tkvwjthysl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#npkelqoypy .gt_row {
+#tkvwjthysl .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3521,7 +3521,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   overflow-x: hidden;
 }
 
-#npkelqoypy .gt_stub {
+#tkvwjthysl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3534,7 +3534,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   padding-right: 5px;
 }
 
-#npkelqoypy .gt_stub_row_group {
+#tkvwjthysl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3548,15 +3548,15 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   vertical-align: top;
 }
 
-#npkelqoypy .gt_row_group_first td {
+#tkvwjthysl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#npkelqoypy .gt_row_group_first th {
+#tkvwjthysl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#npkelqoypy .gt_summary_row {
+#tkvwjthysl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3566,16 +3566,16 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   padding-right: 5px;
 }
 
-#npkelqoypy .gt_first_summary_row {
+#tkvwjthysl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_first_summary_row.thick {
+#tkvwjthysl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#npkelqoypy .gt_last_summary_row {
+#tkvwjthysl .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3585,7 +3585,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-bottom-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_grand_summary_row {
+#tkvwjthysl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3595,7 +3595,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   padding-right: 5px;
 }
 
-#npkelqoypy .gt_first_grand_summary_row {
+#tkvwjthysl .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3605,7 +3605,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-top-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_last_grand_summary_row_top {
+#tkvwjthysl .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3615,11 +3615,11 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-bottom-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_striped {
+#tkvwjthysl .gt_striped {
   background-color: #FFFFFF;
 }
 
-#npkelqoypy .gt_table_body {
+#tkvwjthysl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3628,7 +3628,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-bottom-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_footnotes {
+#tkvwjthysl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3642,7 +3642,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-right-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_footnote {
+#tkvwjthysl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3651,7 +3651,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   padding-right: 5px;
 }
 
-#npkelqoypy .gt_sourcenotes {
+#tkvwjthysl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3665,7 +3665,7 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   border-right-color: #D3D3D3;
 }
 
-#npkelqoypy .gt_sourcenote {
+#tkvwjthysl .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3673,72 +3673,72 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
   padding-right: 5px;
 }
 
-#npkelqoypy .gt_left {
+#tkvwjthysl .gt_left {
   text-align: left;
 }
 
-#npkelqoypy .gt_center {
+#tkvwjthysl .gt_center {
   text-align: center;
 }
 
-#npkelqoypy .gt_right {
+#tkvwjthysl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#npkelqoypy .gt_font_normal {
+#tkvwjthysl .gt_font_normal {
   font-weight: normal;
 }
 
-#npkelqoypy .gt_font_bold {
+#tkvwjthysl .gt_font_bold {
   font-weight: bold;
 }
 
-#npkelqoypy .gt_font_italic {
+#tkvwjthysl .gt_font_italic {
   font-style: italic;
 }
 
-#npkelqoypy .gt_super {
+#tkvwjthysl .gt_super {
   font-size: 65%;
 }
 
-#npkelqoypy .gt_footnote_marks {
+#tkvwjthysl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#npkelqoypy .gt_asterisk {
+#tkvwjthysl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#npkelqoypy .gt_indent_1 {
+#tkvwjthysl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#npkelqoypy .gt_indent_2 {
+#tkvwjthysl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#npkelqoypy .gt_indent_3 {
+#tkvwjthysl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#npkelqoypy .gt_indent_4 {
+#tkvwjthysl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#npkelqoypy .gt_indent_5 {
+#tkvwjthysl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#npkelqoypy .katex-display {
+#tkvwjthysl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#npkelqoypy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tkvwjthysl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3809,23 +3809,23 @@ Table 7: Calibrated score floor by year and metric. Years with consistently tig
 Table 8: Letter grade thresholds.
 </figcaption><div aria-describedby="tbl-grades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="zpjbjszezl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zpjbjszezl table {
+<div id="usrlcikmei" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#usrlcikmei table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zpjbjszezl thead, #zpjbjszezl tbody, #zpjbjszezl tfoot, #zpjbjszezl tr, #zpjbjszezl td, #zpjbjszezl th {
+#usrlcikmei thead, #usrlcikmei tbody, #usrlcikmei tfoot, #usrlcikmei tr, #usrlcikmei td, #usrlcikmei th {
   border-style: none;
 }
 
-#zpjbjszezl p {
+#usrlcikmei p {
   margin: 0;
   padding: 0;
 }
 
-#zpjbjszezl .gt_table {
+#usrlcikmei .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3851,12 +3851,12 @@ Table 8: Letter grade thresholds.
   border-left-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_caption {
+#usrlcikmei .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zpjbjszezl .gt_title {
+#usrlcikmei .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3868,7 +3868,7 @@ Table 8: Letter grade thresholds.
   border-bottom-width: 0;
 }
 
-#zpjbjszezl .gt_subtitle {
+#usrlcikmei .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3880,7 +3880,7 @@ Table 8: Letter grade thresholds.
   border-top-width: 0;
 }
 
-#zpjbjszezl .gt_heading {
+#usrlcikmei .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3892,13 +3892,13 @@ Table 8: Letter grade thresholds.
   border-right-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_bottom_border {
+#usrlcikmei .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_col_headings {
+#usrlcikmei .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3913,7 +3913,7 @@ Table 8: Letter grade thresholds.
   border-right-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_col_heading {
+#usrlcikmei .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3933,7 +3933,7 @@ Table 8: Letter grade thresholds.
   overflow-x: hidden;
 }
 
-#zpjbjszezl .gt_column_spanner_outer {
+#usrlcikmei .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3945,15 +3945,15 @@ Table 8: Letter grade thresholds.
   padding-right: 4px;
 }
 
-#zpjbjszezl .gt_column_spanner_outer:first-child {
+#usrlcikmei .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zpjbjszezl .gt_column_spanner_outer:last-child {
+#usrlcikmei .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zpjbjszezl .gt_column_spanner {
+#usrlcikmei .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -3965,11 +3965,11 @@ Table 8: Letter grade thresholds.
   width: 100%;
 }
 
-#zpjbjszezl .gt_spanner_row {
+#usrlcikmei .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zpjbjszezl .gt_group_heading {
+#usrlcikmei .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3995,7 +3995,7 @@ Table 8: Letter grade thresholds.
   text-align: left;
 }
 
-#zpjbjszezl .gt_empty_group_heading {
+#usrlcikmei .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4010,15 +4010,15 @@ Table 8: Letter grade thresholds.
   vertical-align: middle;
 }
 
-#zpjbjszezl .gt_from_md > :first-child {
+#usrlcikmei .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zpjbjszezl .gt_from_md > :last-child {
+#usrlcikmei .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zpjbjszezl .gt_row {
+#usrlcikmei .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4037,7 +4037,7 @@ Table 8: Letter grade thresholds.
   overflow-x: hidden;
 }
 
-#zpjbjszezl .gt_stub {
+#usrlcikmei .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4050,7 +4050,7 @@ Table 8: Letter grade thresholds.
   padding-right: 5px;
 }
 
-#zpjbjszezl .gt_stub_row_group {
+#usrlcikmei .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4064,15 +4064,15 @@ Table 8: Letter grade thresholds.
   vertical-align: top;
 }
 
-#zpjbjszezl .gt_row_group_first td {
+#usrlcikmei .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zpjbjszezl .gt_row_group_first th {
+#usrlcikmei .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zpjbjszezl .gt_summary_row {
+#usrlcikmei .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4082,16 +4082,16 @@ Table 8: Letter grade thresholds.
   padding-right: 5px;
 }
 
-#zpjbjszezl .gt_first_summary_row {
+#usrlcikmei .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_first_summary_row.thick {
+#usrlcikmei .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zpjbjszezl .gt_last_summary_row {
+#usrlcikmei .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4101,7 +4101,7 @@ Table 8: Letter grade thresholds.
   border-bottom-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_grand_summary_row {
+#usrlcikmei .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4111,7 +4111,7 @@ Table 8: Letter grade thresholds.
   padding-right: 5px;
 }
 
-#zpjbjszezl .gt_first_grand_summary_row {
+#usrlcikmei .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4121,7 +4121,7 @@ Table 8: Letter grade thresholds.
   border-top-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_last_grand_summary_row_top {
+#usrlcikmei .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4131,11 +4131,11 @@ Table 8: Letter grade thresholds.
   border-bottom-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_striped {
+#usrlcikmei .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zpjbjszezl .gt_table_body {
+#usrlcikmei .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4144,7 +4144,7 @@ Table 8: Letter grade thresholds.
   border-bottom-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_footnotes {
+#usrlcikmei .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4158,7 +4158,7 @@ Table 8: Letter grade thresholds.
   border-right-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_footnote {
+#usrlcikmei .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4167,7 +4167,7 @@ Table 8: Letter grade thresholds.
   padding-right: 5px;
 }
 
-#zpjbjszezl .gt_sourcenotes {
+#usrlcikmei .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4181,7 +4181,7 @@ Table 8: Letter grade thresholds.
   border-right-color: #D3D3D3;
 }
 
-#zpjbjszezl .gt_sourcenote {
+#usrlcikmei .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4189,72 +4189,72 @@ Table 8: Letter grade thresholds.
   padding-right: 5px;
 }
 
-#zpjbjszezl .gt_left {
+#usrlcikmei .gt_left {
   text-align: left;
 }
 
-#zpjbjszezl .gt_center {
+#usrlcikmei .gt_center {
   text-align: center;
 }
 
-#zpjbjszezl .gt_right {
+#usrlcikmei .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zpjbjszezl .gt_font_normal {
+#usrlcikmei .gt_font_normal {
   font-weight: normal;
 }
 
-#zpjbjszezl .gt_font_bold {
+#usrlcikmei .gt_font_bold {
   font-weight: bold;
 }
 
-#zpjbjszezl .gt_font_italic {
+#usrlcikmei .gt_font_italic {
   font-style: italic;
 }
 
-#zpjbjszezl .gt_super {
+#usrlcikmei .gt_super {
   font-size: 65%;
 }
 
-#zpjbjszezl .gt_footnote_marks {
+#usrlcikmei .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zpjbjszezl .gt_asterisk {
+#usrlcikmei .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zpjbjszezl .gt_indent_1 {
+#usrlcikmei .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zpjbjszezl .gt_indent_2 {
+#usrlcikmei .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zpjbjszezl .gt_indent_3 {
+#usrlcikmei .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zpjbjszezl .gt_indent_4 {
+#usrlcikmei .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zpjbjszezl .gt_indent_5 {
+#usrlcikmei .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zpjbjszezl .katex-display {
+#usrlcikmei .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zpjbjszezl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#usrlcikmei div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

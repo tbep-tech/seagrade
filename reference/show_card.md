@@ -58,9 +58,9 @@ This creates one of the three metric cards at the bottom of the Scores
 page of the report card. The function is used once for each metric.
 
 The plot has one bar for each species to show the average difference
-from the "true" values from
+from the consensus values from
 [`anlz_sppdiff`](https://tbep-tech.github.io/seagrade/reference/anlz_sppdiff.md).
-Bars above zero are higher than the "true" values and bars below zero
+Bars above zero are higher than the consensus values and bars below zero
 are lower. Differences are categories for abundance, cm for blade
 length, and percent for short shoot density.
 
@@ -69,10 +69,10 @@ difference for each species. Grades are relative to the other groups in
 the same year, so an A does not mean that all differences were zero.
 
 The text also describes if the group was typically higher or lower than
-the "true" values or if this varied by species. This is based on the
+the consensus values or if this varied by species. This is based on the
 bars in the plot:
 
-- Species that match the "true" values are not used. For example, a
+- Species that match the consensus values are not used. For example, a
   group is typically lower if one species matches and all others are
   lower.
 
@@ -98,11 +98,11 @@ The direction is not described for a grade of A or if all species match.
 ## Examples
 
 ``` r
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
-allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 crd <- show_card(evalgrp, grp, allgrpscr, 'Abundance')
 

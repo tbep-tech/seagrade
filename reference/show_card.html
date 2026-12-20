@@ -101,15 +101,16 @@ for the grade.</p></dd>
     <p>This creates one of the three metric cards at the bottom of the Scores
 page of the report card. The function is used once for each metric.</p>
 <p>The plot has one bar for each species to show the average difference from the
-"true" values from <code><a href="anlz_sppdiff.html">anlz_sppdiff</a></code>. Bars above zero are higher than
-the "true" values and bars below zero are lower. Differences are categories
-for abundance, cm for blade length, and percent for short shoot density.</p>
+consensus values from <code><a href="anlz_sppdiff.html">anlz_sppdiff</a></code>. Bars above zero are higher
+than the consensus values and bars below zero are lower. Differences are
+categories for abundance, cm for blade length, and percent for short shoot
+density.</p>
 <p>The text has the grade, a comparison to the other groups, and the difference
 for each species. Grades are relative to the other groups in the same year, so
 an A does not mean that all differences were zero.</p>
 <p>The text also describes if the group was typically higher or lower than the
-"true" values or if this varied by species. This is based on the bars in the
-plot:</p><ul><li><p>Species that match the "true" values are not used. For example, a group is
+consensus values or if this varied by species. This is based on the bars in
+the plot:</p><ul><li><p>Species that match the consensus values are not used. For example, a group is
 typically lower if one species matches and all others are lower.</p></li>
 <li><p>Missed species for abundance count as lower because they are scored as no
 cover. These are orange in the plot.</p></li>
@@ -128,11 +129,11 @@ one category. These are described in the text and not included in the plot.</p><
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">truvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_truvar.html">anlz_truvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">consvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_consvar.html">anlz_consvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cal</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_calibrate.html">anlz_calibrate</a></span><span class="op">(</span><span class="va">trndat</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">allgrpscr</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_allgrpscr.html">anlz_allgrpscr</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">truvar</span>, cal <span class="op">=</span> <span class="va">cal</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">allgrpscr</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_allgrpscr.html">anlz_allgrpscr</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">consvar</span>, cal <span class="op">=</span> <span class="va">cal</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">trndat</span><span class="op">$</span><span class="va">grpact</span><span class="op">[</span><span class="va">trndat</span><span class="op">$</span><span class="va">yr</span> <span class="op">==</span> <span class="fl">2025</span> <span class="op">&amp;</span> <span class="va">trndat</span><span class="op">$</span><span class="va">grp</span> <span class="op">==</span> <span class="st">'C'</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">evalgrp</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_evalgrp.html">anlz_evalgrp</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">grp</span>, <span class="va">truvar</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">evalgrp</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_evalgrp.html">anlz_evalgrp</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">grp</span>, <span class="va">consvar</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">crd</span> <span class="op">&lt;-</span> <span class="fu">show_card</span><span class="op">(</span><span class="va">evalgrp</span>, <span class="va">grp</span>, <span class="va">allgrpscr</span>, <span class="st">'Abundance'</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>

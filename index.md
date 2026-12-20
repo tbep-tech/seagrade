@@ -53,12 +53,12 @@ grades for all groups in one year as follows:
 
 library(seagrade)
 
-# "true" values for the year and calibration values from the baseline period
-truvar <- anlz_truvar(trndat, 2025)
+# consensus values for the year and calibration values from the baseline period
+consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
 
 # grades for all groups
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 ```
 
 Create the report cards and a web page with links to each:

@@ -48,9 +48,9 @@ functions that compare a group to the others use this input.
 
 ``` r
 
-truvar <- anlz_truvar(trndat, yr)
+consvar <- anlz_consvar(trndat, yr)
 cal <- anlz_calibrate(trndat)
-allgrpscr <- anlz_allgrpscr(trndat, yr, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, yr, consvar, cal = cal)
 allgrpscr
 #> # A tibble: 9 × 5
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
@@ -66,37 +66,37 @@ allgrpscr
 #> 9 2025: TBW (RR, SB, BW, L… C+        B+             B                     B
 ```
 
-The second is the comparison of values from the group to the “true”
+The second is the comparison of values from the group to the consensus
 values.
 
 ``` r
 
-evalgrp <- anlz_evalgrp(trndat, yr, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, yr, grp, consvar)
 evalgrp
 #> # A tibble: 19 × 11
-#>    Site  Species     `Abundance aveval` `Abundance truval` `Blade Length aveval`
-#>    <chr> <chr>       <fct>              <fct>              <chr>                
-#>  1 10    Halodule    6-25%              26-50%             5.6                  
-#>  2 3     Halodule    6-25%              51-75%             20.6                 
-#>  3 3     Thalassia   solitary           few shoots         6.2                  
-#>  4 6     Thalassia   6-25%              6-25%              17.4                 
-#>  5 7     DR: Acanth… 1-5%               1-5%               <NA>                 
-#>  6 7     Halodule    6-25%              26-50%             20.8                 
-#>  7 7     Syringodium 1-5%               6-25%              23.8                 
-#>  8 7     Thalassia   6-25%              26-50%             33.8                 
-#>  9 8     DR: Lauren… few shoots         <NA>               <NA>                 
-#> 10 8     Halodule    6-25%              26-50%             15.2                 
-#> 11 8     Thalassia   6-25%              6-25%              21.8                 
-#> 12 9     Thalassia   6-25%              26-50%             22.6                 
-#> 13 9     DR: Lauren… 1-5%               <NA>               <NA>                 
-#> 14 9     Syringodium few shoots         few shoots         18.4                 
-#> 15 8     DR: Acanth… <NA>               1-5%               <NA>                 
-#> 16 7     DR: Chondr… <NA>               few shoots         <NA>                 
-#> 17 9     DR: Chondr… <NA>               few shoots         <NA>                 
-#> 18 6     DR: Chondr… <NA>               solitary           <NA>                 
-#> 19 9     DR: Hypnea  <NA>               few shoots         <NA>                 
-#> # ℹ 6 more variables: `Blade Length truval` <chr>,
-#> #   `Short Shoot Density aveval` <chr>, `Short Shoot Density truval` <chr>,
+#>    Site  Species    `Abundance aveval` `Abundance consval` `Blade Length aveval`
+#>    <chr> <chr>      <fct>              <fct>               <chr>                
+#>  1 10    Halodule   6-25%              26-50%              5.6                  
+#>  2 3     Halodule   6-25%              51-75%              20.6                 
+#>  3 3     Thalassia  solitary           few shoots          6.2                  
+#>  4 6     Thalassia  6-25%              6-25%               17.4                 
+#>  5 7     DR: Acant… 1-5%               1-5%                <NA>                 
+#>  6 7     Halodule   6-25%              26-50%              20.8                 
+#>  7 7     Syringodi… 1-5%               6-25%               23.8                 
+#>  8 7     Thalassia  6-25%              26-50%              33.8                 
+#>  9 8     DR: Laure… few shoots         <NA>                <NA>                 
+#> 10 8     Halodule   6-25%              26-50%              15.2                 
+#> 11 8     Thalassia  6-25%              6-25%               21.8                 
+#> 12 9     Thalassia  6-25%              26-50%              22.6                 
+#> 13 9     DR: Laure… 1-5%               <NA>                <NA>                 
+#> 14 9     Syringodi… few shoots         few shoots          18.4                 
+#> 15 8     DR: Acant… <NA>               1-5%                <NA>                 
+#> 16 7     DR: Chond… <NA>               few shoots          <NA>                 
+#> 17 9     DR: Chond… <NA>               few shoots          <NA>                 
+#> 18 6     DR: Chond… <NA>               solitary            <NA>                 
+#> 19 9     DR: Hypnea <NA>               few shoots          <NA>                 
+#> # ℹ 6 more variables: `Blade Length consval` <chr>,
+#> #   `Short Shoot Density aveval` <chr>, `Short Shoot Density consval` <chr>,
 #> #   `Abundance sdgrp` <dbl>, `Blade Length sdgrp` <dbl>,
 #> #   `Short Shoot Density sdgrp` <dbl>
 ```
@@ -123,9 +123,9 @@ gt::html(show_scrsum(allgrpscr, grp))
 #### Transect summary
 
 [`show_evaltrntab()`](https://tbep-tech.github.io/seagrade/reference/show_evaltrntab.md)
-shows the reported values in blue and the “true” values in gray for each
-species and transect. The bar in each graph is the “true” value and the
-vertical line is the reported value.
+shows the reported values in blue and the consensus values in gray for
+each species and transect. The bar in each graph is the consensus value
+and the vertical line is the reported value.
 
 ``` r
 
@@ -163,12 +163,12 @@ shaded in gray and are scored only on abundance.
 
 [`show_card()`](https://tbep-tech.github.io/seagrade/reference/show_card.md)
 shows the grade for one metric and the average difference from the
-“true” values for each species. It is used once for each metric.
+consensus values for each species. It is used once for each metric.
 
 The abundance card shows differences as Braun-Blanquet categories. Bars
 above zero are species where the group reported more cover than the
-“true” value. Missed species are orange. A species that no other group
-reported is described in the text but not shown in the plot.
+consensus value. Missed species are orange. A species that no other
+group reported is described in the text but not shown in the plot.
 
 ``` r
 
@@ -187,11 +187,11 @@ show_card(evalgrp, grp, allgrpscr, 'Abundance')
 
 ***Thalassia*** -0.6 mean BB categories away across transects
 
-***DR: Acanthophora*** missed, true cover was 1-5%
+***DR: Acanthophora*** missed, consensus cover was 1-5%
 
-***DR: Chondria*** missed, true cover was few shoots
+***DR: Chondria*** missed, consensus cover was few shoots
 
-***DR: Hypnea*** missed, true cover was few shoots
+***DR: Hypnea*** missed, consensus cover was few shoots
 
 ***DR: Laurencia*** recorded but not confirmed by any other group
 
@@ -236,7 +236,7 @@ show_card(evalgrp, grp, allgrpscr, 'Short Shoot Density')
 
 The grades are relative to the other groups. A group can receive an A
 even if the differences are not zero, because its values were closer to
-the “true” values than those from other groups.
+the consensus values than those from other groups.
 
 ### How to improve page
 

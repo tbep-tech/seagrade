@@ -9,7 +9,7 @@ training year.
 anlz_allgrpscr(
   trndat,
   yr,
-  truvar,
+  consvar,
   raw = FALSE,
   raw_diff = FALSE,
   spp_diff = FALSE,
@@ -30,10 +30,10 @@ anlz_allgrpscr(
 
   integer, training year
 
-- truvar:
+- consvar:
 
-  data frame of "true" values from
-  [`anlz_truvar`](https://tbep-tech.github.io/seagrade/reference/anlz_truvar.md)
+  data frame of consensus values from
+  [`anlz_consvar`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
   for the same year
 
 - raw:
@@ -78,7 +78,7 @@ are letter grades by default or numeric if `raw` is `TRUE`. The `Total`
 column is not included if `raw_diff` is `TRUE`.
 
 If `spp_diff` is `TRUE`, a data frame with one row for each group,
-metric (`var`), and `Species`. The `aveval`, `truval`, `avediff`, and
+metric (`var`), and `Species`. The `aveval`, `consval`, `avediff`, and
 `aveperc` columns are from
 [`anlz_sppdiff`](https://tbep-tech.github.io/seagrade/reference/anlz_sppdiff.md).
 The `devval` column is the difference used for scoring, based on
@@ -120,11 +120,11 @@ between groups for the year and `mean_sd` is the average from
 ## Examples
 
 ``` r
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
 
 # letter grades
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 #> # A tibble: 9 × 5
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
 #>   <chr>                     <chr>     <chr>          <chr>                 <chr>
@@ -139,7 +139,7 @@ anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
 #> 9 2025: TBW (RR, SB, BW, L… C+        B+             B                     B    
 
 # numeric scores
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 #> # A tibble: 9 × 5
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
 #>   <chr>                         <dbl>          <dbl>                 <dbl> <dbl>
@@ -154,7 +154,7 @@ anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
 #> 9 2025: TBW (RR, SB, BW, L…      72.3           87.5                  81.0  80.3
 
 # raw metric scores
-anlz_allgrpscr(trndat, 2025, truvar, raw_diff = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, raw_diff = TRUE)
 #> # A tibble: 9 × 4
 #>   grpact                          Abundance `Blade Length` `Short Shoot Density`
 #>   <chr>                               <dbl>          <dbl>                 <dbl>
@@ -169,19 +169,19 @@ anlz_allgrpscr(trndat, 2025, truvar, raw_diff = TRUE)
 #> 9 2025: TBW (RR, SB, BW, LD, MS,…     1.15           2.97                 0.371 
 
 # differences by species
-anlz_allgrpscr(trndat, 2025, truvar, spp_diff = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, spp_diff = TRUE)
 #> # A tibble: 113 × 8
-#>    grpact                     var   Species aveval truval avediff aveperc devval
-#>    <chr>                      <chr> <chr>    <dbl>  <dbl>   <dbl>   <dbl>  <dbl>
-#>  1 2025: EPCHC (Kevin Campbe… Abun… DR: Ac…    3      2       0.6   0.544    0.6
-#>  2 2025: EPCHC (Kevin Campbe… Abun… DR: Ch…    1      3      -1.7  -0.903   -1.7
-#>  3 2025: EPCHC (Kevin Campbe… Abun… DR: Gr…    4      1       1     1.13     1  
-#>  4 2025: EPCHC (Kevin Campbe… Abun… DR: Hy…    1      3      -2    -1       -2  
-#>  5 2025: EPCHC (Kevin Campbe… Abun… Halodu…    6      6       0.2   0.038    0.2
-#>  6 2025: EPCHC (Kevin Campbe… Abun… Syring…    4      4       0.5   0.141    0.5
-#>  7 2025: EPCHC (Kevin Campbe… Abun… Thalas…    5      5       0    -0.033    0  
-#>  8 2025: EPCHC (Kevin Campbe… Blad… Halodu…   12.4   13.2    -0.3  -0.504   -0.3
-#>  9 2025: EPCHC (Kevin Campbe… Blad… Syring…   10.2   13.9    -2.5  -0.608   -2.5
-#> 10 2025: EPCHC (Kevin Campbe… Blad… Thalas…   17.2   18       0.9  -0.335    0.9
+#>    grpact                    var   Species aveval consval avediff aveperc devval
+#>    <chr>                     <chr> <chr>    <dbl>   <dbl>   <dbl>   <dbl>  <dbl>
+#>  1 2025: EPCHC (Kevin Campb… Abun… DR: Ac…    3       2       0.6   0.544    0.6
+#>  2 2025: EPCHC (Kevin Campb… Abun… DR: Ch…    1       3      -1.7  -0.903   -1.7
+#>  3 2025: EPCHC (Kevin Campb… Abun… DR: Gr…    4       1       1     1.13     1  
+#>  4 2025: EPCHC (Kevin Campb… Abun… DR: Hy…    1       3      -2    -1       -2  
+#>  5 2025: EPCHC (Kevin Campb… Abun… Halodu…    6       6       0.2   0.038    0.2
+#>  6 2025: EPCHC (Kevin Campb… Abun… Syring…    4       4       0.5   0.141    0.5
+#>  7 2025: EPCHC (Kevin Campb… Abun… Thalas…    5       5       0    -0.033    0  
+#>  8 2025: EPCHC (Kevin Campb… Blad… Halodu…   12.4    13.2    -0.3  -0.504   -0.3
+#>  9 2025: EPCHC (Kevin Campb… Blad… Syring…   10.2    13.9    -2.5  -0.608   -2.5
+#> 10 2025: EPCHC (Kevin Campb… Blad… Thalas…   17.2    18       0.9  -0.335    0.9
 #> # ℹ 103 more rows
 ```

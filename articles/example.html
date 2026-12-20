@@ -79,30 +79,30 @@
     <p>This vignette applies the workflow from the <a href="scoring.html">scoring vignette</a> to group C in 2025, starting from the raw per-transect data.</p>
 <section class="level2"><h2 id="raw-differences">Raw differences<a class="anchor" aria-label="anchor" href="#raw-differences"></a>
 </h2>
-<p>The table below shows the raw data used for scoring. Each row is one transect (site) and species (macroalgae or seagrass), with the group’s reported value, the cross-group true value, and the weighted difference between them for each metric (a percent difference for short shoot density, a cm difference for blade length, a category-position difference for abundance). The weighted difference column is already discounted by the transect-level weight <span class="math inline">\(w_{s,t}\)</span> and not simply the difference between reported and true (unless the weight is 1). Likewise, the “Average” row below each species is a true weighted average of the transect-level values above it (the sum of the weighted differences divided by the weights). An example for one species using the weights follows this table.</p>
+<p>The table below shows the raw data used for scoring. Each row is one transect (site) and species (macroalgae or seagrass), with the group’s reported value, the cross-group consensus value, and the weighted difference between them for each metric (a percent difference for short shoot density, a cm difference for blade length, a category-position difference for abundance). The weighted difference column is already discounted by the transect-level weight <span class="math inline">\(w_{s,t}\)</span> and not simply the difference between reported and consensus (unless the weight is 1). Likewise, the “Average” row below each species is a true weighted average of the transect-level values above it (the sum of the weighted differences divided by the weights). An example for one species using the weights follows this table.</p>
 <div class="cell">
 <div id="tbl-example-evalgrp" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example-evalgrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are shown first (no blade lengths or short shoot density) followed by seagrass. The differences between reported and true are weighted. Similarly, the Average row per species is a true weighted average of the difference values (not a plain average).
+Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are shown first (no blade lengths or short shoot density) followed by seagrass. The differences between reported and consensus are weighted. Similarly, the Average row per species is a true weighted average of the difference values (not a plain average).
 </figcaption><div aria-describedby="tbl-example-evalgrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="asamatpmfg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#asamatpmfg table {
+<div id="rrmzweondi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rrmzweondi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#asamatpmfg thead, #asamatpmfg tbody, #asamatpmfg tfoot, #asamatpmfg tr, #asamatpmfg td, #asamatpmfg th {
+#rrmzweondi thead, #rrmzweondi tbody, #rrmzweondi tfoot, #rrmzweondi tr, #rrmzweondi td, #rrmzweondi th {
   border-style: none;
 }
 
-#asamatpmfg p {
+#rrmzweondi p {
   margin: 0;
   padding: 0;
 }
 
-#asamatpmfg .gt_table {
+#rrmzweondi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -128,12 +128,12 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-left-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_caption {
+#rrmzweondi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#asamatpmfg .gt_title {
+#rrmzweondi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -145,7 +145,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-bottom-width: 0;
 }
 
-#asamatpmfg .gt_subtitle {
+#rrmzweondi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -157,7 +157,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-top-width: 0;
 }
 
-#asamatpmfg .gt_heading {
+#rrmzweondi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -169,13 +169,13 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-right-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_bottom_border {
+#rrmzweondi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_col_headings {
+#rrmzweondi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -190,7 +190,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-right-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_col_heading {
+#rrmzweondi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -210,7 +210,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   overflow-x: hidden;
 }
 
-#asamatpmfg .gt_column_spanner_outer {
+#rrmzweondi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -222,15 +222,15 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   padding-right: 4px;
 }
 
-#asamatpmfg .gt_column_spanner_outer:first-child {
+#rrmzweondi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#asamatpmfg .gt_column_spanner_outer:last-child {
+#rrmzweondi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#asamatpmfg .gt_column_spanner {
+#rrmzweondi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -242,11 +242,11 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   width: 100%;
 }
 
-#asamatpmfg .gt_spanner_row {
+#rrmzweondi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#asamatpmfg .gt_group_heading {
+#rrmzweondi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -272,7 +272,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   text-align: left;
 }
 
-#asamatpmfg .gt_empty_group_heading {
+#rrmzweondi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -287,15 +287,15 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   vertical-align: middle;
 }
 
-#asamatpmfg .gt_from_md > :first-child {
+#rrmzweondi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#asamatpmfg .gt_from_md > :last-child {
+#rrmzweondi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#asamatpmfg .gt_row {
+#rrmzweondi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -314,7 +314,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   overflow-x: hidden;
 }
 
-#asamatpmfg .gt_stub {
+#rrmzweondi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -327,7 +327,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   padding-right: 5px;
 }
 
-#asamatpmfg .gt_stub_row_group {
+#rrmzweondi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -341,15 +341,15 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   vertical-align: top;
 }
 
-#asamatpmfg .gt_row_group_first td {
+#rrmzweondi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#asamatpmfg .gt_row_group_first th {
+#rrmzweondi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#asamatpmfg .gt_summary_row {
+#rrmzweondi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -359,16 +359,16 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   padding-right: 5px;
 }
 
-#asamatpmfg .gt_first_summary_row {
+#rrmzweondi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_first_summary_row.thick {
+#rrmzweondi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#asamatpmfg .gt_last_summary_row {
+#rrmzweondi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -378,7 +378,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-bottom-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_grand_summary_row {
+#rrmzweondi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -388,7 +388,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   padding-right: 5px;
 }
 
-#asamatpmfg .gt_first_grand_summary_row {
+#rrmzweondi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -398,7 +398,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-top-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_last_grand_summary_row_top {
+#rrmzweondi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -408,11 +408,11 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-bottom-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_striped {
+#rrmzweondi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#asamatpmfg .gt_table_body {
+#rrmzweondi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -421,7 +421,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-bottom-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_footnotes {
+#rrmzweondi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -435,7 +435,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-right-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_footnote {
+#rrmzweondi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -444,7 +444,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   padding-right: 5px;
 }
 
-#asamatpmfg .gt_sourcenotes {
+#rrmzweondi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -458,7 +458,7 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   border-right-color: #D3D3D3;
 }
 
-#asamatpmfg .gt_sourcenote {
+#rrmzweondi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -466,72 +466,72 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
   padding-right: 5px;
 }
 
-#asamatpmfg .gt_left {
+#rrmzweondi .gt_left {
   text-align: left;
 }
 
-#asamatpmfg .gt_center {
+#rrmzweondi .gt_center {
   text-align: center;
 }
 
-#asamatpmfg .gt_right {
+#rrmzweondi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#asamatpmfg .gt_font_normal {
+#rrmzweondi .gt_font_normal {
   font-weight: normal;
 }
 
-#asamatpmfg .gt_font_bold {
+#rrmzweondi .gt_font_bold {
   font-weight: bold;
 }
 
-#asamatpmfg .gt_font_italic {
+#rrmzweondi .gt_font_italic {
   font-style: italic;
 }
 
-#asamatpmfg .gt_super {
+#rrmzweondi .gt_super {
   font-size: 65%;
 }
 
-#asamatpmfg .gt_footnote_marks {
+#rrmzweondi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#asamatpmfg .gt_asterisk {
+#rrmzweondi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#asamatpmfg .gt_indent_1 {
+#rrmzweondi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#asamatpmfg .gt_indent_2 {
+#rrmzweondi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#asamatpmfg .gt_indent_3 {
+#rrmzweondi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#asamatpmfg .gt_indent_4 {
+#rrmzweondi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#asamatpmfg .gt_indent_5 {
+#rrmzweondi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#asamatpmfg .katex-display {
+#rrmzweondi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#asamatpmfg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rrmzweondi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -551,13 +551,13 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
     </tr>
 <tr class="gt_col_headings">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-reported">Reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-true">True</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-consensus">Consensus</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Abundance-diff">Weighted Diff</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-reported">Reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-true">True</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-consensus">Consensus</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Blade-Length-diff">Weighted Diff</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-reported">Reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-true">True</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-consensus">Consensus</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Short-Shoot-Density-diff">Weighted Diff</th>
     </tr>
 </thead>
@@ -568,37 +568,37 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="DR:-Acanthophora  Transect" class="gt_row gt_left">7</td>
 <td headers="DR:-Acanthophora  Abundance-reported" class="gt_row gt_left">4</td>
-<td headers="DR:-Acanthophora  Abundance-true" class="gt_row gt_left">4</td>
+<td headers="DR:-Acanthophora  Abundance-consensus" class="gt_row gt_left">4</td>
 <td headers="DR:-Acanthophora  Abundance-diff" class="gt_row gt_left">0</td>
 <td headers="DR:-Acanthophora  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Acanthophora  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Acanthophora  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Acanthophora  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Acanthophora  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Acanthophora  Transect" class="gt_row gt_left">8</td>
 <td headers="DR:-Acanthophora  Abundance-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Acanthophora  Abundance-true" class="gt_row gt_left">4</td>
+<td headers="DR:-Acanthophora  Abundance-consensus" class="gt_row gt_left">4</td>
 <td headers="DR:-Acanthophora  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Acanthophora  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Acanthophora  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Acanthophora  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Acanthophora  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Acanthophora  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Acanthophora  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="DR:-Acanthophora  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Acanthophora  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Acanthophora  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Acanthophora  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-1.8</td>
 <td headers="DR:-Acanthophora  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Acanthophora  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Acanthophora  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Acanthophora  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Acanthophora  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Acanthophora  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Acanthophora  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Acanthophora  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 </tr>
 <tr class="gt_group_heading_row">
@@ -607,49 +607,49 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="DR:-Chondria  Transect" class="gt_row gt_left">6</td>
 <td headers="DR:-Chondria  Abundance-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Abundance-true" class="gt_row gt_left">2</td>
+<td headers="DR:-Chondria  Abundance-consensus" class="gt_row gt_left">2</td>
 <td headers="DR:-Chondria  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Chondria  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Chondria  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Chondria  Transect" class="gt_row gt_left">7</td>
 <td headers="DR:-Chondria  Abundance-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Abundance-true" class="gt_row gt_left">3</td>
+<td headers="DR:-Chondria  Abundance-consensus" class="gt_row gt_left">3</td>
 <td headers="DR:-Chondria  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Chondria  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Chondria  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Chondria  Transect" class="gt_row gt_left">9</td>
 <td headers="DR:-Chondria  Abundance-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Abundance-true" class="gt_row gt_left">3</td>
+<td headers="DR:-Chondria  Abundance-consensus" class="gt_row gt_left">3</td>
 <td headers="DR:-Chondria  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Chondria  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Chondria  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Chondria  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Chondria  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="DR:-Chondria  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Chondria  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Chondria  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Chondria  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-1.7</td>
 <td headers="DR:-Chondria  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Chondria  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Chondria  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Chondria  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Chondria  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Chondria  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Chondria  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 </tr>
 <tr class="gt_group_heading_row">
@@ -658,25 +658,25 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="DR:-Hypnea  Transect" class="gt_row gt_left">9</td>
 <td headers="DR:-Hypnea  Abundance-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Hypnea  Abundance-true" class="gt_row gt_left">3</td>
+<td headers="DR:-Hypnea  Abundance-consensus" class="gt_row gt_left">3</td>
 <td headers="DR:-Hypnea  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Hypnea  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Hypnea  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Hypnea  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Hypnea  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Hypnea  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Hypnea  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Hypnea  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Hypnea  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Hypnea  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="DR:-Hypnea  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Hypnea  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Hypnea  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Hypnea  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-2</td>
 <td headers="DR:-Hypnea  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Hypnea  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Hypnea  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Hypnea  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Hypnea  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Hypnea  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Hypnea  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Hypnea  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 </tr>
 <tr class="gt_group_heading_row">
@@ -685,37 +685,37 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="DR:-Laurencia  Transect" class="gt_row gt_left">8</td>
 <td headers="DR:-Laurencia  Abundance-reported" class="gt_row gt_left">3</td>
-<td headers="DR:-Laurencia  Abundance-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Laurencia  Abundance-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Laurencia  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Laurencia  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Laurencia  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Laurencia  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Laurencia  Transect" class="gt_row gt_left">9</td>
 <td headers="DR:-Laurencia  Abundance-reported" class="gt_row gt_left">4</td>
-<td headers="DR:-Laurencia  Abundance-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Laurencia  Abundance-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Abundance-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Blade-Length-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Laurencia  Blade-Length-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Laurencia  Blade-Length-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Blade-Length-diff" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="DR:-Laurencia  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="DR:-Laurencia  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="DR:-Laurencia  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="DR:-Laurencia  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="DR:-Laurencia  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Laurencia  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Laurencia  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Laurencia  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">1</td>
 <td headers="DR:-Laurencia  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Laurencia  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Laurencia  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Laurencia  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Laurencia  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="DR:-Laurencia  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="DR:-Laurencia  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="DR:-Laurencia  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 </tr>
 <tr class="gt_group_heading_row">
@@ -724,61 +724,61 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="Halodule  Transect" class="gt_row gt_left">3</td>
 <td headers="Halodule  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Halodule  Abundance-true" class="gt_row gt_left">7</td>
+<td headers="Halodule  Abundance-consensus" class="gt_row gt_left">7</td>
 <td headers="Halodule  Abundance-diff" class="gt_row gt_left">-1.17</td>
 <td headers="Halodule  Blade-Length-reported" class="gt_row gt_left">20.6</td>
-<td headers="Halodule  Blade-Length-true" class="gt_row gt_left">24.6</td>
+<td headers="Halodule  Blade-Length-consensus" class="gt_row gt_left">24.6</td>
 <td headers="Halodule  Blade-Length-diff" class="gt_row gt_left">-0.88</td>
 <td headers="Halodule  Short-Shoot-Density-reported" class="gt_row gt_left">12</td>
-<td headers="Halodule  Short-Shoot-Density-true" class="gt_row gt_left">9</td>
+<td headers="Halodule  Short-Shoot-Density-consensus" class="gt_row gt_left">9</td>
 <td headers="Halodule  Short-Shoot-Density-diff" class="gt_row gt_left">23%</td>
 </tr>
 <tr>
 <td headers="Halodule  Transect" class="gt_row gt_left">7</td>
 <td headers="Halodule  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Halodule  Abundance-true" class="gt_row gt_left">6</td>
+<td headers="Halodule  Abundance-consensus" class="gt_row gt_left">6</td>
 <td headers="Halodule  Abundance-diff" class="gt_row gt_left">-0.58</td>
 <td headers="Halodule  Blade-Length-reported" class="gt_row gt_left">20.8</td>
-<td headers="Halodule  Blade-Length-true" class="gt_row gt_left">5.1</td>
+<td headers="Halodule  Blade-Length-consensus" class="gt_row gt_left">5.1</td>
 <td headers="Halodule  Blade-Length-diff" class="gt_row gt_left">1.41</td>
 <td headers="Halodule  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="Halodule  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="Halodule  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="Halodule  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="Halodule  Transect" class="gt_row gt_left">8</td>
 <td headers="Halodule  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Halodule  Abundance-true" class="gt_row gt_left">6</td>
+<td headers="Halodule  Abundance-consensus" class="gt_row gt_left">6</td>
 <td headers="Halodule  Abundance-diff" class="gt_row gt_left">-0.67</td>
 <td headers="Halodule  Blade-Length-reported" class="gt_row gt_left">15.2</td>
-<td headers="Halodule  Blade-Length-true" class="gt_row gt_left">21.3</td>
+<td headers="Halodule  Blade-Length-consensus" class="gt_row gt_left">21.3</td>
 <td headers="Halodule  Blade-Length-diff" class="gt_row gt_left">-1.08</td>
 <td headers="Halodule  Short-Shoot-Density-reported" class="gt_row gt_left">4.7</td>
-<td headers="Halodule  Short-Shoot-Density-true" class="gt_row gt_left">5.5</td>
+<td headers="Halodule  Short-Shoot-Density-consensus" class="gt_row gt_left">5.5</td>
 <td headers="Halodule  Short-Shoot-Density-diff" class="gt_row gt_left">-12%</td>
 </tr>
 <tr>
 <td headers="Halodule  Transect" class="gt_row gt_left">10</td>
 <td headers="Halodule  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Halodule  Abundance-true" class="gt_row gt_left">6</td>
+<td headers="Halodule  Abundance-consensus" class="gt_row gt_left">6</td>
 <td headers="Halodule  Abundance-diff" class="gt_row gt_left">-0.59</td>
 <td headers="Halodule  Blade-Length-reported" class="gt_row gt_left">5.6</td>
-<td headers="Halodule  Blade-Length-true" class="gt_row gt_left">1.7</td>
+<td headers="Halodule  Blade-Length-consensus" class="gt_row gt_left">1.7</td>
 <td headers="Halodule  Blade-Length-diff" class="gt_row gt_left">0.85</td>
 <td headers="Halodule  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="Halodule  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="Halodule  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="Halodule  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="Halodule  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="Halodule  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Halodule  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Halodule  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Halodule  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-1.2</td>
 <td headers="Halodule  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Halodule  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Halodule  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Halodule  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">0.4</td>
 <td headers="Halodule  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Halodule  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Halodule  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Halodule  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">7%</td>
 </tr>
 <tr class="gt_group_heading_row">
@@ -787,37 +787,37 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="Syringodium  Transect" class="gt_row gt_left">7</td>
 <td headers="Syringodium  Abundance-reported" class="gt_row gt_left">4</td>
-<td headers="Syringodium  Abundance-true" class="gt_row gt_left">5</td>
+<td headers="Syringodium  Abundance-consensus" class="gt_row gt_left">5</td>
 <td headers="Syringodium  Abundance-diff" class="gt_row gt_left">-0.58</td>
 <td headers="Syringodium  Blade-Length-reported" class="gt_row gt_left">23.8</td>
-<td headers="Syringodium  Blade-Length-true" class="gt_row gt_left">7</td>
+<td headers="Syringodium  Blade-Length-consensus" class="gt_row gt_left">7</td>
 <td headers="Syringodium  Blade-Length-diff" class="gt_row gt_left">1.09</td>
 <td headers="Syringodium  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="Syringodium  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="Syringodium  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="Syringodium  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="Syringodium  Transect" class="gt_row gt_left">9</td>
 <td headers="Syringodium  Abundance-reported" class="gt_row gt_left">3</td>
-<td headers="Syringodium  Abundance-true" class="gt_row gt_left">3</td>
+<td headers="Syringodium  Abundance-consensus" class="gt_row gt_left">3</td>
 <td headers="Syringodium  Abundance-diff" class="gt_row gt_left">0</td>
 <td headers="Syringodium  Blade-Length-reported" class="gt_row gt_left">18.4</td>
-<td headers="Syringodium  Blade-Length-true" class="gt_row gt_left">20.9</td>
+<td headers="Syringodium  Blade-Length-consensus" class="gt_row gt_left">20.9</td>
 <td headers="Syringodium  Blade-Length-diff" class="gt_row gt_left">-0.36</td>
 <td headers="Syringodium  Short-Shoot-Density-reported" class="gt_row gt_left">0.3</td>
-<td headers="Syringodium  Short-Shoot-Density-true" class="gt_row gt_left">0.7</td>
+<td headers="Syringodium  Short-Shoot-Density-consensus" class="gt_row gt_left">0.7</td>
 <td headers="Syringodium  Short-Shoot-Density-diff" class="gt_row gt_left">-53%</td>
 </tr>
 <tr>
 <td headers="Syringodium  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="Syringodium  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Syringodium  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Syringodium  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Syringodium  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-0.5</td>
 <td headers="Syringodium  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Syringodium  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Syringodium  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Syringodium  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">3.5</td>
 <td headers="Syringodium  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Syringodium  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Syringodium  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Syringodium  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-80%</td>
 </tr>
 <tr class="gt_group_heading_row">
@@ -826,73 +826,73 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <tr class="gt_row_group_first">
 <td headers="Thalassia  Transect" class="gt_row gt_left">3</td>
 <td headers="Thalassia  Abundance-reported" class="gt_row gt_left">2</td>
-<td headers="Thalassia  Abundance-true" class="gt_row gt_left">3</td>
+<td headers="Thalassia  Abundance-consensus" class="gt_row gt_left">3</td>
 <td headers="Thalassia  Abundance-diff" class="gt_row gt_left">-0.53</td>
 <td headers="Thalassia  Blade-Length-reported" class="gt_row gt_left">6.2</td>
-<td headers="Thalassia  Blade-Length-true" class="gt_row gt_left">23</td>
+<td headers="Thalassia  Blade-Length-consensus" class="gt_row gt_left">23</td>
 <td headers="Thalassia  Blade-Length-diff" class="gt_row gt_left">-1.5</td>
 <td headers="Thalassia  Short-Shoot-Density-reported" class="gt_row gt_left">0.7</td>
-<td headers="Thalassia  Short-Shoot-Density-true" class="gt_row gt_left">1</td>
+<td headers="Thalassia  Short-Shoot-Density-consensus" class="gt_row gt_left">1</td>
 <td headers="Thalassia  Short-Shoot-Density-diff" class="gt_row gt_left">-24%</td>
 </tr>
 <tr>
 <td headers="Thalassia  Transect" class="gt_row gt_left">6</td>
 <td headers="Thalassia  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Thalassia  Abundance-true" class="gt_row gt_left">5</td>
+<td headers="Thalassia  Abundance-consensus" class="gt_row gt_left">5</td>
 <td headers="Thalassia  Abundance-diff" class="gt_row gt_left">0</td>
 <td headers="Thalassia  Blade-Length-reported" class="gt_row gt_left">17.4</td>
-<td headers="Thalassia  Blade-Length-true" class="gt_row gt_left">4.9</td>
+<td headers="Thalassia  Blade-Length-consensus" class="gt_row gt_left">4.9</td>
 <td headers="Thalassia  Blade-Length-diff" class="gt_row gt_left">1.13</td>
 <td headers="Thalassia  Short-Shoot-Density-reported" class="gt_row gt_left">0</td>
-<td headers="Thalassia  Short-Shoot-Density-true" class="gt_row gt_left">0.2</td>
+<td headers="Thalassia  Short-Shoot-Density-consensus" class="gt_row gt_left">0.2</td>
 <td headers="Thalassia  Short-Shoot-Density-diff" class="gt_row gt_left">-53%</td>
 </tr>
 <tr>
 <td headers="Thalassia  Transect" class="gt_row gt_left">7</td>
 <td headers="Thalassia  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Thalassia  Abundance-true" class="gt_row gt_left">6</td>
+<td headers="Thalassia  Abundance-consensus" class="gt_row gt_left">6</td>
 <td headers="Thalassia  Abundance-diff" class="gt_row gt_left">-0.59</td>
 <td headers="Thalassia  Blade-Length-reported" class="gt_row gt_left">33.8</td>
-<td headers="Thalassia  Blade-Length-true" class="gt_row gt_left">9.1</td>
+<td headers="Thalassia  Blade-Length-consensus" class="gt_row gt_left">9.1</td>
 <td headers="Thalassia  Blade-Length-diff" class="gt_row gt_left">1.27</td>
 <td headers="Thalassia  Short-Shoot-Density-reported" class="gt_row gt_left">-</td>
-<td headers="Thalassia  Short-Shoot-Density-true" class="gt_row gt_left">-</td>
+<td headers="Thalassia  Short-Shoot-Density-consensus" class="gt_row gt_left">-</td>
 <td headers="Thalassia  Short-Shoot-Density-diff" class="gt_row gt_left">-</td>
 </tr>
 <tr>
 <td headers="Thalassia  Transect" class="gt_row gt_left">8</td>
 <td headers="Thalassia  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Thalassia  Abundance-true" class="gt_row gt_left">5</td>
+<td headers="Thalassia  Abundance-consensus" class="gt_row gt_left">5</td>
 <td headers="Thalassia  Abundance-diff" class="gt_row gt_left">0</td>
 <td headers="Thalassia  Blade-Length-reported" class="gt_row gt_left">21.8</td>
-<td headers="Thalassia  Blade-Length-true" class="gt_row gt_left">28.5</td>
+<td headers="Thalassia  Blade-Length-consensus" class="gt_row gt_left">28.5</td>
 <td headers="Thalassia  Blade-Length-diff" class="gt_row gt_left">-0.85</td>
 <td headers="Thalassia  Short-Shoot-Density-reported" class="gt_row gt_left">1.3</td>
-<td headers="Thalassia  Short-Shoot-Density-true" class="gt_row gt_left">1.9</td>
+<td headers="Thalassia  Short-Shoot-Density-consensus" class="gt_row gt_left">1.9</td>
 <td headers="Thalassia  Short-Shoot-Density-diff" class="gt_row gt_left">-26%</td>
 </tr>
 <tr>
 <td headers="Thalassia  Transect" class="gt_row gt_left">9</td>
 <td headers="Thalassia  Abundance-reported" class="gt_row gt_left">5</td>
-<td headers="Thalassia  Abundance-true" class="gt_row gt_left">6</td>
+<td headers="Thalassia  Abundance-consensus" class="gt_row gt_left">6</td>
 <td headers="Thalassia  Abundance-diff" class="gt_row gt_left">-0.58</td>
 <td headers="Thalassia  Blade-Length-reported" class="gt_row gt_left">22.6</td>
-<td headers="Thalassia  Blade-Length-true" class="gt_row gt_left">24.4</td>
+<td headers="Thalassia  Blade-Length-consensus" class="gt_row gt_left">24.4</td>
 <td headers="Thalassia  Blade-Length-diff" class="gt_row gt_left">-0.4</td>
 <td headers="Thalassia  Short-Shoot-Density-reported" class="gt_row gt_left">3.3</td>
-<td headers="Thalassia  Short-Shoot-Density-true" class="gt_row gt_left">3.3</td>
+<td headers="Thalassia  Short-Shoot-Density-consensus" class="gt_row gt_left">3.3</td>
 <td headers="Thalassia  Short-Shoot-Density-diff" class="gt_row gt_left">0%</td>
 </tr>
 <tr>
 <td headers="Thalassia  Transect" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">Average (d<sub>s</sub>)</td>
 <td headers="Thalassia  Abundance-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Thalassia  Abundance-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Thalassia  Abundance-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Thalassia  Abundance-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-0.6</td>
 <td headers="Thalassia  Blade-Length-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Thalassia  Blade-Length-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Thalassia  Blade-Length-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Thalassia  Blade-Length-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-0.6</td>
 <td headers="Thalassia  Short-Shoot-Density-reported" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
-<td headers="Thalassia  Short-Shoot-Density-true" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
+<td headers="Thalassia  Short-Shoot-Density-consensus" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-</td>
 <td headers="Thalassia  Short-Shoot-Density-diff" class="gt_row gt_left" style="background-color: #F0F0F0; font-weight: bold;">-40%</td>
 </tr>
 </tbody>
@@ -907,26 +907,26 @@ Table 1: Raw data and initial calculations for group C in 2025. Macroalgae are 
 <div class="cell">
 <div id="tbl-example-pairing" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example-pairing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia</em>, group C, 2025. The percent difference is computed separately at each transect, then discounted by that transect’s cross-group weight, before averaging.
+Table 2: Per-transect reported vs. consensus short shoot density for <em>Thalassia</em>, group C, 2025. The percent difference is computed separately at each transect, then discounted by that transect’s cross-group weight, before averaging.
 </figcaption><div aria-describedby="tbl-example-pairing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="kmiwspaaww" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#kmiwspaaww table {
+<div id="ptywadhems" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ptywadhems table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#kmiwspaaww thead, #kmiwspaaww tbody, #kmiwspaaww tfoot, #kmiwspaaww tr, #kmiwspaaww td, #kmiwspaaww th {
+#ptywadhems thead, #ptywadhems tbody, #ptywadhems tfoot, #ptywadhems tr, #ptywadhems td, #ptywadhems th {
   border-style: none;
 }
 
-#kmiwspaaww p {
+#ptywadhems p {
   margin: 0;
   padding: 0;
 }
 
-#kmiwspaaww .gt_table {
+#ptywadhems .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -952,12 +952,12 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-left-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_caption {
+#ptywadhems .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#kmiwspaaww .gt_title {
+#ptywadhems .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -969,7 +969,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-bottom-width: 0;
 }
 
-#kmiwspaaww .gt_subtitle {
+#ptywadhems .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -981,7 +981,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-top-width: 0;
 }
 
-#kmiwspaaww .gt_heading {
+#ptywadhems .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -993,13 +993,13 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-right-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_bottom_border {
+#ptywadhems .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_col_headings {
+#ptywadhems .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1014,7 +1014,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-right-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_col_heading {
+#ptywadhems .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1034,7 +1034,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   overflow-x: hidden;
 }
 
-#kmiwspaaww .gt_column_spanner_outer {
+#ptywadhems .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1046,15 +1046,15 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   padding-right: 4px;
 }
 
-#kmiwspaaww .gt_column_spanner_outer:first-child {
+#ptywadhems .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#kmiwspaaww .gt_column_spanner_outer:last-child {
+#ptywadhems .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#kmiwspaaww .gt_column_spanner {
+#ptywadhems .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -1066,11 +1066,11 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   width: 100%;
 }
 
-#kmiwspaaww .gt_spanner_row {
+#ptywadhems .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#kmiwspaaww .gt_group_heading {
+#ptywadhems .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1096,7 +1096,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   text-align: left;
 }
 
-#kmiwspaaww .gt_empty_group_heading {
+#ptywadhems .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1111,15 +1111,15 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   vertical-align: middle;
 }
 
-#kmiwspaaww .gt_from_md > :first-child {
+#ptywadhems .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#kmiwspaaww .gt_from_md > :last-child {
+#ptywadhems .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#kmiwspaaww .gt_row {
+#ptywadhems .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1138,7 +1138,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   overflow-x: hidden;
 }
 
-#kmiwspaaww .gt_stub {
+#ptywadhems .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1151,7 +1151,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   padding-right: 5px;
 }
 
-#kmiwspaaww .gt_stub_row_group {
+#ptywadhems .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1165,15 +1165,15 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   vertical-align: top;
 }
 
-#kmiwspaaww .gt_row_group_first td {
+#ptywadhems .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#kmiwspaaww .gt_row_group_first th {
+#ptywadhems .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#kmiwspaaww .gt_summary_row {
+#ptywadhems .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1183,16 +1183,16 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   padding-right: 5px;
 }
 
-#kmiwspaaww .gt_first_summary_row {
+#ptywadhems .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_first_summary_row.thick {
+#ptywadhems .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#kmiwspaaww .gt_last_summary_row {
+#ptywadhems .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1202,7 +1202,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-bottom-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_grand_summary_row {
+#ptywadhems .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1212,7 +1212,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   padding-right: 5px;
 }
 
-#kmiwspaaww .gt_first_grand_summary_row {
+#ptywadhems .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1222,7 +1222,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-top-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_last_grand_summary_row_top {
+#ptywadhems .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1232,11 +1232,11 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-bottom-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_striped {
+#ptywadhems .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#kmiwspaaww .gt_table_body {
+#ptywadhems .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1245,7 +1245,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-bottom-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_footnotes {
+#ptywadhems .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1259,7 +1259,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-right-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_footnote {
+#ptywadhems .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1268,7 +1268,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   padding-right: 5px;
 }
 
-#kmiwspaaww .gt_sourcenotes {
+#ptywadhems .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1282,7 +1282,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   border-right-color: #D3D3D3;
 }
 
-#kmiwspaaww .gt_sourcenote {
+#ptywadhems .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1290,72 +1290,72 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
   padding-right: 5px;
 }
 
-#kmiwspaaww .gt_left {
+#ptywadhems .gt_left {
   text-align: left;
 }
 
-#kmiwspaaww .gt_center {
+#ptywadhems .gt_center {
   text-align: center;
 }
 
-#kmiwspaaww .gt_right {
+#ptywadhems .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#kmiwspaaww .gt_font_normal {
+#ptywadhems .gt_font_normal {
   font-weight: normal;
 }
 
-#kmiwspaaww .gt_font_bold {
+#ptywadhems .gt_font_bold {
   font-weight: bold;
 }
 
-#kmiwspaaww .gt_font_italic {
+#ptywadhems .gt_font_italic {
   font-style: italic;
 }
 
-#kmiwspaaww .gt_super {
+#ptywadhems .gt_super {
   font-size: 65%;
 }
 
-#kmiwspaaww .gt_footnote_marks {
+#ptywadhems .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#kmiwspaaww .gt_asterisk {
+#ptywadhems .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#kmiwspaaww .gt_indent_1 {
+#ptywadhems .gt_indent_1 {
   text-indent: 5px;
 }
 
-#kmiwspaaww .gt_indent_2 {
+#ptywadhems .gt_indent_2 {
   text-indent: 10px;
 }
 
-#kmiwspaaww .gt_indent_3 {
+#ptywadhems .gt_indent_3 {
   text-indent: 15px;
 }
 
-#kmiwspaaww .gt_indent_4 {
+#ptywadhems .gt_indent_4 {
   text-indent: 20px;
 }
 
-#kmiwspaaww .gt_indent_5 {
+#ptywadhems .gt_indent_5 {
   text-indent: 25px;
 }
 
-#kmiwspaaww .katex-display {
+#ptywadhems .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#kmiwspaaww div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ptywadhems div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1363,7 +1363,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
 <thead><tr class="gt_col_headings">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Transect">Transect</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Reported">Reported</th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="True">True</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Consensus">Consensus</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="Percent-difference">Percent difference</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="cvst">Cross-group CV (σ<sub>s,t</sub>)</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="background-color: #2166AC; color: #FFFFFF; font-weight: bold;" scope="col" id="wtst">Weight (w<sub>s,t</sub>)</th>
@@ -1373,7 +1373,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
 <tr>
 <td headers="Transect" class="gt_row gt_left">3</td>
 <td headers="Reported" class="gt_row gt_left">0.7</td>
-<td headers="True" class="gt_row gt_left">1.0</td>
+<td headers="Consensus" class="gt_row gt_left">1.0</td>
 <td headers="Percent-difference" class="gt_row gt_left">-35%</td>
 <td headers="cvst" class="gt_row gt_left">0.45</td>
 <td headers="wtst" class="gt_row gt_left">0.69</td>
@@ -1382,7 +1382,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
 <tr>
 <td headers="Transect" class="gt_row gt_left">6</td>
 <td headers="Reported" class="gt_row gt_left">0.0</td>
-<td headers="True" class="gt_row gt_left">0.2</td>
+<td headers="Consensus" class="gt_row gt_left">0.2</td>
 <td headers="Percent-difference" class="gt_row gt_left">-200%</td>
 <td headers="cvst" class="gt_row gt_left">2.78</td>
 <td headers="wtst" class="gt_row gt_left">0.26</td>
@@ -1391,7 +1391,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
 <tr>
 <td headers="Transect" class="gt_row gt_left">8</td>
 <td headers="Reported" class="gt_row gt_left">1.3</td>
-<td headers="True" class="gt_row gt_left">1.9</td>
+<td headers="Consensus" class="gt_row gt_left">1.9</td>
 <td headers="Percent-difference" class="gt_row gt_left">-37%</td>
 <td headers="cvst" class="gt_row gt_left">0.43</td>
 <td headers="wtst" class="gt_row gt_left">0.70</td>
@@ -1400,7 +1400,7 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
 <tr>
 <td headers="Transect" class="gt_row gt_left">9</td>
 <td headers="Reported" class="gt_row gt_left">3.3</td>
-<td headers="True" class="gt_row gt_left">3.3</td>
+<td headers="Consensus" class="gt_row gt_left">3.3</td>
 <td headers="Percent-difference" class="gt_row gt_left">0%</td>
 <td headers="cvst" class="gt_row gt_left">0.10</td>
 <td headers="wtst" class="gt_row gt_left">0.91</td>
@@ -1424,23 +1424,23 @@ Table 2: Per-transect reported vs. true short shoot density for <em>Thalassia<
 Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lists each species’ mean absolute difference from Steps 3-7 in one comma-separated cell. The ‘Raw score’ row shows the average of those values and its conversion to a calibrated numeric score and letter grade via the score floor. |d̅s| is a percent difference (fraction) for short shoot density, a cm difference for blade length, and a category-position difference for abundance.
 </figcaption><div aria-describedby="tbl-example-scores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="wlfkwwkaoo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wlfkwwkaoo table {
+<div id="qsriqsjewq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qsriqsjewq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wlfkwwkaoo thead, #wlfkwwkaoo tbody, #wlfkwwkaoo tfoot, #wlfkwwkaoo tr, #wlfkwwkaoo td, #wlfkwwkaoo th {
+#qsriqsjewq thead, #qsriqsjewq tbody, #qsriqsjewq tfoot, #qsriqsjewq tr, #qsriqsjewq td, #qsriqsjewq th {
   border-style: none;
 }
 
-#wlfkwwkaoo p {
+#qsriqsjewq p {
   margin: 0;
   padding: 0;
 }
 
-#wlfkwwkaoo .gt_table {
+#qsriqsjewq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1466,12 +1466,12 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-left-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_caption {
+#qsriqsjewq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wlfkwwkaoo .gt_title {
+#qsriqsjewq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1483,7 +1483,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-bottom-width: 0;
 }
 
-#wlfkwwkaoo .gt_subtitle {
+#qsriqsjewq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1495,7 +1495,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-top-width: 0;
 }
 
-#wlfkwwkaoo .gt_heading {
+#qsriqsjewq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1507,13 +1507,13 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-right-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_bottom_border {
+#qsriqsjewq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_col_headings {
+#qsriqsjewq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1528,7 +1528,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-right-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_col_heading {
+#qsriqsjewq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1548,7 +1548,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   overflow-x: hidden;
 }
 
-#wlfkwwkaoo .gt_column_spanner_outer {
+#qsriqsjewq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1560,15 +1560,15 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   padding-right: 4px;
 }
 
-#wlfkwwkaoo .gt_column_spanner_outer:first-child {
+#qsriqsjewq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wlfkwwkaoo .gt_column_spanner_outer:last-child {
+#qsriqsjewq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wlfkwwkaoo .gt_column_spanner {
+#qsriqsjewq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -1580,11 +1580,11 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   width: 100%;
 }
 
-#wlfkwwkaoo .gt_spanner_row {
+#qsriqsjewq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wlfkwwkaoo .gt_group_heading {
+#qsriqsjewq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1610,7 +1610,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   text-align: left;
 }
 
-#wlfkwwkaoo .gt_empty_group_heading {
+#qsriqsjewq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1625,15 +1625,15 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   vertical-align: middle;
 }
 
-#wlfkwwkaoo .gt_from_md > :first-child {
+#qsriqsjewq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wlfkwwkaoo .gt_from_md > :last-child {
+#qsriqsjewq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wlfkwwkaoo .gt_row {
+#qsriqsjewq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1652,7 +1652,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   overflow-x: hidden;
 }
 
-#wlfkwwkaoo .gt_stub {
+#qsriqsjewq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1665,7 +1665,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   padding-right: 5px;
 }
 
-#wlfkwwkaoo .gt_stub_row_group {
+#qsriqsjewq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1679,15 +1679,15 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   vertical-align: top;
 }
 
-#wlfkwwkaoo .gt_row_group_first td {
+#qsriqsjewq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wlfkwwkaoo .gt_row_group_first th {
+#qsriqsjewq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wlfkwwkaoo .gt_summary_row {
+#qsriqsjewq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1697,16 +1697,16 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   padding-right: 5px;
 }
 
-#wlfkwwkaoo .gt_first_summary_row {
+#qsriqsjewq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_first_summary_row.thick {
+#qsriqsjewq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wlfkwwkaoo .gt_last_summary_row {
+#qsriqsjewq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1716,7 +1716,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-bottom-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_grand_summary_row {
+#qsriqsjewq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1726,7 +1726,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   padding-right: 5px;
 }
 
-#wlfkwwkaoo .gt_first_grand_summary_row {
+#qsriqsjewq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1736,7 +1736,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-top-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_last_grand_summary_row_top {
+#qsriqsjewq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1746,11 +1746,11 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-bottom-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_striped {
+#qsriqsjewq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wlfkwwkaoo .gt_table_body {
+#qsriqsjewq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1759,7 +1759,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-bottom-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_footnotes {
+#qsriqsjewq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1773,7 +1773,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-right-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_footnote {
+#qsriqsjewq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1782,7 +1782,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   padding-right: 5px;
 }
 
-#wlfkwwkaoo .gt_sourcenotes {
+#qsriqsjewq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1796,7 +1796,7 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   border-right-color: #D3D3D3;
 }
 
-#wlfkwwkaoo .gt_sourcenote {
+#qsriqsjewq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1804,72 +1804,72 @@ Table 3: Score derivation for group C in 2025. The ‘Species |d̅s|’ row lis
   padding-right: 5px;
 }
 
-#wlfkwwkaoo .gt_left {
+#qsriqsjewq .gt_left {
   text-align: left;
 }
 
-#wlfkwwkaoo .gt_center {
+#qsriqsjewq .gt_center {
   text-align: center;
 }
 
-#wlfkwwkaoo .gt_right {
+#qsriqsjewq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wlfkwwkaoo .gt_font_normal {
+#qsriqsjewq .gt_font_normal {
   font-weight: normal;
 }
 
-#wlfkwwkaoo .gt_font_bold {
+#qsriqsjewq .gt_font_bold {
   font-weight: bold;
 }
 
-#wlfkwwkaoo .gt_font_italic {
+#qsriqsjewq .gt_font_italic {
   font-style: italic;
 }
 
-#wlfkwwkaoo .gt_super {
+#qsriqsjewq .gt_super {
   font-size: 65%;
 }
 
-#wlfkwwkaoo .gt_footnote_marks {
+#qsriqsjewq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wlfkwwkaoo .gt_asterisk {
+#qsriqsjewq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wlfkwwkaoo .gt_indent_1 {
+#qsriqsjewq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wlfkwwkaoo .gt_indent_2 {
+#qsriqsjewq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wlfkwwkaoo .gt_indent_3 {
+#qsriqsjewq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wlfkwwkaoo .gt_indent_4 {
+#qsriqsjewq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wlfkwwkaoo .gt_indent_5 {
+#qsriqsjewq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wlfkwwkaoo .katex-display {
+#qsriqsjewq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wlfkwwkaoo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qsriqsjewq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1975,23 +1975,23 @@ Figure 1: Raw score to numeric score rescaling for all groups in 2025 by metric
 Table 4: Effect of calibration on scores for group C in 2025. The floor is the lowest possible score any group could receive in this year for each metric. Ratios less than one raise the floor above 50. The Average row is the mean of the two score columns across the three metrics.
 </figcaption><div aria-describedby="tbl-example-cal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ihhsnipsff" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ihhsnipsff table {
+<div id="ejvqmmvjru" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ejvqmmvjru table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ihhsnipsff thead, #ihhsnipsff tbody, #ihhsnipsff tfoot, #ihhsnipsff tr, #ihhsnipsff td, #ihhsnipsff th {
+#ejvqmmvjru thead, #ejvqmmvjru tbody, #ejvqmmvjru tfoot, #ejvqmmvjru tr, #ejvqmmvjru td, #ejvqmmvjru th {
   border-style: none;
 }
 
-#ihhsnipsff p {
+#ejvqmmvjru p {
   margin: 0;
   padding: 0;
 }
 
-#ihhsnipsff .gt_table {
+#ejvqmmvjru .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2017,12 +2017,12 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-left-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_caption {
+#ejvqmmvjru .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ihhsnipsff .gt_title {
+#ejvqmmvjru .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2034,7 +2034,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-bottom-width: 0;
 }
 
-#ihhsnipsff .gt_subtitle {
+#ejvqmmvjru .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2046,7 +2046,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-top-width: 0;
 }
 
-#ihhsnipsff .gt_heading {
+#ejvqmmvjru .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2058,13 +2058,13 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-right-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_bottom_border {
+#ejvqmmvjru .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_col_headings {
+#ejvqmmvjru .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2079,7 +2079,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-right-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_col_heading {
+#ejvqmmvjru .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2099,7 +2099,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   overflow-x: hidden;
 }
 
-#ihhsnipsff .gt_column_spanner_outer {
+#ejvqmmvjru .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2111,15 +2111,15 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   padding-right: 4px;
 }
 
-#ihhsnipsff .gt_column_spanner_outer:first-child {
+#ejvqmmvjru .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ihhsnipsff .gt_column_spanner_outer:last-child {
+#ejvqmmvjru .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ihhsnipsff .gt_column_spanner {
+#ejvqmmvjru .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #2166AC;
@@ -2131,11 +2131,11 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   width: 100%;
 }
 
-#ihhsnipsff .gt_spanner_row {
+#ejvqmmvjru .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ihhsnipsff .gt_group_heading {
+#ejvqmmvjru .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2161,7 +2161,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   text-align: left;
 }
 
-#ihhsnipsff .gt_empty_group_heading {
+#ejvqmmvjru .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2176,15 +2176,15 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   vertical-align: middle;
 }
 
-#ihhsnipsff .gt_from_md > :first-child {
+#ejvqmmvjru .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ihhsnipsff .gt_from_md > :last-child {
+#ejvqmmvjru .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ihhsnipsff .gt_row {
+#ejvqmmvjru .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2203,7 +2203,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   overflow-x: hidden;
 }
 
-#ihhsnipsff .gt_stub {
+#ejvqmmvjru .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2216,7 +2216,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   padding-right: 5px;
 }
 
-#ihhsnipsff .gt_stub_row_group {
+#ejvqmmvjru .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2230,15 +2230,15 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   vertical-align: top;
 }
 
-#ihhsnipsff .gt_row_group_first td {
+#ejvqmmvjru .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ihhsnipsff .gt_row_group_first th {
+#ejvqmmvjru .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ihhsnipsff .gt_summary_row {
+#ejvqmmvjru .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2248,16 +2248,16 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   padding-right: 5px;
 }
 
-#ihhsnipsff .gt_first_summary_row {
+#ejvqmmvjru .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_first_summary_row.thick {
+#ejvqmmvjru .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ihhsnipsff .gt_last_summary_row {
+#ejvqmmvjru .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2267,7 +2267,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-bottom-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_grand_summary_row {
+#ejvqmmvjru .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2277,7 +2277,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   padding-right: 5px;
 }
 
-#ihhsnipsff .gt_first_grand_summary_row {
+#ejvqmmvjru .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2287,7 +2287,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-top-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_last_grand_summary_row_top {
+#ejvqmmvjru .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2297,11 +2297,11 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-bottom-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_striped {
+#ejvqmmvjru .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ihhsnipsff .gt_table_body {
+#ejvqmmvjru .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2310,7 +2310,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-bottom-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_footnotes {
+#ejvqmmvjru .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2324,7 +2324,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-right-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_footnote {
+#ejvqmmvjru .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2333,7 +2333,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   padding-right: 5px;
 }
 
-#ihhsnipsff .gt_sourcenotes {
+#ejvqmmvjru .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2347,7 +2347,7 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   border-right-color: #D3D3D3;
 }
 
-#ihhsnipsff .gt_sourcenote {
+#ejvqmmvjru .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2355,72 +2355,72 @@ Table 4: Effect of calibration on scores for group C in 2025. The floor is the 
   padding-right: 5px;
 }
 
-#ihhsnipsff .gt_left {
+#ejvqmmvjru .gt_left {
   text-align: left;
 }
 
-#ihhsnipsff .gt_center {
+#ejvqmmvjru .gt_center {
   text-align: center;
 }
 
-#ihhsnipsff .gt_right {
+#ejvqmmvjru .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ihhsnipsff .gt_font_normal {
+#ejvqmmvjru .gt_font_normal {
   font-weight: normal;
 }
 
-#ihhsnipsff .gt_font_bold {
+#ejvqmmvjru .gt_font_bold {
   font-weight: bold;
 }
 
-#ihhsnipsff .gt_font_italic {
+#ejvqmmvjru .gt_font_italic {
   font-style: italic;
 }
 
-#ihhsnipsff .gt_super {
+#ejvqmmvjru .gt_super {
   font-size: 65%;
 }
 
-#ihhsnipsff .gt_footnote_marks {
+#ejvqmmvjru .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ihhsnipsff .gt_asterisk {
+#ejvqmmvjru .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ihhsnipsff .gt_indent_1 {
+#ejvqmmvjru .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ihhsnipsff .gt_indent_2 {
+#ejvqmmvjru .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ihhsnipsff .gt_indent_3 {
+#ejvqmmvjru .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ihhsnipsff .gt_indent_4 {
+#ejvqmmvjru .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ihhsnipsff .gt_indent_5 {
+#ejvqmmvjru .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ihhsnipsff .katex-display {
+#ejvqmmvjru .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ihhsnipsff div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ejvqmmvjru div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

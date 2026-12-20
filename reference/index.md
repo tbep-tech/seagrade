@@ -4,14 +4,14 @@
 
 Functions for scoring the training data, in the order they are used.
 
-- [`anlz_truespp()`](https://tbep-tech.github.io/seagrade/reference/anlz_truespp.md)
+- [`anlz_consspp()`](https://tbep-tech.github.io/seagrade/reference/anlz_consspp.md)
   : Get the consensus species list
-- [`anlz_truvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_truvar.md)
-  : Get the "true" values
+- [`anlz_consvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
+  : Get the consensus values
 - [`anlz_evalgrp()`](https://tbep-tech.github.io/seagrade/reference/anlz_evalgrp.md)
-  : Compare values from one group to the "true" values
+  : Compare values from one group to the consensus values
 - [`anlz_sppdiff()`](https://tbep-tech.github.io/seagrade/reference/anlz_sppdiff.md)
-  : Summarize differences from the "true" values by species
+  : Summarize differences from the consensus values by species
 - [`anlz_calibrate()`](https://tbep-tech.github.io/seagrade/reference/anlz_calibrate.md)
   : Get calibration values from a baseline period
 - [`anlz_allgrpscr()`](https://tbep-tech.github.io/seagrade/reference/anlz_allgrpscr.md)
@@ -27,7 +27,7 @@ the multi-year dashboard.
 - [`show_scrsum()`](https://tbep-tech.github.io/seagrade/reference/show_scrsum.md)
   : Show the overall score for a group
 - [`show_evaltrntab()`](https://tbep-tech.github.io/seagrade/reference/show_evaltrntab.md)
-  : Show a table of reported and "true" values by transect
+  : Show a table of reported and consensus values by transect
 - [`show_card()`](https://tbep-tech.github.io/seagrade/reference/show_card.md)
   : Show a summary card for one metric
 - [`show_scrimp()`](https://tbep-tech.github.io/seagrade/reference/show_scrimp.md)

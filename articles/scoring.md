@@ -46,13 +46,13 @@ line.
 The full scoring workflow, from raw field data to a final letter grade,
 is:
 
-1.  Identify the “true” (consensus) species at each transect.
-2.  Calculate the “true” value for each metric and species at each
+1.  Identify the consensus species at each transect.
+2.  Calculate the consensus value for each metric and species at each
     transect, as the cross-group average.
 3.  Calculate the cross-group variation in reported values for each
     species/transect/metric, for the transect-level weight.
-4.  Calculate each group’s difference (reported minus true) for each
-    species/transect/metric.
+4.  Calculate each group’s difference (reported minus consensus) for
+    each species/transect/metric.
 5.  Apply the transect-level weight from step 3 to each transect’s
     difference from step 4, discounting differences at transects where
     groups disagreed a lot.
@@ -119,10 +119,10 @@ by at least two groups.
 The consensus list is evaluated per transect, so a species may be on the
 list at one transect but not another.
 
-## Step 2: True Values
+## Step 2: Consensus Values
 
-For each consensus species at each transect, true values are calculated
-as the cross-group average:
+For each consensus species at each transect, consensus values are
+calculated as the cross-group average:
 
 - **Abundance**: group Braun-Blanquet values (0, 0.1, 0.5, 1, 2, 3,
   4, 5) are averaged directly across groups, then snapped to the nearest
@@ -133,7 +133,7 @@ as the cross-group average:
 
 Only consensus species enter this calculation. This prevents a
 misidentified species (recorded by only one group) from distorting the
-true values for everyone else.
+consensus values for everyone else.
 
 | Transect | Species | Abundance (0, 0.1, 0.5, 1, 2, 3, 4, 5) | Blade Length (cm) | Short Shoot Density (per m²) |
 |----|----|----|----|----|
@@ -141,38 +141,38 @@ true values for everyone else.
 | 8 | Halodule | 3 | 21.3 | 5.5 |
 | 8 | Thalassia | 2 | 28.5 | 1.9 |
 
-Table 2: Example “true” values at one transect in 2025 determined by
+Table 2: Example consensus values at one transect in 2025 determined by
 cross-group averages for consensus species.
 
 ## Steps 3-7: Group Differences and Metric Scores
 
 For each metric (abundance, blade length, short shoot density), a
-group’s reported values are compared to the true values, species by
+group’s reported values are compared to the consensus values, species by
 species and transect by transect, then rolled into a single score per
 group per metric. Species misidentifications (false positive or false
 negative) are evaluated first before rollup, since they change what
-counts as a difference from the true values.
+counts as a difference from the consensus values.
 
 ### Species Identification Penalties
 
-Comparing a group’s reported values to the true values across all
+Comparing a group’s reported values to the consensus values across all
 consensus species and transects reveals two types of species
 identification errors:
 
 **False negatives (missed species)**: a species is present but the group
 did not record it. The group’s abundance for that species is treated as
 “no cover” (BB value 0) when computing the difference. The penalty
-scales with the true abundance of the missed species, such that missing
-a rare species is a small error, while missing a dominant one is a large
-error.
+scales with the consensus abundance of the missed species, such that
+missing a rare species is a small error, while missing a dominant one is
+a large error.
 
 **False positives**: the group recorded a species that is not on the
-consensus list (i.e., no other group confirmed it). The true abundance
-is treated as “no cover” (BB value 0), but unlike a missed species, the
-penalty is a fixed one category difference from zero. What category a
-group happens to report for a species nobody else saw is not evidence
-about whether the species was really there, so the penalty does not
-scale with the reported abundance.
+consensus list (i.e., no other group confirmed it). The consensus
+abundance is treated as “no cover” (BB value 0), but unlike a missed
+species, the penalty is a fixed one category difference from zero. What
+category a group happens to report for a species nobody else saw is not
+evidence about whether the species was really there, so the penalty does
+not scale with the reported abundance.
 
 These penalties only affect the abundance score. Blade length and short
 shoot density cannot be meaningfully penalized for species that were not
@@ -182,25 +182,25 @@ For abundance, the difference is computed as a gap in ordinal category
 positions rather than in raw Braun-Blanquet numeric values. The eight BB
 categories are treated as equally spaced steps (1 = no cover through 8 =
 76-100%), so a difference of 1 means the group was one category apart
-from the true value, regardless of the numeric gap between those
+from the consensus value, regardless of the numeric gap between those
 categories on the BB scale. This implicitly assumes that there is
 similar difficulty in distinguishing between lower abundances (e.g.,
 solitary vs few shoots) and higher abundances (e.g., 51-75% vs 76-100%).
 
-| Transect | Species | Abundance reported | Abundance true | Blade Length reported | Blade Length true | Short Shoot Density reported | Short Shoot Density true |
+| Transect | Species | Abundance reported | Abundance consensus | Blade Length reported | Blade Length consensus | Short Shoot Density reported | Short Shoot Density consensus |
 |----|----|----|----|----|----|----|----|
 | 8 | DR: Acanthophora | \- | 1-5% | NA | NA | NA | NA |
 | 8 | DR: Laurencia | few shoots | \- | NA | NA | NA | NA |
 | 8 | Halodule | 6-25% | 26-50% | 15.2 | 21.3 | 4.7 | 5.5 |
 | 8 | Thalassia | 6-25% | 6-25% | 21.8 | 28.5 | 1.3 | 1.9 |
 
-Table 3: Reported vs. true values for group “C” at one transect in 2025.
-Note the missed species in row 1 and the false positive in row 2.
+Table 3: Reported vs. consensus values for group “C” at one transect in
+2025. Note the missed species in row 1 and the false positive in row 2.
 
 ### Per-transect difference and weight
 
 Group scores are based entirely on how similar their estimates compare
-to the across-group average (the “true” estimate). The within group
+to the across-group average (the consensus estimate). The within group
 difference is also weighted based on how variable the estimates were
 between groups. At each transect, a difference is discounted when the
 different groups had highly variable estimates. That disagreement
@@ -209,14 +209,14 @@ site.
 
 At transect \\t\\, the difference for species \\s\\ is
 
-\\ d\_{s,t} = \text{reported} - \text{true} \\
+\\ d\_{s,t} = \text{reported} - \text{consensus} \\
 
 for abundance (an ordinal category-position difference, see *Species
 Identification Penalties* above) and blade length (a raw difference in
 cm), or the symmetric percent difference
 
 \\ d\_{s,t} = \frac{\text{reported} -
-\text{true}}{(\text{reported}+\text{true})/2} \\
+\text{consensus}}{(\text{reported}+\text{consensus})/2} \\
 
 for short shoot density (see *Absolute vs. percent difference* below).
 The one exception is a false positive transect for abundance (see
@@ -240,7 +240,7 @@ all reporting groups, not just the group being scored. It measures how
 much trouble groups had agreeing with each other right there. A transect
 where fewer than two groups reported a value has an undefined
 \\\sigma\_{s,t}\\ and gets full weight (\\w\_{s,t}=1\\). This is
-independent of how much the true value itself might vary from one
+independent of how much the consensus value itself might vary from one
 transect to another. That spatial variability plays no role anywhere in
 scoring.
 
@@ -272,7 +272,7 @@ illustrate both cases.
 **Scenario 1: a large difference on a hard transect is discounted,
 lowering the score**
 
-A group is close to the true value at an easy transect (all groups
+A group is close to the consensus value at an easy transect (all groups
 agreed closely there, \\\sigma\_{s,t}=0\\) but far off at a hard
 transect (groups disagreed a lot, \\\sigma\_{s,t}=3\\).
 
@@ -381,8 +381,8 @@ each metric:
 - **Abundance** and **Blade Length** use \\\sigma\_{s,t}\\ directly, in
   raw units (category positions, cm).
 - **Short Shoot Density** instead uses \\\sigma\_{s,t}\\’s **coefficient
-  of variation**, dividing it by the true value at that transect, for
-  the same reason \\d\_{s,t}\\ does.
+  of variation**, dividing it by the consensus value at that transect,
+  for the same reason \\d\_{s,t}\\ does.
 
 When \\\sigma\_{s,t}\\ cannot be computed (fewer than two groups
 reporting at that transect), the weight defaults to its neutral value,
@@ -390,20 +390,20 @@ full weight (\\w\_{s,t}=1\\), for every metric.
 
 For short shoot density, percent normalization is appropriate when the
 typical size of a measurement disagreement itself scales with the
-magnitude of the true value. If disagreement is instead roughly constant
-regardless of magnitude, dividing by the true value doesn’t remove a
-scale effect, it creates one. This is why abundance and blade length
-scores are based on absolute differences.
+magnitude of the consensus value. If disagreement is instead roughly
+constant regardless of magnitude, dividing by the consensus value
+doesn’t remove a scale effect, it creates one. This is why abundance and
+blade length scores are based on absolute differences.
 
 The figure below demonstrates these differences by showing every
 species/year combination across the full training record for abundance
 (left), blade length (middle), and short shoot density (right). The
-x-axis shows the “true” values for the year/species combination and the
-y-axis shows the mean absolute disagreement between groups.
+x-axis shows the consensus values for the year/species combination and
+the y-axis shows the mean absolute disagreement between groups.
 
 ![](scoring_files/figure-html/fig-magnitude-error-1.png)
 
-Figure 2: Mean absolute disagreement between groups vs. true value
+Figure 2: Mean absolute disagreement between groups vs. consensus value
 magnitude, one point per species/year, across the full training record.
 Short shoot density shows a strong positive relationship where
 disagreement grows with density. Abundance and blade length show no
@@ -419,11 +419,12 @@ used for scoring, instead of the raw shoots/m² difference shown above.
 
 ![](scoring_files/figure-html/fig-magnitude-error-cv-1.png)
 
-Figure 3: Mean absolute percent (CV) difference between groups vs. true
-value magnitude for short shoot density, one point per species/year,
-across the full training record. Unlike the raw shoots/m² difference in
-the previous figure, this shows only a weak relationship with density,
-confirming the percent basis removes most of the scale effect.
+Figure 3: Mean absolute percent (CV) difference between groups
+vs. consensus value magnitude for short shoot density, one point per
+species/year, across the full training record. Unlike the raw shoots/m²
+difference in the previous figure, this shows only a weak relationship
+with density, confirming the percent basis removes most of the scale
+effect.
 
 ## Steps 8-9: Score Calibration
 

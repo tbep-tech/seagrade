@@ -16,8 +16,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Grade Seagrass Transect Training for Tampa Bay">
-<meta name="description" content="Functions to score and report results from the annual seagrass transect training coordinated by the Tampa Bay Estuary Program. Field crews independently assess species abundance, blade length, and short shoot density at the same locations. Each group is graded on how closely its values match the average across all groups. Report cards are created for each group to show areas of good performance and areas for improvement.">
-<meta property="og:description" content="Functions to score and report results from the annual seagrass transect training coordinated by the Tampa Bay Estuary Program. Field crews independently assess species abundance, blade length, and short shoot density at the same locations. Each group is graded on how closely its values match the average across all groups. Report cards are created for each group to show areas of good performance and areas for improvement.">
+<meta name="description" content="Functions to score and report results from the annual seagrass transect training coordinated by the Tampa Bay Estuary Program. Field crews independently assess species abundance, blade length, and short shoot density at the same locations. Each group is graded on how closely its values match the average (consensus) across all groups. Report cards are created for each group to show areas of good performance and areas for improvement.">
+<meta property="og:description" content="Functions to score and report results from the annual seagrass transect training coordinated by the Tampa Bay Estuary Program. Field crews independently assess species abundance, blade length, and short shoot density at the same locations. Each group is graded on how closely its values match the average (consensus) across all groups. Report cards are created for each group to show areas of good performance and areas for improvement.">
 <meta property="og:image" content="https://tbep-tech.github.io/seagrade/logo.png">
 </head>
 <body>
@@ -93,12 +93,12 @@
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tbep-tech/seagrade" class="external-link">seagrade</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># "true" values for the year and calibration values from the baseline period</span></span>
-<span><span class="va">truvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/anlz_truvar.html">anlz_truvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="co"># consensus values for the year and calibration values from the baseline period</span></span>
+<span><span class="va">consvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/anlz_consvar.html">anlz_consvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span>
 <span><span class="va">cal</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/anlz_calibrate.html">anlz_calibrate</a></span><span class="op">(</span><span class="va">trndat</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># grades for all groups</span></span>
-<span><span class="fu"><a href="reference/anlz_allgrpscr.html">anlz_allgrpscr</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">truvar</span>, cal <span class="op">=</span> <span class="va">cal</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/anlz_allgrpscr.html">anlz_allgrpscr</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">consvar</span>, cal <span class="op">=</span> <span class="va">cal</span><span class="op">)</span></span></code></pre></div>
 <p>Create the report cards and a web page with links to each:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/render_report.html">render_report</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, outdir <span class="op">=</span> <span class="st">'docs'</span><span class="op">)</span></span>

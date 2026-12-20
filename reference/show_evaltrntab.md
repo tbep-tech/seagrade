@@ -1,7 +1,7 @@
-# Show a table of reported and "true" values by transect
+# Show a table of reported and consensus values by transect
 
 Create a table that compares the values reported by one group to the
-"true" values for each species and transect.
+consensus values for each species and transect.
 
 ## Usage
 
@@ -25,12 +25,12 @@ A [`gt`](https://gt.rstudio.com/reference/gt.html) table
 This creates the "Transect summary" tab on the Scores page of the report
 card.
 
-Reported values are in blue and "true" values are in gray parentheses.
-The bullet graphs show the same comparison, where the bar is the "true"
-value and the vertical line is the reported value. A single dash is
-shown for a species that was not reported by the group. A double dash is
-shown if there is no "true" value because no other group reported the
-species.
+Reported values are in blue and consensus values are in gray
+parentheses. The bullet graphs show the same comparison, where the bar
+is the consensus value and the vertical line is the reported value. A
+single dash is shown for a species that was not reported by the group. A
+double dash is shown if there is no consensus value because no other
+group reported the species.
 
 Rows are grouped by species because scores are based on the average
 across transects for each species. Seagrasses are listed first, followed
@@ -45,9 +45,9 @@ abundance.
 ## Examples
 
 ``` r
-truvar <- anlz_truvar(trndat, 2025)
+consvar <- anlz_consvar(trndat, 2025)
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 show_evaltrntab(evalgrp)
 

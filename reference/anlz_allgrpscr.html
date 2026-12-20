@@ -57,7 +57,7 @@ year.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span></span>
 <span>  <span class="va">trndat</span>,</span>
 <span>  <span class="va">yr</span>,</span>
-<span>  <span class="va">truvar</span>,</span>
+<span>  <span class="va">consvar</span>,</span>
 <span>  raw <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  raw_diff <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  spp_diff <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -79,9 +79,9 @@ year.</p>
 <dd><p>integer, training year</p></dd>
 
 
-<dt id="arg-truvar">truvar<a class="anchor" aria-label="anchor" href="#arg-truvar"></a></dt>
-<dd><p>data frame of "true" values from <code><a href="anlz_truvar.html">anlz_truvar</a></code> for
-the same year</p></dd>
+<dt id="arg-consvar">consvar<a class="anchor" aria-label="anchor" href="#arg-consvar"></a></dt>
+<dd><p>data frame of consensus values from <code><a href="anlz_consvar.html">anlz_consvar</a></code>
+for the same year</p></dd>
 
 
 <dt id="arg-raw">raw<a class="anchor" aria-label="anchor" href="#arg-raw"></a></dt>
@@ -125,7 +125,7 @@ value used for <code>cal</code>.</p></dd>
 <code>TRUE</code>. The <code>Total</code> column is not included if <code>raw_diff</code> is
 <code>TRUE</code>.</p>
 <p>If <code>spp_diff</code> is <code>TRUE</code>, a data frame with one row for each group,
-metric (<code>var</code>), and <code>Species</code>. The <code>aveval</code>, <code>truval</code>,
+metric (<code>var</code>), and <code>Species</code>. The <code>aveval</code>, <code>consval</code>,
 <code>avediff</code>, and <code>aveperc</code> columns are from
 <code><a href="anlz_sppdiff.html">anlz_sppdiff</a></code>. The <code>devval</code> column is the difference used
 for scoring, based on <code>metric</code>.</p>
@@ -158,11 +158,11 @@ between groups for the year and <code>mean_sd</code> is the average from
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">truvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_truvar.html">anlz_truvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">consvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_consvar.html">anlz_consvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cal</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_calibrate.html">anlz_calibrate</a></span><span class="op">(</span><span class="va">trndat</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># letter grades</span></span></span>
-<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">truvar</span>, cal <span class="op">=</span> <span class="va">cal</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">consvar</span>, cal <span class="op">=</span> <span class="va">cal</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
@@ -177,7 +177,7 @@ between groups for the year and <code>mean_sd</code> is the average from
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">9</span> 2025: TBW (RR, SB, BW, L… C+        B+             B                     B    </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># numeric scores</span></span></span>
-<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">truvar</span>, cal <span class="op">=</span> <span class="va">cal</span>, raw <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">consvar</span>, cal <span class="op">=</span> <span class="va">cal</span>, raw <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
@@ -192,7 +192,7 @@ between groups for the year and <code>mean_sd</code> is the average from
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">9</span> 2025: TBW (RR, SB, BW, L…      72.3           87.5                  81.0  80.3</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># raw metric scores</span></span></span>
-<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">truvar</span>, raw_diff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">consvar</span>, raw_diff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   grpact                          Abundance `Blade Length` `Short Shoot Density`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
@@ -207,20 +207,20 @@ between groups for the year and <code>mean_sd</code> is the average from
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">9</span> 2025: TBW (RR, SB, BW, LD, MS,…     1.15           2.97                 0.371 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># differences by species</span></span></span>
-<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">truvar</span>, spp_diff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">anlz_allgrpscr</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">consvar</span>, spp_diff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 113 × 8</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    grpact                     var   Species aveval truval avediff aveperc devval</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 2025: EPCHC (Kevin Campbe… Abun… DR: Ac…    3      2       0.6   0.544    0.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 2025: EPCHC (Kevin Campbe… Abun… DR: Ch…    1      3      -<span style="color: #BB0000;">1.7</span>  -<span style="color: #BB0000;">0.903</span>   -<span style="color: #BB0000;">1.7</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 2025: EPCHC (Kevin Campbe… Abun… DR: Gr…    4      1       1     1.13     1  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 2025: EPCHC (Kevin Campbe… Abun… DR: Hy…    1      3      -<span style="color: #BB0000;">2</span>    -<span style="color: #BB0000;">1</span>       -<span style="color: #BB0000;">2</span>  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 2025: EPCHC (Kevin Campbe… Abun… Halodu…    6      6       0.2   0.038    0.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 2025: EPCHC (Kevin Campbe… Abun… Syring…    4      4       0.5   0.141    0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 2025: EPCHC (Kevin Campbe… Abun… Thalas…    5      5       0    -<span style="color: #BB0000;">0.033</span>    0  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 2025: EPCHC (Kevin Campbe… Blad… Halodu…   12.4   13.2    -<span style="color: #BB0000;">0.3</span>  -<span style="color: #BB0000;">0.504</span>   -<span style="color: #BB0000;">0.3</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 2025: EPCHC (Kevin Campbe… Blad… Syring…   10.2   13.9    -<span style="color: #BB0000;">2.5</span>  -<span style="color: #BB0000;">0.608</span>   -<span style="color: #BB0000;">2.5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 2025: EPCHC (Kevin Campbe… Blad… Thalas…   17.2   18       0.9  -<span style="color: #BB0000;">0.335</span>    0.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    grpact                    var   Species aveval consval avediff aveperc devval</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 2025: EPCHC (Kevin Campb… Abun… DR: Ac…    3       2       0.6   0.544    0.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 2025: EPCHC (Kevin Campb… Abun… DR: Ch…    1       3      -<span style="color: #BB0000;">1.7</span>  -<span style="color: #BB0000;">0.903</span>   -<span style="color: #BB0000;">1.7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 2025: EPCHC (Kevin Campb… Abun… DR: Gr…    4       1       1     1.13     1  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 2025: EPCHC (Kevin Campb… Abun… DR: Hy…    1       3      -<span style="color: #BB0000;">2</span>    -<span style="color: #BB0000;">1</span>       -<span style="color: #BB0000;">2</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 2025: EPCHC (Kevin Campb… Abun… Halodu…    6       6       0.2   0.038    0.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 2025: EPCHC (Kevin Campb… Abun… Syring…    4       4       0.5   0.141    0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 2025: EPCHC (Kevin Campb… Abun… Thalas…    5       5       0    -<span style="color: #BB0000;">0.033</span>    0  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 2025: EPCHC (Kevin Campb… Blad… Halodu…   12.4    13.2    -<span style="color: #BB0000;">0.3</span>  -<span style="color: #BB0000;">0.504</span>   -<span style="color: #BB0000;">0.3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 2025: EPCHC (Kevin Campb… Blad… Syring…   10.2    13.9    -<span style="color: #BB0000;">2.5</span>  -<span style="color: #BB0000;">0.608</span>   -<span style="color: #BB0000;">2.5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 2025: EPCHC (Kevin Campb… Blad… Thalas…   17.2    18       0.9  -<span style="color: #BB0000;">0.335</span>    0.9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 103 more rows</span></span>
 </code></pre></div>
     </div>

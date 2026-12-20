@@ -11,6 +11,15 @@
   [`anlz_allyrscr()`](https://tbep-tech.github.io/seagrade/reference/anlz_allyrscr.md)
   now include the TBW and SWK agencies by default.
 - Report cards no longer describe the direction as varying by species
-  only because a species matched the “true” value or had no measurements
-  for blade length or short shoot density. Missed species for abundance
-  now count as lower so that the text agrees with the plot.
+  only because a species matched the consensus value or had no
+  measurements for blade length or short shoot density. Missed species
+  for abundance now count as lower so that the text agrees with the
+  plot.
+- `anlz_truvar()` and `anlz_truespp()` are now
+  [`anlz_consvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
+  and
+  [`anlz_consspp()`](https://tbep-tech.github.io/seagrade/reference/anlz_consspp.md),
+  the `truvar` argument and `truval` column are now `consvar`/`consval`,
+  and related internal names (`sdtruv`/`cvtruv`, `trucol`, etc.) follow
+  the same “cons” convention, to avoid implying the cross-group average
+  is an absolute ground truth.

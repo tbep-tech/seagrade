@@ -94,26 +94,26 @@ unique(trndat[trndat$yr == 2025, c('grp', 'grpact')])
 
 ## Grades for one year
 
-Scores are calculated in three steps. First, get the “true” values for
-the year as the average across groups.
+Scores are calculated in three steps. First, get the consensus values
+for the year as the average across groups.
 
 ``` r
 
-truvar <- anlz_truvar(trndat, 2025)
-truvar
+consvar <- anlz_consvar(trndat, 2025)
+consvar
 #> # A tibble: 51 × 4
-#>    Site  Species   var                 truval
-#>    <chr> <chr>     <chr>                <dbl>
-#>  1 10    Halodule  Abundance             3   
-#>  2 10    Halodule  Blade Length          1.73
-#>  3 10    Halodule  Short Shoot Density   0   
-#>  4 3     Halodule  Abundance             4   
-#>  5 3     Halodule  Blade Length         24.6 
-#>  6 3     Halodule  Short Shoot Density   9   
-#>  7 3     Thalassia Abundance             0.5 
-#>  8 3     Thalassia Blade Length         23.0 
-#>  9 3     Thalassia Short Shoot Density   1.04
-#> 10 6     Thalassia Abundance             2   
+#>    Site  Species   var                 consval
+#>    <chr> <chr>     <chr>                 <dbl>
+#>  1 10    Halodule  Abundance              3   
+#>  2 10    Halodule  Blade Length           1.73
+#>  3 10    Halodule  Short Shoot Density    0   
+#>  4 3     Halodule  Abundance              4   
+#>  5 3     Halodule  Blade Length          24.6 
+#>  6 3     Halodule  Short Shoot Density    9   
+#>  7 3     Thalassia Abundance              0.5 
+#>  8 3     Thalassia Blade Length          23.0 
+#>  9 3     Thalassia Short Shoot Density    1.04
+#> 10 6     Thalassia Abundance              2   
 #> # ℹ 41 more rows
 ```
 
@@ -131,7 +131,7 @@ Third, get the grades for all groups.
 
 ``` r
 
-allgrpscr <- anlz_allgrpscr(trndat, 2025, truvar, cal = cal)
+allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
 allgrpscr
 #> # A tibble: 9 × 5
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
@@ -151,7 +151,7 @@ Use `raw = TRUE` to get numeric scores from 0 to 100.
 
 ``` r
 
-anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
+anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 #> # A tibble: 9 × 5
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
 #>   <chr>                         <dbl>          <dbl>                 <dbl> <dbl>
@@ -170,12 +170,12 @@ anlz_allgrpscr(trndat, 2025, truvar, cal = cal, raw = TRUE)
 
 Use
 [`anlz_evalgrp()`](https://tbep-tech.github.io/seagrade/reference/anlz_evalgrp.md)
-to compare values from one group to the “true” values.
+to compare values from one group to the consensus values.
 
 ``` r
 
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
-evalgrp <- anlz_evalgrp(trndat, 2025, grp, truvar)
+evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 ```
 
 Then use
