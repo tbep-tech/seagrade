@@ -25,4 +25,14 @@ trndat <- trndat |>
     )
   )
 
+# build/extend grpkey (the real-identity lookup, see data-raw/grpkey.R) from
+# this version of trndat, which still has the raw per-year letter grp code,
+# then overwrite grp with the stable anonymized code from the key
+source('data-raw/grpkey.R')
+
+trndat <- trndat |>
+  dplyr::select(-grp) |>
+  dplyr::left_join(dplyr::select(grpkey, yr, grpact, grp), by = c('yr', 'grpact')) |>
+  dplyr::relocate(grp, .after = yr)
+
 usethis::use_data(trndat, overwrite = TRUE, compress = 'xz')

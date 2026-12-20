@@ -41,7 +41,7 @@ All of the `show` functions for the report card use results from the `anlz` func
 library(seagrade)
 
 yr <- 2025
-grp <- unique(trndat$grpact[trndat$yr == yr & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == yr & trndat$grp == '8'])
 grp
 ```
 
@@ -142,7 +142,7 @@ show_sppimp(evalgrp, 'non-sav')
 ```{r}
 #| eval: false
 # one group, creates docs/C_2025.html
-render_report(trndat, 2025, outdir = 'docs', grp = 'C')
+render_report(trndat, 2025, outdir = 'docs', grp = '8')
 
 # all groups in one year
 render_report(trndat, 2025, outdir = 'docs')
@@ -172,5 +172,5 @@ file.edit(system.file('report/template.qmd', package = 'seagrade'))
 
 ```{r}
 #| fig-height: 9
-show_allyrscr(allyrscrs, 'TBEP')
+show_allyrscr(allyrscrs, '4')
 ```

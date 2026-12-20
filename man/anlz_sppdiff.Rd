@@ -77,7 +77,7 @@ is too few for a reliable estimate.
 }
 \examples{
 consvar <- anlz_consvar(trndat, 2025)
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 anlz_sppdiff(evalgrp, 'Abundance')

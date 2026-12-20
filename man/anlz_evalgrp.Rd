@@ -60,7 +60,7 @@ used for step 4.
 consvar <- anlz_consvar(trndat, 2025)
 
 # full name for group C
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 
 anlz_evalgrp(trndat, 2025, grp, consvar)
 }

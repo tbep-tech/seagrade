@@ -29,8 +29,9 @@ each metric, see \code{\link{anlz_calibrate}}}
 }
 \value{
 A data frame with one row for each year (\code{yr}), agency
-(\code{grp}), and metric (\code{var}). Columns for \code{scr} and \code{grd}
-show the numeric score from 0 to 100 and the letter grade.
+(\code{grp}, the anonymized base code), and metric (\code{var}). Columns
+for \code{scr} and \code{grd} show the numeric score from 0 to 100 and the
+letter grade.
 }
 \description{
 Get the score and letter grade for each metric and the total score for all
@@ -38,7 +39,10 @@ agencies and training years.
 }
 \details{
 Some agencies had more than one group in a year. Numeric scores are
-averaged in these cases, then converted to a letter grade.
+averaged in these cases, then converted to a letter grade. The agency for
+each group is identified with \code{\link{grpkey}}, and \code{grp} in the
+output is the agency's anonymized base code (\code{grpbase} in
+\code{\link{grpkey}}), not the per-year letter code in \code{trndat}.
 }
 \examples{
 \donttest{

@@ -8,7 +8,8 @@
 A data frame with one row for each year, agency, and metric:
 \describe{
 \item{yr}{integer, training year}
-\item{grp}{character, agency}
+\item{grp}{character, agency, as its anonymized base code, see
+\code{\link{grpkey}}}
 \item{var}{character, metric as Abundance, Blade Length, Short Shoot
 Density, or Total}
 \item{scr}{numeric, score from 0 to 100}
@@ -31,6 +32,7 @@ head(allyrscrs)
 }
 \seealso{
 Other datasets: 
+\code{\link{grpkey}},
 \code{\link{trnagency}},
 \code{\link{trndat}}
 }

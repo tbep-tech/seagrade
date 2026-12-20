@@ -8,20 +8,27 @@ test_that("columns and grades are correct", {
 })
 
 test_that("agencies with more than one group are averaged", {
+  pcdem <- unique(grpkey$grpbase[grpkey$MonitoringAgency %in% 'PCDEM'])
   scr <- anlz_allgrpscr(trndat, 2024, anlz_consvar(trndat, 2024), cal = excal, raw = TRUE)
   scr <- mean(scr$Total[grepl('PCDEM', scr$grpact)])
-  expect_equal(result$scr[result$yr == 2024 & result$grp == 'PCDEM' & result$var == 'Total'], scr)
+  expect_equal(result$scr[result$yr == 2024 & result$grp == pcdem & result$var == 'Total'], scr)
 })
 
 test_that("agencies are filtered", {
-  expect_true(all(c('NA', 'USF') %in% result$grp))
+  # USF (not a monitoring agency) and unidentified (NA agency) groups are
+  # present only when nothing is filtered
+  usf <- unique(grpkey$grpbase[grpkey$MonitoringAgency %in% 'USF'])
+  nacodes <- unique(grpkey$grp[is.na(grpkey$MonitoringAgency)])
+  expect_true(usf %in% result$grp)
+  expect_true(any(nacodes %in% result$grp))
 
   dat <- trndat[trndat$yr %in% 2020:2021, ]
   mon <- anlz_allyrscr(dat)
   expect_true(all(mon$grp %in% trnagency))
-  expect_true('TBW' %in% mon$grp)
+  tbw <- unique(grpkey$grpbase[grpkey$MonitoringAgency %in% 'TBW'])
+  expect_true(tbw %in% mon$grp)
 
   nona <- anlz_allyrscr(dat, usemon = FALSE)
-  expect_false('NA' %in% nona$grp)
-  expect_true('USF' %in% nona$grp)
+  expect_false(any(nacodes %in% nona$grp))
+  expect_true(usf %in% nona$grp)
 })

@@ -15,8 +15,9 @@ render_report(trndat, yr, outdir, grp = NULL, quiet = FALSE)
 \item{outdir}{character, path to an existing folder where the report cards are
 saved}
 
-\item{grp}{character, letters for the groups to create from the \code{grp}
-column of \code{trndat}. All groups are created if \code{NULL}.}
+\item{grp}{character, anonymized codes for the groups to create from the
+\code{grp} column of \code{trndat}, see \code{\link{grpkey}}. All groups
+are created if \code{NULL}.}
 
 \item{quiet}{logical, suppress messages}
 }
@@ -28,8 +29,10 @@ Create an html report card for each group in a training year.
 }
 \details{
 Each report card is one html file with no other dependencies. Files are
-named with the letter for the group and the year, e.g., \code{C_2025.html}. An
-existing file with the same name is replaced.
+named with the anonymized code for the group and the year, e.g.,
+\code{8_2025.html}. An existing file with the same name is replaced. The
+report title shows the anonymized code as "Group N" -- the real agency
+and crew are not shown, see \code{\link{grpkey}} to look them up.
 
 The report cards are created from a Quarto template in the package. The pages
 are assembled from these functions:
@@ -54,7 +57,7 @@ The Quarto command line tool is required and can be installed from
 \examples{
 \dontrun{
 # one group
-render_report(trndat, 2025, outdir = tempdir(), grp = 'C')
+render_report(trndat, 2025, outdir = tempdir(), grp = '8')
 
 # all groups
 render_report(trndat, 2025, outdir = tempdir())

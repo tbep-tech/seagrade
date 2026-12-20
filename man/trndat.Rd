@@ -9,7 +9,8 @@ A data frame with one row for each year, group, transect, species, and
 metric:
 \describe{
 \item{yr}{integer, training year}
-\item{grp}{character, letter for the group, assigned separately each year}
+\item{grp}{character, anonymized code for the group, stable for the same
+agency across years, see \code{\link{grpkey}}}
 \item{grpact}{character, full group name as the year, agency, and crew}
 \item{Crew}{character, names or initials of the crew members}
 \item{MonitoringAgency}{character, agency of the group}
@@ -40,6 +41,11 @@ tbeptools package. Entries with no cover or with missing values are removed.
 Blade length and short shoot density for the MCNRD group in 2026 are set to
 zero at all transects except 2, 7, and 8. The script used to create this
 dataset is in \code{data-raw/trndat.R}.
+
+\code{grpact}, \code{Crew}, and \code{MonitoringAgency} keep the real
+agency and crew identity and are not anonymized. Only \code{grp} is
+replaced with the anonymized code from \code{\link{grpkey}}, which is what
+report cards, the report card index, and the multi-year dashboard display.
 }
 \examples{
 head(trndat)
@@ -47,6 +53,7 @@ head(trndat)
 \seealso{
 Other datasets: 
 \code{\link{allyrscrs}},
+\code{\link{grpkey}},
 \code{\link{trnagency}}
 }
 \concept{data}

@@ -5,7 +5,8 @@
 #' @param allyrscrs data frame of scores for all years from
 #'   \code{\link{anlz_allyrscr}}, see \code{\link{allyrscrs}}
 #' @param grpsel character, agency to plot from the \code{grp} column of
-#'   \code{allyrscrs}
+#'   \code{allyrscrs}, the agency's anonymized base code from
+#'   \code{\link{grpkey}}
 #'
 #' @details This plot is used in the multi-year dashboard. It is not part of the
 #'   report card.
@@ -23,7 +24,7 @@
 #' @seealso \code{\link{anlz_allyrscr}}
 #'
 #' @examples
-#' show_allyrscr(allyrscrs, 'TBEP')
+#' show_allyrscr(allyrscrs, '4')
 show_allyrscr <- function(allyrscrs, grpsel){
 
   toplo <- allyrscrs |>

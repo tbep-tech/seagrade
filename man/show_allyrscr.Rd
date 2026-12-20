@@ -11,7 +11,8 @@ show_allyrscr(allyrscrs, grpsel)
 \code{\link{anlz_allyrscr}}, see \code{\link{allyrscrs}}}
 
 \item{grpsel}{character, agency to plot from the \code{grp} column of
-\code{allyrscrs}}
+\code{allyrscrs}, the agency's anonymized base code from
+\code{\link{grpkey}}}
 }
 \value{
 A plotly graph
@@ -28,7 +29,7 @@ background colors show the range of scores for each letter grade and the line
 shows the linear trend.
 }
 \examples{
-show_allyrscr(allyrscrs, 'TBEP')
+show_allyrscr(allyrscrs, '4')
 }
 \seealso{
 \code{\link{anlz_allyrscr}}

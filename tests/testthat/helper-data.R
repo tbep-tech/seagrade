@@ -27,8 +27,8 @@ toyevl <- anlz_evalgrp(toydat, 2020, '2020: CCC (z)', toycons)
 # grades for text, CCC is the lowest and BBB is the highest
 toyscr <- anlz_allgrpscr(toydat, 2020, toycons)
 
-# package data, group C in 2025 is the example used in the vignettes
-exgrp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+# package data, group 8 in 2025 is the example used in the vignettes
+exgrp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 excons <- anlz_consvar(trndat, 2025)
 excal <- anlz_calibrate(trndat)
 exscr <- anlz_allgrpscr(trndat, 2025, excons, cal = excal)

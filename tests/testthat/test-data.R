@@ -6,10 +6,11 @@ test_that("trndat has the expected format", {
   expect_false(any(duplicated(trndat[, c('yr', 'grpact', 'Site', 'Species', 'var')])))
 })
 
-test_that("trnagency uses codes in the training data", {
-  expect_true(all(c('TBW', 'SWK') %in% trnagency))
-  expect_false(any(c('TBWI', 'SCWK') %in% trnagency))
-  expect_true(all(trnagency %in% trndat$MonitoringAgency))
+test_that("trnagency uses the same anonymized codes as grpkey", {
+  tbw <- unique(grpkey$grpbase[grpkey$MonitoringAgency %in% 'TBW'])
+  swk <- unique(grpkey$grpbase[grpkey$MonitoringAgency %in% 'SWK'])
+  expect_true(all(c(tbw, swk) %in% trnagency))
+  expect_true(all(trnagency %in% grpkey$grpbase))
 })
 
 test_that("allyrscrs is current", {

@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Functions to score and report results from the annual seagrass transect training coordinated by the Tampa Bay Estuary Program. Field crews independently assess species abundance, blade length, and short shoot density at the same locations. Each group is graded on how closely its values match the average across all groups. Report cards are created for each group to show areas of good performance and areas for improvement.
+Functions to score and report results from the annual seagrass transect training coordinated by the Tampa Bay Estuary Program. Field crews independently assess species abundance, blade length, and short shoot density at the same locations. Each group is graded on how closely its values match the average (consensus) across all groups. Report cards are created for each group to show areas of good performance and areas for improvement.
 }
 \seealso{
 Useful links:

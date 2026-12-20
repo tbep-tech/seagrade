@@ -9,8 +9,11 @@
 #'
 #' @details The page is saved as \code{index.html} in \code{outdir} and replaces an
 #'   existing file with the same name. Links are grouped by year with the most
-#'   recent first and use the agency and crew names in \code{trndat}. Only files
-#'   named by \code{\link{render_report}}, e.g., \code{C_2025.html}, are included.
+#'   recent first, arranged sequentially within each year by the anonymized
+#'   group code, and labeled "Group N" -- the real agency and crew in
+#'   \code{trndat} are not shown, see \code{\link{grpkey}} to look them up.
+#'   Only files named by \code{\link{render_report}}, e.g., \code{8_2025.html},
+#'   are included.
 #'
 #'   The page also has links to the multi-year dashboard and the scoring vignette.
 #'
@@ -32,7 +35,7 @@ render_index <- function(trndat, outdir){
   if(!dir.exists(outdir))
     stop('Output folder does not exist: ', outdir)
 
-  fls <- list.files(outdir, pattern = '^[A-Za-z]+_\\d{4}\\.html$')
+  fls <- list.files(outdir, pattern = '^[A-Za-z0-9]+_\\d{4}\\.html$')
   if(length(fls) == 0)
     stop('No report cards found in ', outdir)
 
@@ -45,7 +48,7 @@ render_index <- function(trndat, outdir){
       dplyr::distinct(trndat, yr, grp, grpact),
       by = c('yr', 'grp')
     ) |>
-    dplyr::arrange(yr, grp)
+    dplyr::arrange(yr, suppressWarnings(as.numeric(gsub('[a-z]$', '', grp))), grp)
 
   if(anyNA(rpts$grpact))
     stop('Report cards not found in trndat: ', paste(rpts$fl[is.na(rpts$grpact)], collapse = ', '))
@@ -53,7 +56,7 @@ render_index <- function(trndat, outdir){
   # links for each year, most recent first
   content <- sapply(sort(unique(rpts$yr), decreasing = TRUE), function(yr){
     rpt <- rpts[rpts$yr == yr, ]
-    lnks <- paste0('<div class="group-card"><a href="', rpt$fl, '" target="_blank">', gsub('^\\d{4}: ', '', rpt$grpact), '</a></div>')
+    lnks <- paste0('<div class="group-card"><a href="', rpt$fl, '" target="_blank">Group ', rpt$grp, '</a></div>')
     paste0(
       '<div class="year-section">\n',
       '<div class="year-heading">', yr, '</div>\n',

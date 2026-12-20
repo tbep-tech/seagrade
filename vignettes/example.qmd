@@ -23,7 +23,7 @@ library(ggplot2)
 
 # year and group used for the examples
 ex_yr <- 2025
-ex_grp_label <- 'C'
+ex_grp_label <- '8'
 ex_grp <- unique(trndat$grpact[trndat$yr == ex_yr & trndat$grp == ex_grp_label])
 
 metrics_ord <- c('Abundance', 'Blade Length', 'Short Shoot Density')

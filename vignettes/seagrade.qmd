@@ -97,7 +97,7 @@ anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 Use `anlz_evalgrp()` to compare values from one group to the consensus values.
 
 ```{r}
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 ```
 
@@ -114,7 +114,7 @@ Use `render_report()` to create a report card for one group or for all groups in
 ```{r}
 #| eval: false
 # one group, creates C_2025.html
-render_report(trndat, 2025, outdir = 'docs', grp = 'C')
+render_report(trndat, 2025, outdir = 'docs', grp = '8')
 
 # all groups
 render_report(trndat, 2025, outdir = 'docs')

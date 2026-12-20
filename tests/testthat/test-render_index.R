@@ -7,20 +7,22 @@ mkdir <- function(fls = NULL){
 }
 
 test_that("index has links to all report cards", {
-  outdir <- mkdir(c('A_2024.html', 'C_2025.html', 'A_2025.html', 'scoring.html'))
+  outdir <- mkdir(c('9_2024.html', '8_2025.html', '9_2025.html', 'scoring.html'))
   result <- render_index(trndat, outdir)
   expect_equal(basename(result), 'index.html')
 
   html <- paste(readLines(result, encoding = 'UTF-8'), collapse = '\n')
-  expect_match(html, 'href="A_2024.html"', fixed = TRUE)
-  expect_match(html, gsub('^2025: ', '', exgrp), fixed = TRUE)
+  expect_match(html, 'href="9_2024.html"', fixed = TRUE)
+  # anonymized label is shown, not the real agency/crew identity
+  expect_match(html, 'Group 8', fixed = TRUE)
+  expect_no_match(html, 'FWRI', fixed = TRUE)
   # other files are not report cards
   expect_no_match(html, 'href="scoring.html"', fixed = TRUE)
   # placeholders are replaced
   expect_no_match(html, '__LOGO_SRC__|REPORT_CONTENT')
 
   # recent years first, then in order by group
-  pos <- sapply(c('A_2025', 'C_2025', 'A_2024'), function(x) regexpr(x, html))
+  pos <- sapply(c('8_2025', '9_2025', '9_2024'), function(x) regexpr(x, html))
   expect_false(is.unsorted(pos))
 
   # can be repeated

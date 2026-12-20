@@ -13,11 +13,15 @@
 #'   each metric, see \code{\link{anlz_calibrate}}
 #'
 #' @details Some agencies had more than one group in a year. Numeric scores are
-#'   averaged in these cases, then converted to a letter grade.
+#'   averaged in these cases, then converted to a letter grade. The agency for
+#'   each group is identified with \code{\link{grpkey}}, and \code{grp} in the
+#'   output is the agency's anonymized base code (\code{grpbase} in
+#'   \code{\link{grpkey}}), not the per-year letter code in \code{trndat}.
 #'
 #' @return A data frame with one row for each year (\code{yr}), agency
-#'   (\code{grp}), and metric (\code{var}). Columns for \code{scr} and \code{grd}
-#'   show the numeric score from 0 to 100 and the letter grade.
+#'   (\code{grp}, the anonymized base code), and metric (\code{var}). Columns
+#'   for \code{scr} and \code{grd} show the numeric score from 0 to 100 and the
+#'   letter grade.
 #'
 #' @export
 #'
@@ -50,10 +54,16 @@ anlz_allyrscr <- function(trndat, na.rm = TRUE, usemon = TRUE, cal = NULL,
       names_to = 'var',
       values_to = 'scr'
     ) |>
-    dplyr::mutate(
-      # agency is between the year and the crew
-      grp = gsub('^.*:\\s(.*?)\\s\\(.*$', '\\1', grpact)
-    ) |>
+    dplyr::left_join(
+      dplyr::select(seagrade::grpkey, yr, grpact, grp = grpbase, MonitoringAgency),
+      by = c('yr', 'grpact')
+    )
+
+  if(na.rm)
+    out <- out |>
+      dplyr::filter(!is.na(MonitoringAgency))
+
+  out <- out |>
     dplyr::summarise(
       scr = mean(scr, na.rm = TRUE),
       .by = c(yr, grp, var)
@@ -61,10 +71,6 @@ anlz_allyrscr <- function(trndat, na.rm = TRUE, usemon = TRUE, cal = NULL,
     dplyr::mutate(
       grd = util_grade(scr)
     )
-
-  if(na.rm)
-    out <- out |>
-      dplyr::filter(!grp %in% 'NA')
 
   if(usemon)
     out <- out |>

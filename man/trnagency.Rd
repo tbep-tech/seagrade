@@ -5,21 +5,23 @@
 \alias{trnagency}
 \title{Seagrass monitoring agencies}
 \format{
-A character vector of agency codes
+A character vector of anonymized agency codes (\code{grpbase} in
+\code{\link{grpkey}})
 }
 \usage{
 trnagency
 }
 \description{
 Agencies that are assigned transects for annual seagrass monitoring in Tampa
-Bay.
+Bay, as anonymized codes.
 }
 \details{
 Used by \code{\link{anlz_allyrscr}} to select groups that conduct
 annual monitoring. The agencies are from the \code{trnlns} dataset in the
 tbeptools package. The codes TBWI and SCWK in that dataset are changed to TBW
-and SWK to match those used in \code{\link{trndat}}. The script used to create
-this dataset is in \code{data-raw/trnagency.R}.
+and SWK to match those used in \code{\link{trndat}}, then mapped to their
+anonymized code with \code{\link{grpkey}}. The script used to create this
+dataset is in \code{data-raw/trnagency.R}.
 }
 \examples{
 trnagency
@@ -27,6 +29,7 @@ trnagency
 \seealso{
 Other datasets: 
 \code{\link{allyrscrs}},
+\code{\link{grpkey}},
 \code{\link{trndat}}
 }
 \concept{data}

@@ -39,7 +39,7 @@ test_that("species that were not recorded do not affect the direction", {
   expect_match(html, 'typically (slightly|much) higher')
 
   # Halodule and Thalassia were lower and Syringodium was not recorded
-  grp <- unique(trndat$grpact[trndat$yr == 2026 & trndat$grp == 'A'])
+  grp <- unique(trndat$grpact[trndat$yr == 2026 & trndat$grp == '7'])
   consvar <- anlz_consvar(trndat, 2026)
   evl <- anlz_evalgrp(trndat, 2026, grp, consvar)
   scr <- anlz_allgrpscr(trndat, 2026, consvar, cal = anlz_calibrate(trndat))
