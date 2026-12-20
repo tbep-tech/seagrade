@@ -15,7 +15,7 @@ transect and species."><meta property="og:image" content="https://tbep-tech.gith
 
     <a class="navbar-brand me-2" href="../index.html">seagrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -118,7 +118,7 @@ used for step 4.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">consvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="anlz_consvar.html">anlz_consvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># full name for group C</span></span></span>
-<span class="r-in"><span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">trndat</span><span class="op">$</span><span class="va">grpact</span><span class="op">[</span><span class="va">trndat</span><span class="op">$</span><span class="va">yr</span> <span class="op">==</span> <span class="fl">2025</span> <span class="op">&amp;</span> <span class="va">trndat</span><span class="op">$</span><span class="va">grp</span> <span class="op">==</span> <span class="st">'C'</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">trndat</span><span class="op">$</span><span class="va">grpact</span><span class="op">[</span><span class="va">trndat</span><span class="op">$</span><span class="va">yr</span> <span class="op">==</span> <span class="fl">2025</span> <span class="op">&amp;</span> <span class="va">trndat</span><span class="op">$</span><span class="va">grp</span> <span class="op">==</span> <span class="st">'8'</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">anlz_evalgrp</span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span>, <span class="va">grp</span>, <span class="va">consvar</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 19 × 11</span></span>

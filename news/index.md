@@ -23,3 +23,9 @@
   and related internal names (`sdtruv`/`cvtruv`, `trucol`, etc.) follow
   the same “cons” convention, to avoid implying the cross-group average
   is an absolute ground truth.
+- Added `grpkey`, a lookup between the real identity of a training group
+  (agency and crew) and an anonymized code. `grp` in `trndat` and
+  `allyrscrs`, and `trnagency`, now use this anonymized code instead of
+  a per-year letter or the real agency name. Report cards, the report
+  card index, and the multi-year dashboard now show “Group N” instead of
+  the real agency and crew.

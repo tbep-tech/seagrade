@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">seagrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,7 @@
 <li>Report cards no longer describe the direction as varying by species only because a species matched the consensus value or had no measurements for blade length or short shoot density. Missed species for abundance now count as lower so that the text agrees with the plot.</li>
 <li>
 <code>anlz_truvar()</code> and <code>anlz_truespp()</code> are now <code><a href="../reference/anlz_consvar.html">anlz_consvar()</a></code> and <code><a href="../reference/anlz_consspp.html">anlz_consspp()</a></code>, the <code>truvar</code> argument and <code>truval</code> column are now <code>consvar</code>/<code>consval</code>, and related internal names (<code>sdtruv</code>/<code>cvtruv</code>, <code>trucol</code>, etc.) follow the same “cons” convention, to avoid implying the cross-group average is an absolute ground truth.</li>
+<li>Added <code>grpkey</code>, a lookup between the real identity of a training group (agency and crew) and an anonymized code. <code>grp</code> in <code>trndat</code> and <code>allyrscrs</code>, and <code>trnagency</code>, now use this anonymized code instead of a per-year letter or the real agency name. Report cards, the report card index, and the multi-year dashboard now show “Group N” instead of the real agency and crew.</li>
 </ul></div>
   </main></div>
 

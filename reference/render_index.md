@@ -28,9 +28,13 @@ The path to the index page, invisibly
 
 The page is saved as `index.html` in `outdir` and replaces an existing
 file with the same name. Links are grouped by year with the most recent
-first and use the agency and crew names in `trndat`. Only files named by
+first, arranged sequentially within each year by the anonymized group
+code, and labeled "Group N" – the real agency and crew in `trndat` are
+not shown, see
+[`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md) to
+look them up. Only files named by
 [`render_report`](https://tbep-tech.github.io/seagrade/reference/render_report.md),
-e.g., `C_2025.html`, are included.
+e.g., `8_2025.html`, are included.
 
 The page also has links to the multi-year dashboard and the scoring
 vignette.

@@ -101,7 +101,7 @@ The direction is not described for a grade of A or if all species match.
 consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
 allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 crd <- show_card(evalgrp, grp, allgrpscr, 'Abundance')

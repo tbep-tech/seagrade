@@ -194,7 +194,7 @@ solitary vs few shoots) and higher abundances (e.g., 51-75% vs 76-100%).
 | 8 | Halodule | 6-25% | 26-50% | 15.2 | 21.3 | 4.7 | 5.5 |
 | 8 | Thalassia | 6-25% | 6-25% | 21.8 | 28.5 | 1.3 | 1.9 |
 
-Table 3: Reported vs. consensus values for group “C” at one transect in
+Table 3: Reported vs. consensus values for group “8” at one transect in
 2025. Note the missed species in row 1 and the false positive in row 2.
 
 ### Per-transect difference and weight
@@ -340,10 +340,10 @@ year. No further weighting is applied here.
 | Thalassia        | 1-5%           | 6-25%      | -0.6                    |
 
 Table 6: Per-species difference summary of the abundance metric across
-sites for group ‘C’ in 2025.
+sites for group ‘8’ in 2025.
 
 To see how these combine into a raw metric score, consider the abundance
-values for group C in [Table 6](#tbl-sppdiff) above. Taking the absolute
+values for group 8 in [Table 6](#tbl-sppdiff) above. Taking the absolute
 values of the mean differences, the 7 species have \\\|\bar{d}\_s\|\\ of
 1.8, 1.7, 2, 1, 1.2, 0.5, 0.6. The raw abundance score is their plain
 average:

@@ -38,7 +38,7 @@ All of the `show` functions for the report card use results from the
 library(seagrade)
 
 yr <- 2025
-grp <- unique(trndat$grpact[trndat$yr == yr & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == yr & trndat$grp == '8'])
 grp
 #> [1] "2025: FWRI (Allison Patranella, Diana Daniels, Mike Wheeler, Lauren Chechoski)"
 ```
@@ -305,7 +305,7 @@ depend on the baseline years.
 ``` r
 
 # one group, creates docs/C_2025.html
-render_report(trndat, 2025, outdir = 'docs', grp = 'C')
+render_report(trndat, 2025, outdir = 'docs', grp = '8')
 
 # all groups in one year
 render_report(trndat, 2025, outdir = 'docs')
@@ -340,5 +340,5 @@ scores for each grade and the line is the trend over time.
 
 ``` r
 
-show_allyrscr(allyrscrs, 'TBEP')
+show_allyrscr(allyrscrs, '4')
 ```

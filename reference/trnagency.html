@@ -6,8 +6,8 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Seagrass monitoring agencies — trnagency"><meta name="description" content="Agencies that are assigned transects for annual seagrass monitoring in Tampa
-Bay."><meta property="og:description" content="Agencies that are assigned transects for annual seagrass monitoring in Tampa
-Bay."><meta property="og:image" content="https://tbep-tech.github.io/seagrade/logo.png"></head><body>
+Bay, as anonymized codes."><meta property="og:description" content="Agencies that are assigned transects for annual seagrass monitoring in Tampa
+Bay, as anonymized codes."><meta property="og:image" content="https://tbep-tech.github.io/seagrade/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -15,7 +15,7 @@ Bay."><meta property="og:image" content="https://tbep-tech.github.io/seagrade/lo
 
     <a class="navbar-brand me-2" href="../index.html">seagrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@ Bay."><meta property="og:image" content="https://tbep-tech.github.io/seagrade/lo
 
     <div class="ref-description section level2">
     <p>Agencies that are assigned transects for annual seagrass monitoring in Tampa
-Bay.</p>
+Bay, as anonymized codes.</p>
     </div>
 
     <div class="section level2">
@@ -59,28 +59,30 @@ Bay.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A character vector of agency codes</p>
+    <p>A character vector of anonymized agency codes (<code>grpbase</code> in
+<code><a href="grpkey.html">grpkey</a></code>)</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Used by <code><a href="anlz_allyrscr.html">anlz_allyrscr</a></code> to select groups that conduct
 annual monitoring. The agencies are from the <code>trnlns</code> dataset in the
 tbeptools package. The codes TBWI and SCWK in that dataset are changed to TBW
-and SWK to match those used in <code><a href="trndat.html">trndat</a></code>. The script used to create
-this dataset is in <code>data-raw/trnagency.R</code>.</p>
+and SWK to match those used in <code><a href="trndat.html">trndat</a></code>, then mapped to their
+anonymized code with <code><a href="grpkey.html">grpkey</a></code>. The script used to create this
+dataset is in <code>data-raw/trnagency.R</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other datasets:
 <code><a href="allyrscrs.html">allyrscrs</a></code>,
+<code><a href="grpkey.html">grpkey</a></code>,
 <code><a href="trndat.html">trndat</a></code></p></div>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">trnagency</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "EPCHC"  "FDEP"   "FWRI"   "HC-ES"  "MCNRD"  "PCDEM"  "SWFWMD" "SWK"   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "TBEP"   "TBW"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "1"  "2"  "3"  "4"  "5"  "7"  "8"  "9"  "10" "11"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

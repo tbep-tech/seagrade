@@ -19,7 +19,9 @@ metric:
 
 - grp:
 
-  character, letter for the group, assigned separately each year
+  character, anonymized code for the group, stable for the same agency
+  across years, see
+  [`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md)
 
 - grpact:
 
@@ -71,10 +73,18 @@ removed. Blade length and short shoot density for the MCNRD group in
 2026 are set to zero at all transects except 2, 7, and 8. The script
 used to create this dataset is in `data-raw/trndat.R`.
 
+`grpact`, `Crew`, and `MonitoringAgency` keep the real agency and crew
+identity and are not anonymized. Only `grp` is replaced with the
+anonymized code from
+[`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md),
+which is what report cards, the report card index, and the multi-year
+dashboard display.
+
 ## See also
 
 Other datasets:
 [`allyrscrs`](https://tbep-tech.github.io/seagrade/reference/allyrscrs.md),
+[`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md),
 [`trnagency`](https://tbep-tech.github.io/seagrade/reference/trnagency.md)
 
 ## Examples
@@ -84,11 +94,11 @@ head(trndat)
 #> # A tibble: 6 × 11
 #>      yr grp   grpact     Crew  MonitoringAgency Site  Depth Species var   aveval
 #>   <int> <chr> <chr>      <chr> <chr>            <chr> <int> <chr>   <chr>  <dbl>
-#> 1  2020 A     2020: MCN… K. H… MCNRD            1       -50 Halodu… Abun…    3  
-#> 2  2020 A     2020: MCN… K. H… MCNRD            1       -50 Halodu… Blad…    0  
-#> 3  2020 A     2020: MCN… K. H… MCNRD            1       -50 Halodu… Shor…    0  
-#> 4  2020 A     2020: MCN… K. H… MCNRD            3       -60 Halodu… Abun…    5  
-#> 5  2020 A     2020: MCN… K. H… MCNRD            3       -60 Halodu… Blad…   22  
-#> 6  2020 A     2020: MCN… K. H… MCNRD            3       -60 Halodu… Shor…   27.3
+#> 1  2020 1     2020: MCN… K. H… MCNRD            1       -50 Halodu… Abun…    3  
+#> 2  2020 1     2020: MCN… K. H… MCNRD            1       -50 Halodu… Blad…    0  
+#> 3  2020 1     2020: MCN… K. H… MCNRD            1       -50 Halodu… Shor…    0  
+#> 4  2020 1     2020: MCN… K. H… MCNRD            3       -60 Halodu… Abun…    5  
+#> 5  2020 1     2020: MCN… K. H… MCNRD            3       -60 Halodu… Blad…   22  
+#> 6  2020 1     2020: MCN… K. H… MCNRD            3       -60 Halodu… Shor…   27.3
 #> # ℹ 1 more variable: sdval <dbl>
 ```

@@ -25,8 +25,10 @@ render_report(trndat, yr, outdir, grp = NULL, quiet = FALSE)
 
 - grp:
 
-  character, letters for the groups to create from the `grp` column of
-  `trndat`. All groups are created if `NULL`.
+  character, anonymized codes for the groups to create from the `grp`
+  column of `trndat`, see
+  [`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md).
+  All groups are created if `NULL`.
 
 - quiet:
 
@@ -39,8 +41,12 @@ The paths to the report cards, invisibly
 ## Details
 
 Each report card is one html file with no other dependencies. Files are
-named with the letter for the group and the year, e.g., `C_2025.html`.
-An existing file with the same name is replaced.
+named with the anonymized code for the group and the year, e.g.,
+`8_2025.html`. An existing file with the same name is replaced. The
+report title shows the anonymized code as "Group N" – the real agency
+and crew are not shown, see
+[`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md) to
+look them up.
 
 The report cards are created from a Quarto template in the package. The
 pages are assembled from these functions:
@@ -81,7 +87,7 @@ to create a web page with links to the report cards
 ``` r
 if (FALSE) { # \dontrun{
 # one group
-render_report(trndat, 2025, outdir = tempdir(), grp = 'C')
+render_report(trndat, 2025, outdir = tempdir(), grp = '8')
 
 # all groups
 render_report(trndat, 2025, outdir = tempdir())

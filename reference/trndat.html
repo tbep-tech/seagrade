@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">seagrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,8 @@ metric:</p><dl><dt>yr</dt>
 <dd><p>integer, training year</p></dd>
 
 <dt>grp</dt>
-<dd><p>character, letter for the group, assigned separately each year</p></dd>
+<dd><p>character, anonymized code for the group, stable for the same
+agency across years, see <code><a href="grpkey.html">grpkey</a></code></p></dd>
 
 <dt>grpact</dt>
 <dd><p>character, full group name as the year, agency, and crew</p></dd>
@@ -105,11 +106,16 @@ tbeptools package. Entries with no cover or with missing values are removed.
 Blade length and short shoot density for the MCNRD group in 2026 are set to
 zero at all transects except 2, 7, and 8. The script used to create this
 dataset is in <code>data-raw/trndat.R</code>.</p>
+<p><code>grpact</code>, <code>Crew</code>, and <code>MonitoringAgency</code> keep the real
+agency and crew identity and are not anonymized. Only <code>grp</code> is
+replaced with the anonymized code from <code><a href="grpkey.html">grpkey</a></code>, which is what
+report cards, the report card index, and the multi-year dashboard display.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other datasets:
 <code><a href="allyrscrs.html">allyrscrs</a></code>,
+<code><a href="grpkey.html">grpkey</a></code>,
 <code><a href="trnagency.html">trnagency</a></code></p></div>
     </div>
 
@@ -119,12 +125,12 @@ dataset is in <code>data-raw/trndat.R</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 11</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      yr grp   grpact     Crew  MonitoringAgency Site  Depth Species var   aveval</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>020 A     2020: MCN… K. H… MCNRD            1       -<span style="color: #BB0000;">50</span> Halodu… Abun…    3  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>020 A     2020: MCN… K. H… MCNRD            1       -<span style="color: #BB0000;">50</span> Halodu… Blad…    0  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">2</span>020 A     2020: MCN… K. H… MCNRD            1       -<span style="color: #BB0000;">50</span> Halodu… Shor…    0  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>  <span style="text-decoration: underline;">2</span>020 A     2020: MCN… K. H… MCNRD            3       -<span style="color: #BB0000;">60</span> Halodu… Abun…    5  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>  <span style="text-decoration: underline;">2</span>020 A     2020: MCN… K. H… MCNRD            3       -<span style="color: #BB0000;">60</span> Halodu… Blad…   22  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>  <span style="text-decoration: underline;">2</span>020 A     2020: MCN… K. H… MCNRD            3       -<span style="color: #BB0000;">60</span> Halodu… Shor…   27.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>020 1     2020: MCN… K. H… MCNRD            1       -<span style="color: #BB0000;">50</span> Halodu… Abun…    3  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>020 1     2020: MCN… K. H… MCNRD            1       -<span style="color: #BB0000;">50</span> Halodu… Blad…    0  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">2</span>020 1     2020: MCN… K. H… MCNRD            1       -<span style="color: #BB0000;">50</span> Halodu… Shor…    0  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>  <span style="text-decoration: underline;">2</span>020 1     2020: MCN… K. H… MCNRD            3       -<span style="color: #BB0000;">60</span> Halodu… Abun…    5  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>  <span style="text-decoration: underline;">2</span>020 1     2020: MCN… K. H… MCNRD            3       -<span style="color: #BB0000;">60</span> Halodu… Blad…   22  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>  <span style="text-decoration: underline;">2</span>020 1     2020: MCN… K. H… MCNRD            3       -<span style="color: #BB0000;">60</span> Halodu… Shor…   27.3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: sdval &lt;dbl&gt;</span></span>
 </code></pre></div>
     </div>

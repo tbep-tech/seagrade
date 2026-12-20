@@ -56,6 +56,8 @@ Training data and supporting datasets.
   : Seagrass monitoring agencies
 - [`allyrscrs`](https://tbep-tech.github.io/seagrade/reference/allyrscrs.md)
   : Training scores for all years
+- [`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md) :
+  Group identity key
 
 ## Utility functions
 

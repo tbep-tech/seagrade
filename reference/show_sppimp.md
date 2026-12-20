@@ -48,7 +48,7 @@ even if the error occurred at more than one transect.
 
 ``` r
 consvar <- anlz_consvar(trndat, 2025)
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 show_sppimp(evalgrp, 'seagrass')

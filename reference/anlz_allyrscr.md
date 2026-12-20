@@ -46,14 +46,20 @@ anlz_allyrscr(
 
 ## Value
 
-A data frame with one row for each year (`yr`), agency (`grp`), and
-metric (`var`). Columns for `scr` and `grd` show the numeric score from
-0 to 100 and the letter grade.
+A data frame with one row for each year (`yr`), agency (`grp`, the
+anonymized base code), and metric (`var`). Columns for `scr` and `grd`
+show the numeric score from 0 to 100 and the letter grade.
 
 ## Details
 
 Some agencies had more than one group in a year. Numeric scores are
-averaged in these cases, then converted to a letter grade.
+averaged in these cases, then converted to a letter grade. The agency
+for each group is identified with
+[`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md),
+and `grp` in the output is the agency's anonymized base code (`grpbase`
+in
+[`grpkey`](https://tbep-tech.github.io/seagrade/reference/grpkey.md)),
+not the per-year letter code in `trndat`.
 
 ## See also
 
@@ -68,18 +74,18 @@ for the results in the package data,
 # \donttest{
 anlz_allyrscr(trndat)
 #> # A tibble: 200 × 5
-#>       yr grp    var                   scr grd  
-#>    <int> <chr>  <chr>               <dbl> <chr>
-#>  1  2020 MCNRD  Abundance           100   A    
-#>  2  2020 MCNRD  Blade Length        100   A    
-#>  3  2020 MCNRD  Short Shoot Density  69.6 C    
-#>  4  2020 MCNRD  Total                89.9 B+   
-#>  5  2020 PCDEM  Abundance            81.7 B    
-#>  6  2020 PCDEM  Blade Length         81.2 B    
-#>  7  2020 PCDEM  Short Shoot Density  89.1 B+   
-#>  8  2020 PCDEM  Total                84.0 B    
-#>  9  2020 SWFWMD Abundance            50   D    
-#> 10  2020 SWFWMD Blade Length         87.8 B+   
+#>       yr grp   var                   scr grd  
+#>    <int> <chr> <chr>               <dbl> <chr>
+#>  1  2020 1     Abundance           100   A    
+#>  2  2020 1     Blade Length        100   A    
+#>  3  2020 1     Short Shoot Density  69.6 C    
+#>  4  2020 1     Total                89.9 B+   
+#>  5  2020 2     Abundance            81.7 B    
+#>  6  2020 2     Blade Length         81.2 B    
+#>  7  2020 2     Short Shoot Density  89.1 B+   
+#>  8  2020 2     Total                84.0 B    
+#>  9  2020 3     Abundance            50   D    
+#> 10  2020 3     Blade Length         87.8 B+   
 #> # ℹ 190 more rows
 # }
 ```

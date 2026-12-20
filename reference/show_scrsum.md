@@ -49,7 +49,7 @@ are calculated, with a link to the scoring vignette.
 consvar <- anlz_consvar(trndat, 2025)
 cal <- anlz_calibrate(trndat)
 allgrpscr <- anlz_allgrpscr(trndat, 2025, consvar, cal = cal)
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 
 gt::html(show_scrsum(allgrpscr, grp))
 #> 

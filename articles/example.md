@@ -2,7 +2,7 @@
 
 This vignette applies the workflow from the [scoring
 vignette](https://tbep-tech.github.io/seagrade/articles/scoring.md) to
-group C in 2025, starting from the raw per-transect data.
+group 8 in 2025, starting from the raw per-transect data.
 
 ## Raw differences
 
@@ -21,7 +21,7 @@ the weights follows this table.
 
 [TABLE]
 
-Table 1: Raw data and initial calculations for group C in 2025.
+Table 1: Raw data and initial calculations for group 8 in 2025.
 Macroalgae are shown first (no blade lengths or short shoot density)
 followed by seagrass. The differences between reported and consensus are
 weighted. Similarly, the Average row per species is a true weighted
@@ -29,7 +29,7 @@ average of the difference values (not a plain average).
 
 To demonstrate how the weights are factored into the weighted
 differences and the species averages, the table below shows the full
-example for group C’s short shoot density for *Thalassia*:
+example for group 8’s short shoot density for *Thalassia*:
 
 | Transect | Reported | Consensus | Percent difference | Cross-group CV (σ_(s,t)) | Weight (w_(s,t)) | Weighted % difference |
 |----|----|----|----|----|----|----|
@@ -39,7 +39,7 @@ example for group C’s short shoot density for *Thalassia*:
 | 9 | 3.3 | 3.3 | 0% | 0.10 | 0.91 | 0% |
 
 Table 2: Per-transect reported vs. consensus short shoot density for
-*Thalassia*, group C, 2025. The percent difference is computed
+*Thalassia*, group 8, 2025. The percent difference is computed
 separately at each transect, then discounted by that transect’s
 cross-group weight, before averaging.
 
@@ -63,7 +63,7 @@ species are already weighted.
 
 [TABLE]
 
-Table 3: Score derivation for group C in 2025. The ‘Species \|d̅s\|’ row
+Table 3: Score derivation for group 8 in 2025. The ‘Species \|d̅s\|’ row
 lists each species’ mean absolute difference from Steps 3-7 in one
 comma-separated cell. The ‘Raw score’ row shows the average of those
 values and its conversion to a calibrated numeric score and letter grade
@@ -73,13 +73,13 @@ difference for abundance.
 
 The figure below shows how raw scores map to numeric scores across all
 groups for each metric. The gray line is the linear rescaling anchored
-at 100 for the best group and at the score floor for the worst. Group C
+at 100 for the best group and at the score floor for the worst. Group 8
 is highlighted in blue.
 
 ![](example_files/figure-html/fig-rescale-1.png)
 
 Figure 1: Raw score to numeric score rescaling for all groups in 2025 by
-metric. Each dot is one group and group C (blue) is highlighted with
+metric. Each dot is one group and group 8 (blue) is highlighted with
 drop lines to both axes. The gray line is the linear mapping from the
 best group (lowest raw difference, numeric score 100) to the worst
 (highest raw difference, score floor). The red dashed line shows the
@@ -97,7 +97,7 @@ floor raises all scores.
 | Short Shoot Density | 54.8 | 77.6 | 0.50 | 75 |
 | Average | 69.1 | 79.9 | \- | \- |
 
-Table 4: Effect of calibration on scores for group C in 2025. The floor
+Table 4: Effect of calibration on scores for group 8 in 2025. The floor
 is the lowest possible score any group could receive in this year for
 each metric. Ratios less than one raise the floor above 50. The Average
 row is the mean of the two score columns across the three metrics.

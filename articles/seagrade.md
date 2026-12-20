@@ -62,12 +62,12 @@ head(trndat)
 #> # A tibble: 6 × 11
 #>      yr grp   grpact     Crew  MonitoringAgency Site  Depth Species var   aveval
 #>   <int> <chr> <chr>      <chr> <chr>            <chr> <int> <chr>   <chr>  <dbl>
-#> 1  2020 A     2020: MCN… K. H… MCNRD            1       -50 Halodu… Abun…    3  
-#> 2  2020 A     2020: MCN… K. H… MCNRD            1       -50 Halodu… Blad…    0  
-#> 3  2020 A     2020: MCN… K. H… MCNRD            1       -50 Halodu… Shor…    0  
-#> 4  2020 A     2020: MCN… K. H… MCNRD            3       -60 Halodu… Abun…    5  
-#> 5  2020 A     2020: MCN… K. H… MCNRD            3       -60 Halodu… Blad…   22  
-#> 6  2020 A     2020: MCN… K. H… MCNRD            3       -60 Halodu… Shor…   27.3
+#> 1  2020 1     2020: MCN… K. H… MCNRD            1       -50 Halodu… Abun…    3  
+#> 2  2020 1     2020: MCN… K. H… MCNRD            1       -50 Halodu… Blad…    0  
+#> 3  2020 1     2020: MCN… K. H… MCNRD            1       -50 Halodu… Shor…    0  
+#> 4  2020 1     2020: MCN… K. H… MCNRD            3       -60 Halodu… Abun…    5  
+#> 5  2020 1     2020: MCN… K. H… MCNRD            3       -60 Halodu… Blad…   22  
+#> 6  2020 1     2020: MCN… K. H… MCNRD            3       -60 Halodu… Shor…   27.3
 #> # ℹ 1 more variable: sdval <dbl>
 ```
 
@@ -81,15 +81,15 @@ unique(trndat[trndat$yr == 2025, c('grp', 'grpact')])
 #> # A tibble: 9 × 2
 #>   grp   grpact                                                                  
 #>   <chr> <chr>                                                                   
-#> 1 A     2025: EPCHC (Kevin Campbell, Kirsti Martinez, Anthony Chacour)          
-#> 2 B     2025: FDEP (FDEP DEAR)                                                  
-#> 3 C     2025: FWRI (Allison Patranella, Diana Daniels, Mike Wheeler, Lauren Che…
-#> 4 D     2025: HC-ES (Troy Green, Sarah Sacco)                                   
-#> 5 E     2025: MCNRD (K Harkinson)                                               
-#> 6 F     2025: PCDEM (Sarah Nappier, Nicole Maloney, Christine Davies, Alex Mano…
-#> 7 G     2025: SWFWMD (T. Harter, C. Anastasiou, W. VanGelder, M. Walton, E. Wal…
-#> 8 H     2025: TBEP (SS, KFW, MB)                                                
-#> 9 I     2025: TBW (RR, SB, BW, LD, MS, ER)
+#> 1 7     2025: EPCHC (Kevin Campbell, Kirsti Martinez, Anthony Chacour)          
+#> 2 10    2025: FDEP (FDEP DEAR)                                                  
+#> 3 8     2025: FWRI (Allison Patranella, Diana Daniels, Mike Wheeler, Lauren Che…
+#> 4 9     2025: HC-ES (Troy Green, Sarah Sacco)                                   
+#> 5 1     2025: MCNRD (K Harkinson)                                               
+#> 6 2     2025: PCDEM (Sarah Nappier, Nicole Maloney, Christine Davies, Alex Mano…
+#> 7 3     2025: SWFWMD (T. Harter, C. Anastasiou, W. VanGelder, M. Walton, E. Wal…
+#> 8 4     2025: TBEP (SS, KFW, MB)                                                
+#> 9 5     2025: TBW (RR, SB, BW, LD, MS, ER)
 ```
 
 ## Grades for one year
@@ -174,7 +174,7 @@ to compare values from one group to the consensus values.
 
 ``` r
 
-grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == 'C'])
+grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 ```
 
@@ -210,7 +210,7 @@ versions of RStudio.
 ``` r
 
 # one group, creates C_2025.html
-render_report(trndat, 2025, outdir = 'docs', grp = 'C')
+render_report(trndat, 2025, outdir = 'docs', grp = '8')
 
 # all groups
 render_report(trndat, 2025, outdir = 'docs')
@@ -232,10 +232,10 @@ head(allyrscrs)
 #> # A tibble: 6 × 5
 #>      yr grp   var                   scr grd  
 #>   <int> <chr> <chr>               <dbl> <chr>
-#> 1  2020 MCNRD Abundance           100   A    
-#> 2  2020 MCNRD Blade Length        100   A    
-#> 3  2020 MCNRD Short Shoot Density  69.6 C    
-#> 4  2020 MCNRD Total                89.9 B+   
-#> 5  2020 PCDEM Abundance            81.7 B    
-#> 6  2020 PCDEM Blade Length         81.2 B
+#> 1  2020 1     Abundance           100   A    
+#> 2  2020 1     Blade Length        100   A    
+#> 3  2020 1     Short Shoot Density  69.6 C    
+#> 4  2020 1     Total                89.9 B+   
+#> 5  2020 2     Abundance            81.7 B    
+#> 6  2020 2     Blade Length         81.2 B
 ```
