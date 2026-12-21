@@ -37,7 +37,9 @@ look them up. Only files named by
 e.g., `8_2025.html`, are included.
 
 The page also has links to the multi-year dashboard and the scoring
-vignette.
+vignette. A note with a contact email is shown above the most recent
+year's groups for anyone who needs to look up their anonymized group
+number.
 
 ## See also
 
