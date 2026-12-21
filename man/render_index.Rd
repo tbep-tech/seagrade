@@ -29,6 +29,8 @@ Only files named by \code{\link{render_report}}, e.g., \code{8_2025.html},
 are included.
 
 The page also has links to the multi-year dashboard and the scoring vignette.
+A note with a contact email is shown above the most recent year's groups
+for anyone who needs to look up their anonymized group number.
 }
 \examples{
 \dontrun{

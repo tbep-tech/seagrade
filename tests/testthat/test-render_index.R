@@ -25,6 +25,14 @@ test_that("index has links to all report cards", {
   pos <- sapply(c('8_2025', '9_2025', '9_2024'), function(x) regexpr(x, html))
   expect_false(is.unsorted(pos))
 
+  # group lookup notice appears once, above the most recent year's section
+  expect_equal(lengths(regmatches(html, gregexpr('<div class="group-lookup-notice">', html, fixed = TRUE))), 1)
+  expect_true(
+    regexpr('<div class="group-lookup-notice">', html, fixed = TRUE) <
+      regexpr('<div class="year-heading">2025</div>', html, fixed = TRUE)
+  )
+  expect_match(html, 'mbeck@tbep.org', fixed = TRUE)
+
   # can be repeated
   expect_equal(render_index(trndat, outdir), result)
 })

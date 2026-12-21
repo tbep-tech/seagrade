@@ -16,6 +16,8 @@
 #'   are included.
 #'
 #'   The page also has links to the multi-year dashboard and the scoring vignette.
+#'   A note with a contact email is shown above the most recent year's groups
+#'   for anyone who needs to look up their anonymized group number.
 #'
 #' @return The path to the index page, invisibly
 #'
@@ -53,11 +55,16 @@ render_index <- function(trndat, outdir){
   if(anyNA(rpts$grpact))
     stop('Report cards not found in trndat: ', paste(rpts$fl[is.na(rpts$grpact)], collapse = ', '))
 
-  # links for each year, most recent first
-  content <- sapply(sort(unique(rpts$yr), decreasing = TRUE), function(yr){
+  # links for each year, most recent first, with a group lookup notice just
+  # above the most recent year's groups
+  yrs <- sort(unique(rpts$yr), decreasing = TRUE)
+  notice <- '<div class="group-lookup-notice">Need your group number? Email <a href="mailto:mbeck@tbep.org">mbeck@tbep.org</a>.</div>'
+  content <- sapply(seq_along(yrs), function(i){
+    yr <- yrs[i]
     rpt <- rpts[rpts$yr == yr, ]
     lnks <- paste0('<div class="group-card"><a href="', rpt$fl, '" target="_blank">Group ', rpt$grp, '</a></div>')
     paste0(
+      if(i == 1) paste0(notice, '\n') else '',
       '<div class="year-section">\n',
       '<div class="year-heading">', yr, '</div>\n',
       '<div class="group-grid">\n', paste(lnks, collapse = '\n'), '\n</div>\n',
