@@ -5,7 +5,7 @@ Get the species considered present at each transect for a training year.
 ## Usage
 
 ``` r
-anlz_consspp(trndat, yr, min_grps = 2)
+anlz_consspp(trndat, yr, min_grps = 3)
 ```
 
 ## Arguments
@@ -38,9 +38,8 @@ likely misidentifications without requiring that all groups agree. The
 list is specific to each transect, so a species can be present at one
 transect and not at another.
 
-The default of two is the minimum that still requires agreement between
-groups. Higher values are stricter and were used to evaluate sensitivity
-of the scores to this choice.
+The default of three was chosen after evaluating sensitivity of the
+scores to this choice.
 
 If `min_grps` is greater than the number of groups that reported in
 `yr`, it's lowered to that number instead and a warning is issued. This
@@ -57,7 +56,7 @@ This is step 1 of the scoring workflow.
 
 ``` r
 anlz_consspp(trndat, 2025)
-#> # A tibble: 17 × 2
+#> # A tibble: 13 × 2
 #>    Site  Species         
 #>    <chr> <chr>           
 #>  1 10    Halodule        
@@ -68,13 +67,9 @@ anlz_consspp(trndat, 2025)
 #>  6 7     Halodule        
 #>  7 7     Syringodium     
 #>  8 7     Thalassia       
-#>  9 8     DR: Acanthophora
-#> 10 8     Halodule        
-#> 11 8     Thalassia       
-#> 12 9     Syringodium     
-#> 13 9     Thalassia       
-#> 14 7     DR: Chondria    
-#> 15 9     DR: Chondria    
-#> 16 6     DR: Chondria    
-#> 17 9     DR: Hypnea      
+#>  9 8     Halodule        
+#> 10 8     Thalassia       
+#> 11 9     Syringodium     
+#> 12 9     Thalassia       
+#> 13 9     DR: Hypnea      
 ```

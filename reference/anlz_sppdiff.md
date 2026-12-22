@@ -104,16 +104,15 @@ grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 
 anlz_sppdiff(evalgrp, 'Abundance')
-#> # A tibble: 7 × 9
+#> # A tibble: 6 × 9
 #>   Species       avediff aveperc sdconsv cvconsv aveval consval any_fp any_missed
 #>   <chr>           <dbl>   <dbl>   <dbl>   <dbl>  <dbl>   <dbl> <lgl>  <lgl>     
-#> 1 DR: Acanthop…    -1.8  -0.632     0.2   0.056      2       4 FALSE  TRUE      
-#> 2 DR: Chondria     -1.7  -0.903     0.5   0.196      1       3 FALSE  TRUE      
-#> 3 DR: Hypnea       -2    -1         0.6   0.192      1       3 FALSE  TRUE      
-#> 4 DR: Laurencia     1     1.1      NA    NA          4       1 TRUE   FALSE     
-#> 5 Halodule         -1.2  -0.22      0.7   0.106      5       6 FALSE  FALSE     
-#> 6 Syringodium      -0.5  -0.113     0.6   0.16       4       4 FALSE  FALSE     
-#> 7 Thalassia        -0.6  -0.145     0.7   0.147      4       5 FALSE  FALSE     
+#> 1 DR: Acanthop…     0     0         0.4   0.112      4       4 FALSE  FALSE     
+#> 2 DR: Hypnea       -2    -1         0.6   0.192      1       3 FALSE  TRUE      
+#> 3 DR: Laurencia     1     1.1      NA    NA          4       1 TRUE   FALSE     
+#> 4 Halodule         -1.2  -0.22      0.7   0.106      5       6 FALSE  FALSE     
+#> 5 Syringodium      -0.5  -0.113     0.6   0.16       4       4 FALSE  FALSE     
+#> 6 Thalassia        -0.6  -0.145     0.7   0.147      4       5 FALSE  FALSE     
 anlz_sppdiff(evalgrp, 'Short Shoot Density')
 #> # A tibble: 3 × 7
 #>   Species     aveval consval avediff aveperc sdconsv cvconsv

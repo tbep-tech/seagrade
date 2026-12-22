@@ -76,15 +76,15 @@ anlz_allyrscr(trndat)
 #> # A tibble: 200 × 5
 #>       yr grp   var                   scr grd  
 #>    <int> <chr> <chr>               <dbl> <chr>
-#>  1  2020 1     Abundance           100   A    
+#>  1  2020 1     Abundance            92.1 A-   
 #>  2  2020 1     Blade Length        100   A    
 #>  3  2020 1     Short Shoot Density  69.6 C    
-#>  4  2020 1     Total                89.9 B+   
-#>  5  2020 2     Abundance            81.7 B    
+#>  4  2020 1     Total                87.3 B+   
+#>  5  2020 2     Abundance            76.4 B-   
 #>  6  2020 2     Blade Length         81.2 B    
 #>  7  2020 2     Short Shoot Density  89.1 B+   
-#>  8  2020 2     Total                84.0 B    
-#>  9  2020 3     Abundance            50   D    
+#>  8  2020 2     Total                82.3 B    
+#>  9  2020 3     Abundance            52.8 D    
 #> 10  2020 3     Blade Length         87.8 B+   
 #> # ℹ 190 more rows
 # }

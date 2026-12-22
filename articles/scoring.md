@@ -94,11 +94,11 @@ vignette.
 
 Not every species recorded across all groups counts toward scoring. A
 species at a given transect (site/quadrat) is considered present if at
-least two distinct groups reported it with non-zero abundance. This
+least three distinct groups reported it with non-zero abundance. This
 removes likely misidentifications while still being inclusive, i.e., a
 species does not need to be unanimous, just corroborated. False
 positives (found by the current group but not found by any other groups)
-or false negatives (found by at least two other groups but not the
+or false negatives (found by at least three other groups but not the
 current group) are considered in the abundance metric calculations.
 Species identifications include seagrass and macroalgae. Both are scored
 on abundance, but only seagrass is used to assess blade length and short
@@ -107,14 +107,14 @@ shoot density.
 | Transect | Species count (richness) | Species |
 |----|----|----|
 | 3 | 2 | Halodule, Thalassia |
-| 6 | 2 | DR: Chondria, Thalassia |
-| 7 | 5 | DR: Acanthophora, DR: Chondria, Halodule, Syringodium, Thalassia |
-| 8 | 3 | DR: Acanthophora, Halodule, Thalassia |
-| 9 | 4 | DR: Chondria, DR: Hypnea, Syringodium, Thalassia |
+| 6 | 1 | Thalassia |
+| 7 | 4 | DR: Acanthophora, Halodule, Syringodium, Thalassia |
+| 8 | 2 | Halodule, Thalassia |
+| 9 | 3 | DR: Hypnea, Syringodium, Thalassia |
 | 10 | 1 | Halodule |
 
 Table 1: Consensus species at each transect in 2025 as species reported
-by at least two groups.
+by at least three groups.
 
 The consensus list is evaluated per transect, so a species may be on the
 list at one transect but not another.
@@ -137,7 +137,6 @@ consensus values for everyone else.
 
 | Transect | Species | Abundance (0, 0.1, 0.5, 1, 2, 3, 4, 5) | Blade Length (cm) | Short Shoot Density (per m²) |
 |----|----|----|----|----|
-| 8 | DR: Acanthophora | 1 | NA | NA |
 | 8 | Halodule | 3 | 21.3 | 5.5 |
 | 8 | Thalassia | 2 | 28.5 | 1.9 |
 
@@ -189,7 +188,6 @@ solitary vs few shoots) and higher abundances (e.g., 51-75% vs 76-100%).
 
 | Transect | Species | Abundance reported | Abundance consensus | Blade Length reported | Blade Length consensus | Short Shoot Density reported | Short Shoot Density consensus |
 |----|----|----|----|----|----|----|----|
-| 8 | DR: Acanthophora | \- | 1-5% | NA | NA | NA | NA |
 | 8 | DR: Laurencia | few shoots | \- | NA | NA | NA | NA |
 | 8 | Halodule | 6-25% | 26-50% | 15.2 | 21.3 | 4.7 | 5.5 |
 | 8 | Thalassia | 6-25% | 6-25% | 21.8 | 28.5 | 1.3 | 1.9 |
@@ -331,8 +329,7 @@ year. No further weighting is applied here.
 
 | Species          | Reported (avg) | True (avg) | Mean difference (d̅_(s)) |
 |------------------|----------------|------------|-------------------------|
-| DR: Acanthophora | solitary       | 1-5%       | -1.8                    |
-| DR: Chondria     | no cover       | few shoots | -1.7                    |
+| DR: Acanthophora | 1-5%           | 1-5%       | 0.0                     |
 | DR: Hypnea       | no cover       | few shoots | -2.0                    |
 | DR: Laurencia    | 1-5%           | no cover   | 1.0                     |
 | Halodule         | 6-25%          | 26-50%     | -1.2                    |
@@ -344,12 +341,11 @@ sites for group ‘8’ in 2025.
 
 To see how these combine into a raw metric score, consider the abundance
 values for group 8 in [Table 6](#tbl-sppdiff) above. Taking the absolute
-values of the mean differences, the 7 species have \\\|\bar{d}\_s\|\\ of
-1.8, 1.7, 2, 1, 1.2, 0.5, 0.6. The raw abundance score is their plain
-average:
+values of the mean differences, the 6 species have \\\|\bar{d}\_s\|\\ of
+0, 2, 1, 1.2, 0.5, 0.6. The raw abundance score is their plain average:
 
-\\\frac{1}{S}\sum_s\|\bar{d}\_s\| = \frac{1.8 + 1.7 + 2 + 1 + 1.2 +
-0.5 + 0.6}{7} = 1.257\\
+\\\frac{1}{S}\sum_s\|\bar{d}\_s\| = \frac{0 + 2 + 1 + 1.2 + 0.5 +
+0.6}{6} = 0.883\\
 
 matching the abundance value shown in the “Raw score” row of the scores
 table in the [worked
@@ -500,13 +496,13 @@ previous figure.
 
 | Year | Abundance | Blade Length | Short Shoot Density |
 |------|-----------|--------------|---------------------|
-| 2020 | 50        | 81           | 69                  |
-| 2021 | 69        | 50           | 58                  |
+| 2020 | 52        | 81           | 69                  |
+| 2021 | 67        | 50           | 58                  |
 | 2022 | 50        | 52           | 50                  |
-| 2023 | 60        | 50           | 50                  |
-| 2024 | 52        | 50           | 56                  |
+| 2023 | 50        | 50           | 50                  |
+| 2024 | 50        | 50           | 56                  |
 | 2025 | 60        | 55           | 75                  |
-| 2026 | 60        | 91           | 59                  |
+| 2026 | 50        | 93           | 67                  |
 
 Table 7: Calibrated score floor by year and metric. Years with
 consistently tight agreement receive a higher floor, raising the minimum

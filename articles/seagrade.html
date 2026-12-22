@@ -153,7 +153,7 @@
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">consvar</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/anlz_consvar.html">anlz_consvar</a></span><span class="op">(</span><span class="va">trndat</span>, <span class="fl">2025</span><span class="op">)</span></span>
 <span><span class="va">consvar</span></span>
-<span><span class="co">#&gt; # A tibble: 51 × 4</span></span>
+<span><span class="co">#&gt; # A tibble: 39 × 4</span></span>
 <span><span class="co">#&gt;    Site  Species   var                 consval</span></span>
 <span><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;     &lt;chr&gt;                 &lt;dbl&gt;</span></span>
 <span><span class="co">#&gt;  1 10    Halodule  Abundance              3   </span></span>
@@ -166,7 +166,7 @@
 <span><span class="co">#&gt;  8 3     Thalassia Blade Length          23.0 </span></span>
 <span><span class="co">#&gt;  9 3     Thalassia Short Shoot Density    1.04</span></span>
 <span><span class="co">#&gt; 10 6     Thalassia Abundance              2   </span></span>
-<span><span class="co">#&gt; # ℹ 41 more rows</span></span></code></pre></div>
+<span><span class="co">#&gt; # ℹ 29 more rows</span></span></code></pre></div>
 </div>
 <p>Second, get the calibration values. These describe the typical spread between groups during a baseline period and require data from all years.</p>
 <div class="cell">
@@ -184,14 +184,14 @@
 <span><span class="co">#&gt;   grpact                    Abundance `Blade Length` `Short Shoot Density` Total</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                     &lt;chr&gt;     &lt;chr&gt;          &lt;chr&gt;                 &lt;chr&gt;</span></span>
 <span><span class="co">#&gt; 1 2025: EPCHC (Kevin Campb… B+        A              A-                    A-   </span></span>
-<span><span class="co">#&gt; 2 2025: FDEP (FDEP DEAR)    B-        D+             B-                    C+   </span></span>
-<span><span class="co">#&gt; 3 2025: FWRI (Allison Patr… C         A              B-                    B-   </span></span>
-<span><span class="co">#&gt; 4 2025: HC-ES (Troy Green,… A         B+             A                     A-   </span></span>
+<span><span class="co">#&gt; 2 2025: FDEP (FDEP DEAR)    C+        D+             B-                    C    </span></span>
+<span><span class="co">#&gt; 3 2025: FWRI (Allison Patr… B         A              B-                    B+   </span></span>
+<span><span class="co">#&gt; 4 2025: HC-ES (Troy Green,… B         B+             A                     A-   </span></span>
 <span><span class="co">#&gt; 5 2025: MCNRD (K Harkinson) C-        B+             A-                    B    </span></span>
-<span><span class="co">#&gt; 6 2025: PCDEM (Sarah Nappi… B         B+             B-                    B    </span></span>
+<span><span class="co">#&gt; 6 2025: PCDEM (Sarah Nappi… C+        B+             B-                    B-   </span></span>
 <span><span class="co">#&gt; 7 2025: SWFWMD (T. Harter,… A         B-             A-                    A-   </span></span>
-<span><span class="co">#&gt; 8 2025: TBEP (SS, KFW, MB)  B         A              B                     B+   </span></span>
-<span><span class="co">#&gt; 9 2025: TBW (RR, SB, BW, L… C+        B+             B                     B</span></span></code></pre></div>
+<span><span class="co">#&gt; 8 2025: TBEP (SS, KFW, MB)  B+        A              B                     B+   </span></span>
+<span><span class="co">#&gt; 9 2025: TBW (RR, SB, BW, L… A-        B+             B                     B+</span></span></code></pre></div>
 </div>
 <p>Use <code>raw = TRUE</code> to get numeric scores from 0 to 100.</p>
 <div class="cell">
@@ -200,15 +200,15 @@
 <span><span class="co">#&gt; # A tibble: 9 × 5</span></span>
 <span><span class="co">#&gt;   grpact                    Abundance `Blade Length` `Short Shoot Density` Total</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                         &lt;dbl&gt;          &lt;dbl&gt;                 &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 2025: EPCHC (Kevin Campb…      88.0           96.9                  93.8  92.9</span></span>
-<span><span class="co">#&gt; 2 2025: FDEP (FDEP DEAR)         79.6           55.2                  77.9  70.9</span></span>
-<span><span class="co">#&gt; 3 2025: FWRI (Allison Patr…      66.6           95.5                  77.6  79.9</span></span>
-<span><span class="co">#&gt; 4 2025: HC-ES (Troy Green,…      95.7           88.1                 100    94.6</span></span>
+<span><span class="co">#&gt; 1 2025: EPCHC (Kevin Campb…      88.3           96.9                  93.8  93.0</span></span>
+<span><span class="co">#&gt; 2 2025: FDEP (FDEP DEAR)         70.3           55.2                  77.9  67.8</span></span>
+<span><span class="co">#&gt; 3 2025: FWRI (Allison Patr…      82.3           95.5                  77.6  85.1</span></span>
+<span><span class="co">#&gt; 4 2025: HC-ES (Troy Green,…      84.4           88.1                 100    90.8</span></span>
 <span><span class="co">#&gt; 5 2025: MCNRD (K Harkinson)      60.7           89.9                  94.4  81.7</span></span>
-<span><span class="co">#&gt; 6 2025: PCDEM (Sarah Nappi…      84.8           85.5                  75.2  81.9</span></span>
+<span><span class="co">#&gt; 6 2025: PCDEM (Sarah Nappi…      74.5           85.5                  75.2  78.4</span></span>
 <span><span class="co">#&gt; 7 2025: SWFWMD (T. Harter,…     100             79.0                  92.5  90.5</span></span>
-<span><span class="co">#&gt; 8 2025: TBEP (SS, KFW, MB)       80.4          100                    84.2  88.2</span></span>
-<span><span class="co">#&gt; 9 2025: TBW (RR, SB, BW, L…      72.3           87.5                  81.0  80.3</span></span></code></pre></div>
+<span><span class="co">#&gt; 8 2025: TBEP (SS, KFW, MB)       85.7          100                    84.2  90.0</span></span>
+<span><span class="co">#&gt; 9 2025: TBW (RR, SB, BW, L…      92.8           87.5                  81.0  87.1</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h2 id="results-for-one-group">Results for one group<a class="anchor" aria-label="anchor" href="#results-for-one-group"></a>
 </h2>
@@ -222,16 +222,15 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/anlz_sppdiff.html">anlz_sppdiff</a></span><span class="op">(</span><span class="va">evalgrp</span>, <span class="st">'Abundance'</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'Species'</span>, <span class="st">'avediff'</span>, <span class="st">'any_fp'</span>, <span class="st">'any_missed'</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 7 × 4</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
 <span><span class="co">#&gt;   Species          avediff any_fp any_missed</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;              &lt;dbl&gt; &lt;lgl&gt;  &lt;lgl&gt;     </span></span>
-<span><span class="co">#&gt; 1 DR: Acanthophora    -1.8 FALSE  TRUE      </span></span>
-<span><span class="co">#&gt; 2 DR: Chondria        -1.7 FALSE  TRUE      </span></span>
-<span><span class="co">#&gt; 3 DR: Hypnea          -2   FALSE  TRUE      </span></span>
-<span><span class="co">#&gt; 4 DR: Laurencia        1   TRUE   FALSE     </span></span>
-<span><span class="co">#&gt; 5 Halodule            -1.2 FALSE  FALSE     </span></span>
-<span><span class="co">#&gt; 6 Syringodium         -0.5 FALSE  FALSE     </span></span>
-<span><span class="co">#&gt; 7 Thalassia           -0.6 FALSE  FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 DR: Acanthophora     0   FALSE  FALSE     </span></span>
+<span><span class="co">#&gt; 2 DR: Hypnea          -2   FALSE  TRUE      </span></span>
+<span><span class="co">#&gt; 3 DR: Laurencia        1   TRUE   FALSE     </span></span>
+<span><span class="co">#&gt; 4 Halodule            -1.2 FALSE  FALSE     </span></span>
+<span><span class="co">#&gt; 5 Syringodium         -0.5 FALSE  FALSE     </span></span>
+<span><span class="co">#&gt; 6 Thalassia           -0.6 FALSE  FALSE</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h2 id="create-a-report-card">Create a report card<a class="anchor" aria-label="anchor" href="#create-a-report-card"></a>
 </h2>
@@ -254,11 +253,11 @@
 <span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
 <span><span class="co">#&gt;      yr grp   var                   scr grd  </span></span>
 <span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt; &lt;chr&gt;               &lt;dbl&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1  2020 1     Abundance           100   A    </span></span>
+<span><span class="co">#&gt; 1  2020 1     Abundance            92.1 A-   </span></span>
 <span><span class="co">#&gt; 2  2020 1     Blade Length        100   A    </span></span>
 <span><span class="co">#&gt; 3  2020 1     Short Shoot Density  69.6 C    </span></span>
-<span><span class="co">#&gt; 4  2020 1     Total                89.9 B+   </span></span>
-<span><span class="co">#&gt; 5  2020 2     Abundance            81.7 B    </span></span>
+<span><span class="co">#&gt; 4  2020 1     Total                87.3 B+   </span></span>
+<span><span class="co">#&gt; 5  2020 2     Abundance            76.4 B-   </span></span>
 <span><span class="co">#&gt; 6  2020 2     Blade Length         81.2 B</span></span></code></pre></div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">

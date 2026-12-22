@@ -10,7 +10,7 @@ anlz_calibrate(
   trndat,
   metric = c(Abundance = "abs", `Blade Length` = "abs", `Short Shoot Density` = "pct"),
   n_cal_yrs = 5,
-  min_grps = 2
+  min_grps = 3
 )
 ```
 
@@ -94,7 +94,7 @@ The supporting analysis is in the scoring vignette.
 anlz_calibrate(trndat)
 #> $mean_sd
 #> $mean_sd$Abundance
-#> [1] 0.3072699
+#> [1] 0.2947008
 #> 
 #> $mean_sd$`Blade Length`
 #> [1] 2.744026

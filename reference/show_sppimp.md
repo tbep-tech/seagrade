@@ -54,5 +54,5 @@ evalgrp <- anlz_evalgrp(trndat, 2025, grp, consvar)
 show_sppimp(evalgrp, 'seagrass')
 #> <span><h4>All species found, good job!</h4></span>
 show_sppimp(evalgrp, 'non-sav')
-#> <span><h4>Missed a few (DR: Acanthophora, DR: Chondria, DR: Hypnea)! Check out the species guide at the link <a target="_blank" href="https://drive.google.com/file/d/1naZpND_Ur90abqND-ZhZ_fJtBBiuetjt/view">here</a>. Reported one species not confirmed by any other group (DR: Laurencia)! Check out the species guide at the link <a target="_blank" href="https://drive.google.com/file/d/1naZpND_Ur90abqND-ZhZ_fJtBBiuetjt/view">here</a>.</h4></span>
+#> <span><h4>Missed one (DR: Hypnea)! Check out the species guide at the link <a target="_blank" href="https://drive.google.com/file/d/1naZpND_Ur90abqND-ZhZ_fJtBBiuetjt/view">here</a>. Reported one species not confirmed by any other group (DR: Laurencia)! Check out the species guide at the link <a target="_blank" href="https://drive.google.com/file/d/1naZpND_Ur90abqND-ZhZ_fJtBBiuetjt/view">here</a>.</h4></span>
 ```

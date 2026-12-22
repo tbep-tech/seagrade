@@ -55,6 +55,8 @@
 <li>Added <code>grpkey</code>, a lookup between the real identity of a training group (agency and crew) and an anonymized code. <code>grp</code> in <code>trndat</code> and <code>allyrscrs</code>, and <code>trnagency</code>, now use this anonymized code instead of a per-year letter or the real agency name. Report cards, the report card index, and the multi-year dashboard now show “Group N” instead of the real agency and crew.</li>
 <li>
 <code><a href="../reference/anlz_consspp.html">anlz_consspp()</a></code> has a new <code>min_grps</code> argument (default 2, matching prior behavior) for the minimum number of groups that must report a species before it’s added to the consensus list. <code><a href="../reference/anlz_consvar.html">anlz_consvar()</a></code> and <code><a href="../reference/anlz_calibrate.html">anlz_calibrate()</a></code> pass this argument through to <code><a href="../reference/anlz_consspp.html">anlz_consspp()</a></code>/<code><a href="../reference/anlz_consvar.html">anlz_consvar()</a></code> so the whole scoring pipeline can be rerun under a different threshold.</li>
+<li>
+<code>min_grps</code>’s default is now 3 (was 2), the result of a sensitivity analysis showing scores and letter grades were more consistent with three groups required. This changes the consensus species list and, as a result, consensus values, scores, and grades, for every year. <code>allyrscrs</code> was rebuilt with the new default.</li>
 </ul></div>
   </main></div>
 

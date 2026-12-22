@@ -85,7 +85,7 @@ consvar <- anlz_consvar(trndat, 2025)
 grp <- unique(trndat$grpact[trndat$yr == 2025 & trndat$grp == '8'])
 
 anlz_evalgrp(trndat, 2025, grp, consvar)
-#> # A tibble: 19 × 11
+#> # A tibble: 15 × 11
 #>    Site  Species    `Abundance aveval` `Abundance consval` `Blade Length aveval`
 #>    <chr> <chr>      <fct>              <fct>               <chr>                
 #>  1 10    Halodule   6-25%              26-50%              5.6                  
@@ -102,11 +102,7 @@ anlz_evalgrp(trndat, 2025, grp, consvar)
 #> 12 9     Thalassia  6-25%              26-50%              22.6                 
 #> 13 9     DR: Laure… 1-5%               NA                  NA                   
 #> 14 9     Syringodi… few shoots         few shoots          18.4                 
-#> 15 8     DR: Acant… NA                 1-5%                NA                   
-#> 16 7     DR: Chond… NA                 few shoots          NA                   
-#> 17 9     DR: Chond… NA                 few shoots          NA                   
-#> 18 6     DR: Chond… NA                 solitary            NA                   
-#> 19 9     DR: Hypnea NA                 few shoots          NA                   
+#> 15 9     DR: Hypnea NA                 few shoots          NA                   
 #> # ℹ 6 more variables: `Blade Length consval` <chr>,
 #> #   `Short Shoot Density aveval` <chr>, `Short Shoot Density consval` <chr>,
 #> #   `Abundance sdgrp` <dbl>, `Blade Length sdgrp` <dbl>,

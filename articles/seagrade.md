@@ -101,7 +101,7 @@ for the year as the average across groups.
 
 consvar <- anlz_consvar(trndat, 2025)
 consvar
-#> # A tibble: 51 × 4
+#> # A tibble: 39 × 4
 #>    Site  Species   var                 consval
 #>    <chr> <chr>     <chr>                 <dbl>
 #>  1 10    Halodule  Abundance              3   
@@ -114,7 +114,7 @@ consvar
 #>  8 3     Thalassia Blade Length          23.0 
 #>  9 3     Thalassia Short Shoot Density    1.04
 #> 10 6     Thalassia Abundance              2   
-#> # ℹ 41 more rows
+#> # ℹ 29 more rows
 ```
 
 Second, get the calibration values. These describe the typical spread
@@ -137,14 +137,14 @@ allgrpscr
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
 #>   <chr>                     <chr>     <chr>          <chr>                 <chr>
 #> 1 2025: EPCHC (Kevin Campb… B+        A              A-                    A-   
-#> 2 2025: FDEP (FDEP DEAR)    B-        D+             B-                    C+   
-#> 3 2025: FWRI (Allison Patr… C         A              B-                    B-   
-#> 4 2025: HC-ES (Troy Green,… A         B+             A                     A-   
+#> 2 2025: FDEP (FDEP DEAR)    C+        D+             B-                    C    
+#> 3 2025: FWRI (Allison Patr… B         A              B-                    B+   
+#> 4 2025: HC-ES (Troy Green,… B         B+             A                     A-   
 #> 5 2025: MCNRD (K Harkinson) C-        B+             A-                    B    
-#> 6 2025: PCDEM (Sarah Nappi… B         B+             B-                    B    
+#> 6 2025: PCDEM (Sarah Nappi… C+        B+             B-                    B-   
 #> 7 2025: SWFWMD (T. Harter,… A         B-             A-                    A-   
-#> 8 2025: TBEP (SS, KFW, MB)  B         A              B                     B+   
-#> 9 2025: TBW (RR, SB, BW, L… C+        B+             B                     B
+#> 8 2025: TBEP (SS, KFW, MB)  B+        A              B                     B+   
+#> 9 2025: TBW (RR, SB, BW, L… A-        B+             B                     B+
 ```
 
 Use `raw = TRUE` to get numeric scores from 0 to 100.
@@ -155,15 +155,15 @@ anlz_allgrpscr(trndat, 2025, consvar, cal = cal, raw = TRUE)
 #> # A tibble: 9 × 5
 #>   grpact                    Abundance `Blade Length` `Short Shoot Density` Total
 #>   <chr>                         <dbl>          <dbl>                 <dbl> <dbl>
-#> 1 2025: EPCHC (Kevin Campb…      88.0           96.9                  93.8  92.9
-#> 2 2025: FDEP (FDEP DEAR)         79.6           55.2                  77.9  70.9
-#> 3 2025: FWRI (Allison Patr…      66.6           95.5                  77.6  79.9
-#> 4 2025: HC-ES (Troy Green,…      95.7           88.1                 100    94.6
+#> 1 2025: EPCHC (Kevin Campb…      88.3           96.9                  93.8  93.0
+#> 2 2025: FDEP (FDEP DEAR)         70.3           55.2                  77.9  67.8
+#> 3 2025: FWRI (Allison Patr…      82.3           95.5                  77.6  85.1
+#> 4 2025: HC-ES (Troy Green,…      84.4           88.1                 100    90.8
 #> 5 2025: MCNRD (K Harkinson)      60.7           89.9                  94.4  81.7
-#> 6 2025: PCDEM (Sarah Nappi…      84.8           85.5                  75.2  81.9
+#> 6 2025: PCDEM (Sarah Nappi…      74.5           85.5                  75.2  78.4
 #> 7 2025: SWFWMD (T. Harter,…     100             79.0                  92.5  90.5
-#> 8 2025: TBEP (SS, KFW, MB)       80.4          100                    84.2  88.2
-#> 9 2025: TBW (RR, SB, BW, L…      72.3           87.5                  81.0  80.3
+#> 8 2025: TBEP (SS, KFW, MB)       85.7          100                    84.2  90.0
+#> 9 2025: TBW (RR, SB, BW, L…      92.8           87.5                  81.0  87.1
 ```
 
 ## Results for one group
@@ -187,16 +187,15 @@ that the group correctly identified.
 ``` r
 
 anlz_sppdiff(evalgrp, 'Abundance')[, c('Species', 'avediff', 'any_fp', 'any_missed')]
-#> # A tibble: 7 × 4
+#> # A tibble: 6 × 4
 #>   Species          avediff any_fp any_missed
 #>   <chr>              <dbl> <lgl>  <lgl>     
-#> 1 DR: Acanthophora    -1.8 FALSE  TRUE      
-#> 2 DR: Chondria        -1.7 FALSE  TRUE      
-#> 3 DR: Hypnea          -2   FALSE  TRUE      
-#> 4 DR: Laurencia        1   TRUE   FALSE     
-#> 5 Halodule            -1.2 FALSE  FALSE     
-#> 6 Syringodium         -0.5 FALSE  FALSE     
-#> 7 Thalassia           -0.6 FALSE  FALSE
+#> 1 DR: Acanthophora     0   FALSE  FALSE     
+#> 2 DR: Hypnea          -2   FALSE  TRUE      
+#> 3 DR: Laurencia        1   TRUE   FALSE     
+#> 4 Halodule            -1.2 FALSE  FALSE     
+#> 5 Syringodium         -0.5 FALSE  FALSE     
+#> 6 Thalassia           -0.6 FALSE  FALSE
 ```
 
 ## Create a report card
@@ -232,10 +231,10 @@ head(allyrscrs)
 #> # A tibble: 6 × 5
 #>      yr grp   var                   scr grd  
 #>   <int> <chr> <chr>               <dbl> <chr>
-#> 1  2020 1     Abundance           100   A    
+#> 1  2020 1     Abundance            92.1 A-   
 #> 2  2020 1     Blade Length        100   A    
 #> 3  2020 1     Short Shoot Density  69.6 C    
-#> 4  2020 1     Total                89.9 B+   
-#> 5  2020 2     Abundance            81.7 B    
+#> 4  2020 1     Total                87.3 B+   
+#> 5  2020 2     Abundance            76.4 B-   
 #> 6  2020 2     Blade Length         81.2 B
 ```

@@ -6,7 +6,7 @@ training year, as the average across groups.
 ## Usage
 
 ``` r
-anlz_consvar(trndat, yr, min_grps = 2)
+anlz_consvar(trndat, yr, min_grps = 3)
 ```
 
 ## Arguments
@@ -57,7 +57,7 @@ This is step 2 of the scoring workflow.
 
 ``` r
 anlz_consvar(trndat, 2025)
-#> # A tibble: 51 × 4
+#> # A tibble: 39 × 4
 #>    Site  Species   var                 consval
 #>    <chr> <chr>     <chr>                 <dbl>
 #>  1 10    Halodule  Abundance              3   
@@ -70,5 +70,5 @@ anlz_consvar(trndat, 2025)
 #>  8 3     Thalassia Blade Length          23.0 
 #>  9 3     Thalassia Short Shoot Density    1.04
 #> 10 6     Thalassia Abundance              2   
-#> # ℹ 41 more rows
+#> # ℹ 29 more rows
 ```

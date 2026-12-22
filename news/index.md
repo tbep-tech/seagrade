@@ -40,3 +40,8 @@
   [`anlz_consspp()`](https://tbep-tech.github.io/seagrade/reference/anlz_consspp.md)/[`anlz_consvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
   so the whole scoring pipeline can be rerun under a different
   threshold.
+- `min_grps`’s default is now 3 (was 2), the result of a sensitivity
+  analysis showing scores and letter grades were more consistent with
+  three groups required. This changes the consensus species list and, as
+  a result, consensus values, scores, and grades, for every year.
+  `allyrscrs` was rebuilt with the new default.

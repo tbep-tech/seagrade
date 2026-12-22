@@ -92,10 +92,10 @@ floor raises all scores.
 
 | Metric | Score without calibration | Score with calibration | Ratio (within-year spread / baseline mean) | Score floor |
 |----|----|----|----|----|
-| Abundance | 57.5 | 66.6 | 0.79 | 60 |
+| Abundance | 77.4 | 82.3 | 0.79 | 60 |
 | Blade Length | 95.0 | 95.5 | 0.90 | 55 |
 | Short Shoot Density | 54.8 | 77.6 | 0.50 | 75 |
-| Average | 69.1 | 79.9 | \- | \- |
+| Average | 75.7 | 85.1 | \- | \- |
 
 Table 4: Effect of calibration on scores for group 8 in 2025. The floor
 is the lowest possible score any group could receive in this year for
