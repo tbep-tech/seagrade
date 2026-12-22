@@ -9,7 +9,8 @@ fixed baseline period.
 anlz_calibrate(
   trndat,
   metric = c(Abundance = "abs", `Blade Length` = "abs", `Short Shoot Density` = "pct"),
-  n_cal_yrs = 5
+  n_cal_yrs = 5,
+  min_grps = 2
 )
 ```
 
@@ -30,6 +31,12 @@ anlz_calibrate(
   integer, number of years in the baseline period, starting with the
   earliest year in `trndat`
 
+- min_grps:
+
+  integer, minimum number of groups that must report a species with an
+  abundance greater than zero for it to be considered present, see
+  details
+
 ## Value
 
 A list with two elements:
@@ -49,6 +56,11 @@ comparison is used by
 [`anlz_allgrpscr`](https://tbep-tech.github.io/seagrade/reference/anlz_allgrpscr.md)
 to set the lowest possible score for the year. This is step 8 of the
 scoring workflow.
+
+`min_grps` is passed to
+[`anlz_consvar`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
+for each year in the baseline period, so the calibration baseline
+reflects the same consensus species threshold used to score the data.
 
 **Baseline period.** The baseline is the earliest years in the data and
 not all years. Scores from previous years would otherwise change each

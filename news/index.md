@@ -29,3 +29,14 @@
   a per-year letter or the real agency name. Report cards, the report
   card index, and the multi-year dashboard now show “Group N” instead of
   the real agency and crew.
+- [`anlz_consspp()`](https://tbep-tech.github.io/seagrade/reference/anlz_consspp.md)
+  has a new `min_grps` argument (default 2, matching prior behavior) for
+  the minimum number of groups that must report a species before it’s
+  added to the consensus list.
+  [`anlz_consvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
+  and
+  [`anlz_calibrate()`](https://tbep-tech.github.io/seagrade/reference/anlz_calibrate.md)
+  pass this argument through to
+  [`anlz_consspp()`](https://tbep-tech.github.io/seagrade/reference/anlz_consspp.md)/[`anlz_consvar()`](https://tbep-tech.github.io/seagrade/reference/anlz_consvar.md)
+  so the whole scoring pipeline can be rerun under a different
+  threshold.

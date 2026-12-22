@@ -6,7 +6,7 @@ training year, as the average across groups.
 ## Usage
 
 ``` r
-anlz_consvar(trndat, yr)
+anlz_consvar(trndat, yr, min_grps = 2)
 ```
 
 ## Arguments
@@ -19,6 +19,12 @@ anlz_consvar(trndat, yr)
 - yr:
 
   integer, training year
+
+- min_grps:
+
+  integer, minimum number of groups that must report a species with an
+  abundance greater than zero for it to be considered present, see
+  details
 
 ## Value
 

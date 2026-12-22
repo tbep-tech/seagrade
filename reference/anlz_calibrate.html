@@ -57,7 +57,8 @@ baseline period.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">anlz_calibrate</span><span class="op">(</span></span>
 <span>  <span class="va">trndat</span>,</span>
 <span>  metric <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Abundance <span class="op">=</span> <span class="st">"abs"</span>, `Blade Length` <span class="op">=</span> <span class="st">"abs"</span>, `Short Shoot Density` <span class="op">=</span> <span class="st">"pct"</span><span class="op">)</span>,</span>
-<span>  n_cal_yrs <span class="op">=</span> <span class="fl">5</span></span>
+<span>  n_cal_yrs <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  min_grps <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -79,6 +80,12 @@ each metric, see details. One unnamed value can be used for all metrics.</p></dd
 <dd><p>integer, number of years in the baseline period, starting with
 the earliest year in <code>trndat</code></p></dd>
 
+
+<dt id="arg-min-grps">min_grps<a class="anchor" aria-label="anchor" href="#arg-min-grps"></a></dt>
+<dd><p>integer, minimum number of groups that must report a species
+with an abundance greater than zero for it to be considered present, see
+details</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -94,6 +101,9 @@ period and then averaged. Any year can then be compared to this average to
 determine if groups were more or less similar than usual. The comparison is
 used by <code><a href="anlz_allgrpscr.html">anlz_allgrpscr</a></code> to set the lowest possible score for the
 year. This is step 8 of the scoring workflow.</p>
+<p><code>min_grps</code> is passed to <code><a href="anlz_consvar.html">anlz_consvar</a></code> for each year in the
+baseline period, so the calibration baseline reflects the same consensus
+species threshold used to score the data.</p>
 <p><strong>Baseline period.</strong> The baseline is the earliest years in the data and not
 all years. Scores from previous years would otherwise change each time a new
 year was added. The data must include all baseline years even if only one year
