@@ -56,7 +56,7 @@
 #' @examples
 #' anlz_calibrate(trndat)
 anlz_calibrate <- function(trndat, metric = c(Abundance = 'abs', `Blade Length` = 'abs', `Short Shoot Density` = 'pct'),
-                           n_cal_yrs = 5, min_grps = 2){
+                           n_cal_yrs = 5, min_grps = 3){
 
   cal_yrs <- sort(unique(trndat$yr))
   cal_yrs <- cal_yrs[seq_len(min(n_cal_yrs, length(cal_yrs)))]

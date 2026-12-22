@@ -3,7 +3,7 @@ test_that("abundance differences are a weighted average of categories", {
   hal <- result[result$Species == 'Halodule', ]
 
   # one category higher at transect 1 and equal at transect 2
-  wts <- 1 / (1 + c(sd(c(5, 5, 6)), 0))
+  wts <- 1 / (1 + c(sd(c(5, 5, 6, 5)), 0))
   expect_equal(hal$avediff, round(sum(wts * c(1, 0)) / sum(wts), 1))
   expect_equal(hal$avediff, 0.4)
   expect_false(hal$any_fp)
@@ -34,7 +34,7 @@ test_that("a false positive is one category for any reported value", {
 test_that("blade length uses the difference in cm", {
   result <- anlz_sppdiff(toyevl, 'Blade Length')
   hal <- result[result$Species == 'Halodule', ]
-  wts <- 1 / (1 + c(sd(c(10, 12, 14)), sd(c(10, 10, 16))))
+  wts <- 1 / (1 + c(sd(c(10, 12, 14, 12)), sd(c(10, 10, 16, 12))))
   expect_equal(hal$avediff, round(sum(wts * c(2, 4)) / sum(wts), 1))
   expect_equal(hal$avediff, 2.8)
 })
@@ -42,10 +42,12 @@ test_that("blade length uses the difference in cm", {
 test_that("percent difference is symmetric and weighted by the coefficient of variation", {
   result <- anlz_sppdiff(toyevl, 'Short Shoot Density')
   hal <- result[result$Species == 'Halodule', ]
-  # 300 reported and 200 consensus is 100 / 250 with a weight of 1 / (1 + 100 / 200)
-  wts <- c(1 / 1.5, 1)
+  # 300 reported and 200 consensus is 100 / 250, with a weight of
+  # 1 / (1 + sd(c(100, 200, 300, 200)) / 200); transect 2 is a perfect match
+  # for every group, so its weight is 1 and its difference is 0
+  wts <- 1 / (1 + c(sd(c(100, 200, 300, 200)) / 200, 0))
   expect_equal(hal$aveperc, round(sum(wts * c(0.4, 0)) / sum(wts), 3))
-  expect_equal(hal$aveperc, 0.16)
+  expect_equal(hal$aveperc, 0.166)
 })
 
 test_that("only seagrass is used for blade length and short shoot density", {

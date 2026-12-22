@@ -28,7 +28,7 @@ test_that("units are correct", {
   expect_match(html, '<b>Thalassia</b></i> not recorded', fixed = TRUE)
 
   html <- cardhtml(show_card(toyevl, '2020: CCC (z)', toyscr, 'Short Shoot Density'))
-  expect_match(html, '+16% difference on average', fixed = TRUE)
+  expect_match(html, '+17% difference on average', fixed = TRUE)
 })
 
 test_that("species that were not recorded do not affect the direction", {

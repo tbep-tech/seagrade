@@ -14,9 +14,8 @@
 #'   agree. The list is specific to each transect, so a species can be present
 #'   at one transect and not at another.
 #'
-#'   The default of two is the minimum that still requires agreement between
-#'   groups. Higher values are stricter and were used to evaluate sensitivity
-#'   of the scores to this choice.
+#'   The default of three was chosen after evaluating sensitivity of the
+#'   scores to this choice.
 #'
 #'   If \code{min_grps} is greater than the number of groups that reported in
 #'   \code{yr}, it's lowered to that number instead and a warning is issued.
@@ -36,7 +35,7 @@
 #'
 #' @examples
 #' anlz_consspp(trndat, 2025)
-anlz_consspp <- function(trndat, yr, min_grps = 2){
+anlz_consspp <- function(trndat, yr, min_grps = 3){
 
   yrdat <- trndat |>
     dplyr::filter(yr == !!yr, var == 'Abundance')

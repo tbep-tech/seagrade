@@ -4,7 +4,7 @@
 \alias{anlz_consvar}
 \title{Get the consensus values}
 \usage{
-anlz_consvar(trndat, yr, min_grps = 2)
+anlz_consvar(trndat, yr, min_grps = 3)
 }
 \arguments{
 \item{trndat}{data frame of training data, see \code{\link{trndat}}}

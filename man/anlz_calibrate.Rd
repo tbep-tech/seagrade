@@ -8,7 +8,7 @@ anlz_calibrate(
   trndat,
   metric = c(Abundance = "abs", `Blade Length` = "abs", `Short Shoot Density` = "pct"),
   n_cal_yrs = 5,
-  min_grps = 2
+  min_grps = 3
 )
 }
 \arguments{

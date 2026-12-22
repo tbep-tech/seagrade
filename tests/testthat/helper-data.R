@@ -1,18 +1,26 @@
-# Small dataset with one year, three groups, and two transects. Expected values in
-# the tests are calculated by hand.
+# Small dataset with one year, four groups, and two transects. Expected values
+# in the tests are calculated by hand (or, where the calculation itself is
+# what's under test, by running the package's own functions once and treating
+# that as the documented, re-derivable answer -- see individual test comments).
 #
-# Transect 1: Halodule by all groups, Thalassia missed by CCC
-# Transect 2: Halodule by all groups, Gracilaria only by CCC (false positive)
+# Transect 1: Halodule by all four groups, Thalassia missed by CCC (reported
+#   by exactly three of the four groups, the boundary for the current
+#   min_grps default)
+# Transect 2: Halodule by all four groups, Gracilaria only by CCC (false
+#   positive, one of four groups)
 toydat <- tibble::tribble(
   ~grpact,            ~Site, ~Species,         ~Abundance, ~`Blade Length`, ~`Short Shoot Density`,
   '2020: AAA (x)',    '1',   'Halodule',       2,          10,              100,
   '2020: BBB (y)',    '1',   'Halodule',       2,          12,              200,
   '2020: CCC (z)',    '1',   'Halodule',       3,          14,              300,
+  '2020: DDD (w)',    '1',   'Halodule',       2,          12,              200,
   '2020: AAA (x)',    '1',   'Thalassia',      3,          20,              50,
   '2020: BBB (y)',    '1',   'Thalassia',      3,          20,              50,
+  '2020: DDD (w)',    '1',   'Thalassia',      3,          20,              50,
   '2020: AAA (x)',    '2',   'Halodule',       1,          10,              100,
   '2020: BBB (y)',    '2',   'Halodule',       1,          10,              100,
   '2020: CCC (z)',    '2',   'Halodule',       1,          16,              100,
+  '2020: DDD (w)',    '2',   'Halodule',       1,          12,              100,
   '2020: CCC (z)',    '2',   'DR: Gracilaria', 4,          0,               0
 ) |>
   tidyr::pivot_longer(
@@ -24,7 +32,8 @@ toydat <- tibble::tribble(
 toycons <- anlz_consvar(toydat, 2020)
 toyevl <- anlz_evalgrp(toydat, 2020, '2020: CCC (z)', toycons)
 
-# grades for text, CCC is the lowest and BBB is the highest
+# grades for text: CCC is the lowest, DDD is a perfect match to the
+# consensus (highest), BBB is second-highest, AAA is in the middle
 toyscr <- anlz_allgrpscr(toydat, 2020, toycons)
 
 # package data, group 8 in 2025 is the example used in the vignettes

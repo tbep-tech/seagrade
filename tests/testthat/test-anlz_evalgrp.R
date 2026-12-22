@@ -23,14 +23,14 @@ test_that("a false positive has no consensus value", {
 
 test_that("spread is across all groups", {
   result <- getrow('1', 'Halodule')
-  # categories are in positions 5, 5, and 6
-  expect_equal(result$`Abundance sdgrp`, sd(c(5, 5, 6)))
-  expect_equal(result$`Blade Length sdgrp`, sd(c(10, 12, 14)))
-  expect_equal(result$`Short Shoot Density sdgrp`, sd(c(100, 200, 300)))
+  # categories are in positions 5, 5, 6, and 5 (AAA, BBB, CCC, DDD)
+  expect_equal(result$`Abundance sdgrp`, sd(c(5, 5, 6, 5)))
+  expect_equal(result$`Blade Length sdgrp`, sd(c(10, 12, 14, 12)))
+  expect_equal(result$`Short Shoot Density sdgrp`, sd(c(100, 200, 300, 200)))
 
   # same for other groups
   oth <- anlz_evalgrp(toydat, 2020, '2020: AAA (x)', toycons)
-  expect_equal(oth$`Abundance sdgrp`[oth$Site == '1' & oth$Species == 'Halodule'], sd(c(5, 5, 6)))
+  expect_equal(oth$`Abundance sdgrp`[oth$Site == '1' & oth$Species == 'Halodule'], sd(c(5, 5, 6, 5)))
 })
 
 test_that("categories use the correct labels", {

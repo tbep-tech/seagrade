@@ -94,11 +94,11 @@ The sections below work through each of these ten steps in detail. A full exampl
 
 ## Step 1: The Consensus Species List
 
-Not every species recorded across all groups counts toward scoring. A species at a given transect (site/quadrat) is considered present if at least two distinct groups reported it with non-zero abundance. This removes likely misidentifications while still being inclusive, i.e., a species does not need to be unanimous, just corroborated.  False positives (found by the current group but not found by any other groups) or false negatives (found by at least two other groups but not the current group) are considered in the abundance metric calculations. Species identifications include seagrass and macroalgae. Both are scored on abundance, but only seagrass is used to assess blade length and short shoot density.
+Not every species recorded across all groups counts toward scoring. A species at a given transect (site/quadrat) is considered present if at least three distinct groups reported it with non-zero abundance. This removes likely misidentifications while still being inclusive, i.e., a species does not need to be unanimous, just corroborated.  False positives (found by the current group but not found by any other groups) or false negatives (found by at least three other groups but not the current group) are considered in the abundance metric calculations. Species identifications include seagrass and macroalgae. Both are scored on abundance, but only seagrass is used to assess blade length and short shoot density.
 
 ```{r}
 #| label: tbl-consspp
-#| tbl-cap: !expr paste("Consensus species at each transect in", ex_yr, "as species reported by at least two groups.")
+#| tbl-cap: !expr paste("Consensus species at each transect in", ex_yr, "as species reported by at least three groups.")
 
 consspp |>
   dplyr::count(Site, name = 'n_species') |>
