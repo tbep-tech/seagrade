@@ -4,12 +4,16 @@
 \alias{anlz_consspp}
 \title{Get the consensus species list}
 \usage{
-anlz_consspp(trndat, yr)
+anlz_consspp(trndat, yr, min_grps = 2)
 }
 \arguments{
 \item{trndat}{data frame of training data, see \code{\link{trndat}}}
 
 \item{yr}{integer, training year}
+
+\item{min_grps}{integer, minimum number of groups that must report a species
+with an abundance greater than zero for it to be considered present, see
+details}
 }
 \value{
 A data frame with one row for each transect (\code{Site}) and
@@ -19,11 +23,20 @@ A data frame with one row for each transect (\code{Site}) and
 Get the species considered present at each transect for a training year.
 }
 \details{
-A species is considered present at a transect if at least two groups
-reported it with an abundance greater than zero. This removes likely
-misidentifications without requiring that all groups agree. The list is
-specific to each transect, so a species can be present at one transect and
-not at another.
+A species is considered present at a transect if at least
+\code{min_grps} groups reported it with an abundance greater than zero.
+This removes likely misidentifications without requiring that all groups
+agree. The list is specific to each transect, so a species can be present
+at one transect and not at another.
+
+The default of two is the minimum that still requires agreement between
+groups. Higher values are stricter and were used to evaluate sensitivity
+of the scores to this choice.
+
+If \code{min_grps} is greater than the number of groups that reported in
+\code{yr}, it's lowered to that number instead and a warning is issued.
+This keeps the consensus list from being empty just because a stricter
+threshold was requested than a year's participation can support.
 
 This is step 1 of the scoring workflow.
 }

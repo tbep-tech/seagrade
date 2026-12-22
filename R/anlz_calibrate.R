@@ -9,6 +9,7 @@
 #'   each metric, see details. One unnamed value can be used for all metrics.
 #' @param n_cal_yrs integer, number of years in the baseline period, starting with
 #'   the earliest year in \code{trndat}
+#' @inheritParams anlz_consspp
 #'
 #' @details The spread is the standard deviation between groups of the raw metric
 #'   scores for one year. The spread is calculated for each year in the baseline
@@ -16,6 +17,10 @@
 #'   determine if groups were more or less similar than usual. The comparison is
 #'   used by \code{\link{anlz_allgrpscr}} to set the lowest possible score for the
 #'   year. This is step 8 of the scoring workflow.
+#'
+#'   \code{min_grps} is passed to \code{\link{anlz_consvar}} for each year in the
+#'   baseline period, so the calibration baseline reflects the same consensus
+#'   species threshold used to score the data.
 #'
 #'   **Baseline period.** The baseline is the earliest years in the data and not
 #'   all years. Scores from previous years would otherwise change each time a new
@@ -51,13 +56,13 @@
 #' @examples
 #' anlz_calibrate(trndat)
 anlz_calibrate <- function(trndat, metric = c(Abundance = 'abs', `Blade Length` = 'abs', `Short Shoot Density` = 'pct'),
-                           n_cal_yrs = 5){
+                           n_cal_yrs = 5, min_grps = 2){
 
   cal_yrs <- sort(unique(trndat$yr))
   cal_yrs <- cal_yrs[seq_len(min(n_cal_yrs, length(cal_yrs)))]
 
   yr_spreads <- purrr::map(cal_yrs, function(yr){
-    consvar <- anlz_consvar(trndat, yr)
+    consvar <- anlz_consvar(trndat, yr, min_grps = min_grps)
     anlz_allgrpscr(trndat, yr, consvar, raw_diff = TRUE, metric = metric) |>
       dplyr::summarise(
         dplyr::across(Abundance:`Short Shoot Density`, ~ stats::sd(.x, na.rm = TRUE))

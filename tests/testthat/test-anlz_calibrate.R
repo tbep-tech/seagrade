@@ -25,3 +25,13 @@ test_that("spread is averaged across years", {
   })
   expect_equal(anlz_calibrate(dat)$mean_sd$`Blade Length`, mean(sds))
 })
+
+test_that("min_grps is passed to anlz_consvar for every baseline year", {
+  result <- anlz_calibrate(toydat, min_grps = 3)$mean_sd
+  raw <- anlz_allgrpscr(toydat, 2020, anlz_consvar(toydat, 2020, min_grps = 3), raw_diff = TRUE)
+  expect_equal(result$Abundance, sd(raw$Abundance))
+  # Thalassia drops out of the consensus list at min_grps = 3 (see
+  # test-anlz_consvar.R), which changes the Abundance spread since it's
+  # calculated over a different set of species
+  expect_false(isTRUE(all.equal(result$Abundance, anlz_calibrate(toydat)$mean_sd$Abundance)))
+})

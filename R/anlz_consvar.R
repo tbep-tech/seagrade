@@ -30,9 +30,9 @@
 #'
 #' @examples
 #' anlz_consvar(trndat, 2025)
-anlz_consvar <- function(trndat, yr){
+anlz_consvar <- function(trndat, yr, min_grps = 2){
 
-  consspp <- anlz_consspp(trndat, yr)
+  consspp <- anlz_consspp(trndat, yr, min_grps = min_grps)
 
   bblev <- unname(util_bblev())
 

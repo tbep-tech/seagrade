@@ -29,3 +29,11 @@ test_that("all values are valid for the package data", {
   abu <- excons$consval[excons$var == 'Abundance']
   expect_true(all(abu %in% util_bblev()))
 })
+
+test_that("min_grps is passed to anlz_consspp", {
+  # Thalassia at Site 1 only has two groups reporting it, so it drops out of
+  # the consensus list (and thus consval) once three are required
+  result <- anlz_consvar(toydat, 2020, min_grps = 3)
+  expect_false('Thalassia' %in% result$Species)
+  expect_true('Thalassia' %in% toycons$Species)
+})

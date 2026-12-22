@@ -4,12 +4,16 @@
 \alias{anlz_consvar}
 \title{Get the consensus values}
 \usage{
-anlz_consvar(trndat, yr)
+anlz_consvar(trndat, yr, min_grps = 2)
 }
 \arguments{
 \item{trndat}{data frame of training data, see \code{\link{trndat}}}
 
 \item{yr}{integer, training year}
+
+\item{min_grps}{integer, minimum number of groups that must report a species
+with an abundance greater than zero for it to be considered present, see
+details}
 }
 \value{
 A data frame in long format with one row for each transect
