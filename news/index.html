@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">seagrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,12 +45,8 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0.0" id="seagrade-100">seagrade 1.0.0<a class="anchor" aria-label="anchor" href="#seagrade-100"></a></h2>
-<ul><li>First version of the package. Functions were moved from the <a href="https://github.com/tbep-tech/seagrasstransect-training-reports" class="external-link">seagrasstransect-training-reports</a> repository and renamed. Scores are unchanged.</li>
-<li>Labels for the Braun-Blanquet categories are now no cover, solitary, few shoots, 1-5%, 6-25%, 26-50%, 51-75%, and 76-100%.</li>
-<li>Multi-year scores from <code><a href="../reference/anlz_allyrscr.html">anlz_allyrscr()</a></code> now include the TBW and SWK agencies by default.</li>
-<li>Report cards no longer describe the direction as varying by species only because a species matched the consensus value or had no measurements for blade length or short shoot density. Missed species for abundance now count as lower so that the text agrees with the plot.</li>
-<li>
+<h2 class="pkg-version" data-toc-text="1.1.0" id="seagrade-110">seagrade 1.1.0<a class="anchor" aria-label="anchor" href="#seagrade-110"></a></h2>
+<ul><li>
 <code>anlz_truvar()</code> and <code>anlz_truespp()</code> are now <code><a href="../reference/anlz_consvar.html">anlz_consvar()</a></code> and <code><a href="../reference/anlz_consspp.html">anlz_consspp()</a></code>, the <code>truvar</code> argument and <code>truval</code> column are now <code>consvar</code>/<code>consval</code>, and related internal names (<code>sdtruv</code>/<code>cvtruv</code>, <code>trucol</code>, etc.) follow the same “cons” convention, to avoid implying the cross-group average is an absolute ground truth.</li>
 <li>Added <code>grpkey</code>, a lookup between the real identity of a training group (agency and crew) and an anonymized code. <code>grp</code> in <code>trndat</code> and <code>allyrscrs</code>, and <code>trnagency</code>, now use this anonymized code instead of a per-year letter or the real agency name. Report cards, the report card index, and the multi-year dashboard now show “Group N” instead of the real agency and crew.</li>
 <li>
@@ -58,7 +54,15 @@
 <li>
 <code>min_grps</code>’s default is now 3 (was 2), the result of a sensitivity analysis showing scores and letter grades were more consistent with three groups required. This changes the consensus species list and, as a result, consensus values, scores, and grades, for every year. <code>allyrscrs</code> was rebuilt with the new default.</li>
 </ul></div>
-  </main></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.0" id="seagrade-100">seagrade 1.0.0<a class="anchor" aria-label="anchor" href="#seagrade-100"></a></h2>
+<ul><li>First version of the package. Functions were moved from the <a href="https://github.com/tbep-tech/seagrasstransect-training-reports" class="external-link">seagrasstransect-training-reports</a> repository and renamed. Scores are unchanged.</li>
+<li>Labels for the Braun-Blanquet categories are now no cover, solitary, few shoots, 1-5%, 6-25%, 26-50%, 51-75%, and 76-100%.</li>
+<li>Multi-year scores from <code><a href="../reference/anlz_allyrscr.html">anlz_allyrscr()</a></code> now include the TBW and SWK agencies by default.</li>
+<li>Report cards no longer describe the direction as varying by species only because a species matched the consensus value or had no measurements for blade length or short shoot density. Missed species for abundance now count as lower so that the text agrees with the plot.</li>
+</ul></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
